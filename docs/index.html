@@ -491,10 +491,21 @@ const healthInfo = {
   'WRITE_NUTRITION': 'Can write food/nutrition intake data to Health Connect.',
 };
 
+const healthCategories = [
+  { key: 'special', label: '⚠ Special Access', perms: ['READ_HEALTH_DATA_HISTORY','READ_HEALTH_DATA_IN_BACKGROUND'] },
+  { key: 'activity', label: 'Activity', perms: ['READ_STEPS','READ_DISTANCE','READ_ELEVATION_GAINED','READ_FLOORS_CLIMBED','READ_WHEELCHAIR_PUSHES','READ_ACTIVE_CALORIES_BURNED','READ_TOTAL_CALORIES_BURNED','READ_EXERCISE','READ_PLANNED_EXERCISE','READ_ACTIVITY_INTENSITY','READ_POWER','READ_SPEED','WRITE_STEPS','WRITE_DISTANCE','WRITE_ACTIVE_CALORIES_BURNED','WRITE_EXERCISE'] },
+  { key: 'body', label: 'Body Measurements', perms: ['READ_WEIGHT','READ_HEIGHT','READ_BODY_FAT','READ_BODY_WATER_MASS','READ_BONE_MASS','READ_LEAN_BODY_MASS','READ_BASAL_METABOLIC_RATE','WRITE_WEIGHT'] },
+  { key: 'vitals', label: 'Vitals', perms: ['READ_HEART_RATE','READ_RESTING_HEART_RATE','READ_HEART_RATE_VARIABILITY','READ_BLOOD_PRESSURE','READ_BLOOD_GLUCOSE','READ_OXYGEN_SATURATION','READ_RESPIRATORY_RATE','READ_BODY_TEMPERATURE','READ_SKIN_TEMPERATURE','READ_VO2_MAX','WRITE_HEART_RATE'] },
+  { key: 'cycle', label: 'Cycle Tracking', perms: ['READ_MENSTRUATION','READ_MENSTRUAL_CYCLE_PHASE','READ_OVULATION_TEST','READ_CERVICAL_MUCUS','READ_INTERMENSTRUAL_BLEEDING','READ_BASAL_BODY_TEMPERATURE','READ_SEXUAL_ACTIVITY'] },
+  { key: 'nutrition', label: 'Nutrition', perms: ['READ_NUTRITION','READ_HYDRATION','READ_ALCOHOL_CONSUMPTION','WRITE_NUTRITION'] },
+  { key: 'sleep', label: 'Sleep & Mindfulness', perms: ['READ_SLEEP','READ_MINDFULNESS','WRITE_SLEEP'] },
+];
+
 let hlId = 0;
 function renderHealth(healthList, count) {
   if (!healthList || count === 0) return '<span class="nl">—</span>';
   const id = hlId++;
+  const permSet = new Set(healthList);
   function htag(perm) {
     let cls = 'hl-tag';
     if (perm.includes('BACKGROUND') || perm.includes('HISTORY')) cls += ' hl-bg';
@@ -506,7 +517,19 @@ function renderHealth(healthList, count) {
   }
   let html = `<span style="font-weight:600">${count}</span>`;
   html += `<div class="hl-hidden" id="hl${id}">`;
-  html += healthList.map(htag).join('');
+  const placed = new Set();
+  for (const cat of healthCategories) {
+    const matching = cat.perms.filter(p => permSet.has(p));
+    if (matching.length === 0) continue;
+    html += `<div class="qa-cat-header qh-${cat.key === 'special' ? 'root' : cat.key === 'cycle' ? 'entertain' : cat.key === 'vitals' ? 'compete' : 'own'}">${cat.label} (${matching.length})</div>`;
+    html += matching.map(p => { placed.add(p); return htag(p); }).join('');
+  }
+  // Any uncategorized
+  const uncategorized = healthList.filter(p => !placed.has(p));
+  if (uncategorized.length > 0) {
+    html += `<div class="qa-cat-header qh-other">Other (${uncategorized.length})</div>`;
+    html += uncategorized.map(htag).join('');
+  }
   html += '</div>';
   html += ` <span class="qa-more" onclick="document.getElementById('hl${id}').classList.toggle('hl-open');this.textContent=this.textContent.startsWith('See')?'▴ less':'See all →'">See all →</span>`;
   return html;
