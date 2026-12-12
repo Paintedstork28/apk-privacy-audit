@@ -108,12 +108,13 @@
   .qa-tag.qa-entertain { background: #fdf2f8; color: #db2777; }
   .qa-tag.qa-browser { background: #f0f9ff; color: #0284c7; }
   .qa-tag.qa-identity { background: #fefce8; color: #ca8a04; }
-  .qa-more { font-size: 9px; color: #2563eb; cursor: pointer; text-decoration: underline; }
+  .qa-more { font-size: 9px; color: #2563eb; cursor: pointer; text-decoration: underline; display: inline-block; margin-top: 3px; }
   .qa-more:hover { color: #1d4ed8; }
   .qa-hidden { display: none; }
   .qa-hidden.qa-open { display: block; }
-  .qa-summary { font-size: 9px; color: #6b7280; margin-bottom: 2px; }
-  .qa-summary span { margin-right: 4px; }
+  .qa-breakdown { display: flex; flex-wrap: wrap; gap: 1px 6px; margin-bottom: 3px; }
+  .qa-cb { font-size: 9px; font-weight: 600; white-space: nowrap; }
+  .qa-cb .cb-num { font-weight: 700; margin-right: 2px; }
   .qa-cat-header { font-size: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; margin: 4px 0 1px 0; padding: 1px 0; border-bottom: 1px solid #e5e7eb; }
   .qa-cat-header.qh-own { color: #6b7280; }
   .qa-cat-header.qh-compete { color: #ea580c; }
@@ -310,25 +311,15 @@ function renderQA(pkgCats, totalPkgs) {
     else if (name) cls += ' qa-known';
     return `<span class="${cls}" title="${p}">${label}</span>`;
   }
-  // Summary line: show counts per non-empty category
-  const summary = CAT_ORDER.filter(c => pkgCats[c] && pkgCats[c].length > 0)
-    .map(c => `<span style="color:${CAT_COLORS[c]}">${pkgCats[c].length} ${CAT_LABELS[c].toLowerCase()}</span>`)
-    .join(' · ');
-  let html = `<div class="qa-summary">${summary}</div>`;
-  // Show first 6 tags from first non-empty categories
-  let shown = 0; const MAX_PREVIEW = 6; let previewTags = '';
+  // Category breakdown as primary snapshot view
+  let html = '<div class="qa-breakdown">';
   for (const c of CAT_ORDER) {
-    if (!pkgCats[c]) continue;
-    for (const p of pkgCats[c]) {
-      if (shown >= MAX_PREVIEW) break;
-      previewTags += tag(p, c);
-      shown++;
-    }
-    if (shown >= MAX_PREVIEW) break;
+    if (!pkgCats[c] || pkgCats[c].length === 0) continue;
+    html += `<span class="qa-cb" style="color:${CAT_COLORS[c]}"><span class="cb-num">${pkgCats[c].length}</span>${CAT_LABELS[c]}</span>`;
   }
-  html += previewTags;
-  if (totalPkgs > MAX_PREVIEW) {
-    // Expandable grouped list
+  html += '</div>';
+  // Expandable: grouped list with app tags
+  if (totalPkgs > 0) {
     let grouped = '';
     for (const c of CAT_ORDER) {
       if (!pkgCats[c] || pkgCats[c].length === 0) continue;
@@ -336,7 +327,7 @@ function renderQA(pkgCats, totalPkgs) {
       grouped += pkgCats[c].map(p => tag(p, c)).join('');
     }
     html += `<div class="qa-hidden" id="qx${id}">${grouped}</div>`;
-    html += ` <span class="qa-more" onclick="document.getElementById('qx${id}').classList.toggle('qa-open');this.textContent=this.textContent.startsWith('+')?'▴ less':'+${totalPkgs-MAX_PREVIEW} more'">+${totalPkgs-MAX_PREVIEW} more</span>`;
+    html += `<span class="qa-more" onclick="document.getElementById('qx${id}').classList.toggle('qa-open');this.textContent=this.textContent.startsWith('See')?'▴ Collapse':'See all ${totalPkgs} →'">See all ${totalPkgs} →</span>`;
   }
   return html;
 }
