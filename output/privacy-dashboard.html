@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Android App Privacy Audit — 26 Apps</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f1117; color: #e0e0e0; padding: 20px; font-size: 12px; }
+  h1 { font-size: 20px; margin-bottom: 2px; color: #fff; }
+  .subtitle { color: #888; font-size: 12px; margin-bottom: 16px; }
+
+  /* Cards */
+  .cards { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
+  .card { background: #1a1d27; border: 1px solid #2a2d37; border-radius: 6px; padding: 10px 14px; }
+  .card .num { font-size: 22px; font-weight: 700; color: #fff; }
+  .card .label { font-size: 10px; color: #888; }
+  .card.red .num { color: #ef4444; }
+  .card.amber .num { color: #f59e0b; }
+  .card.blue .num { color: #3b82f6; }
+
+  /* Key insight box */
+  .insight-box { background: #1a1d27; border: 1px solid #ef444440; border-left: 3px solid #ef4444; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px; line-height: 1.5; }
+  .insight-box strong { color: #ef4444; }
+
+  /* Filters */
+  .filters { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
+  .filters label { font-size: 11px; color: #888; }
+  .filters select, .filters input { background: #1a1d27; border: 1px solid #2a2d37; color: #e0e0e0; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
+  .filters input { width: 180px; }
+
+  /* Legend */
+  .legend { display: flex; gap: 14px; margin-bottom: 10px; font-size: 11px; color: #888; flex-wrap: wrap; }
+  .legend span { display: inline-flex; align-items: center; gap: 3px; }
+  .legend .dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+  .dot-pc { background: #ef4444; }
+  .dot-p { background: #f59e0b; }
+  .dot-c { background: #8b5cf6; }
+  .dot-none { background: #1a1d27; border: 1px solid #333; }
+
+  /* Section labels above table */
+  .section-labels { display: flex; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; color: #666; }
+  .sl-silent { margin-left: 232px; color: #ef4444; padding: 3px 8px; background: #ef444410; border-radius: 3px; }
+  .sl-visible { color: #22c55e; padding: 3px 8px; background: #22c55e10; border-radius: 3px; margin-left: 8px; }
+
+  /* Table */
+  .table-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid #2a2d37; }
+  table { border-collapse: collapse; width: 100%; font-size: 11px; white-space: nowrap; }
+  th { background: #14161e; color: #777; font-weight: 600; text-transform: uppercase; font-size: 9px; letter-spacing: 0.3px; padding: 5px 5px; text-align: center; border-bottom: 2px solid #2a2d37; cursor: pointer; user-select: none; }
+  th:first-child { text-align: left; padding-left: 8px; }
+  th:hover { color: #fff; }
+  td { padding: 3px 5px; border-bottom: 1px solid #1a1d27; vertical-align: middle; text-align: center; line-height: 1.3; }
+  td:first-child { text-align: left; padding-left: 8px; }
+  tr:hover td { background: #161923; }
+
+  /* Column group borders */
+  .col-silent-start { border-left: 2px solid #ef444440; }
+  .col-amber-start { border-left: 2px solid #f59e0b40; }
+  .col-health-start { border-left: 2px solid #22c55e40; }
+  .col-dark-start { border-left: 2px solid #8b5cf640; }
+
+  /* Dark pattern tags */
+  .dp-tag { display: inline-block; background: #8b5cf615; color: #a78bfa; border: 1px solid #8b5cf630; border-radius: 3px; padding: 1px 5px; margin: 1px; font-size: 9px; }
+
+  /* App name */
+  .app-name { font-weight: 600; color: #fff; font-size: 11px; }
+  .app-pkg { color: #555; font-size: 9px; display: block; line-height: 1.2; }
+
+  /* Category */
+  .cat { padding: 1px 6px; border-radius: 8px; font-size: 9px; font-weight: 500; }
+  .cat-social { background: #3b82f615; color: #60a5fa; }
+  .cat-fintech { background: #22c55e15; color: #4ade80; }
+  .cat-lending { background: #ef444415; color: #f87171; }
+  .cat-food-delivery { background: #f59e0b15; color: #fbbf24; }
+  .cat-quick-commerce { background: #f59e0b15; color: #fbbf24; }
+  .cat-ride-hailing { background: #8b5cf615; color: #a78bfa; }
+  .cat-entertainment { background: #ec489915; color: #f472b6; }
+  .cat-messaging { background: #14b8a615; color: #2dd4bf; }
+  .cat-utility { background: #64748b15; color: #94a3b8; }
+  .cat-payments { background: #22c55e15; color: #4ade80; }
+  .cat-travel { background: #0ea5e915; color: #38bdf8; }
+  .cat-ai { background: #a855f715; color: #c084fc; }
+  .cat-productivity { background: #64748b15; color: #94a3b8; }
+
+  /* Signal cells */
+  .s { width: 24px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; font-size: 7px; font-weight: 800; letter-spacing: -0.3px; }
+  .s-pc { background: #ef4444; color: #fff; }
+  .s-p { background: #f59e0b; color: #000; }
+  .s-c { background: #8b5cf6; color: #fff; }
+  .s-none { background: transparent; color: #222; }
+
+  /* Yes/No */
+  .y { color: #ef4444; font-weight: 700; font-size: 10px; }
+  .n { color: #2a2d37; font-size: 10px; }
+
+  /* Score */
+  .score { font-weight: 700; font-size: 12px; }
+  .sc-h { color: #ef4444; }
+  .sc-m { color: #f59e0b; }
+  .sc-l { color: #22c55e; }
+
+  /* Number */
+  .nh { color: #ef4444; font-weight: 600; }
+  .nm { color: #f59e0b; font-weight: 600; }
+  .nl { color: #888; }
+
+  /* Runtime perms - compact */
+  .rt { white-space: normal; max-width: 180px; line-height: 1.4; text-align: left; }
+  .pt { display: inline; font-size: 9px; color: #999; }
+  .pt.sen { color: #f87171; font-weight: 600; }
+  .pt::after { content: ', '; color: #444; }
+  .pt:last-child::after { content: ''; }
+
+  /* Dark count */
+  .dk { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; font-weight: 700; font-size: 9px; }
+  .dk-h { background: #ef444430; color: #f87171; }
+  .dk-m { background: #f59e0b25; color: #fbbf24; }
+  .dk-l { background: #22c55e15; color: #4ade80; }
+
+  /* Queried apps column */
+  .qa { white-space: normal; max-width: 220px; line-height: 1.5; text-align: left; }
+  .qa-tag { display: inline-block; padding: 0px 4px; border-radius: 3px; font-size: 9px; margin: 1px; background: #1e2130; color: #777; }
+  .qa-tag.qa-known { background: #3b82f615; color: #60a5fa; }
+  .qa-tag.qa-root { background: #ef444415; color: #f87171; }
+  .qa-tag.qa-meta { background: #8b5cf615; color: #a78bfa; }
+  .qa-more { font-size: 9px; color: #555; cursor: pointer; }
+  .qa-more:hover { color: #888; }
+
+  /* Group header rows */
+  .group-header th { background: #0f1117; padding: 2px 5px; font-size: 8px; border-bottom: 1px solid #2a2d37; }
+  .gh-silent { color: #ef4444; }
+  .gh-amber { color: #f59e0b; }
+  .gh-health { color: #22c55e; }
+  .gh-meta { color: #3b82f6; }
+
+  footer { margin-top: 16px; color: #444; font-size: 10px; text-align: center; }
+
+  /* Scoring methodology */
+  .scoring-method { margin: 8px 0; background: #12141c; border: 1px solid #2a2d37; border-radius: 6px; }
+  .scoring-method summary { padding: 8px 14px; cursor: pointer; font-size: 12px; font-weight: 600; color: #aaa; list-style: none; }
+  .scoring-method summary::-webkit-details-marker { display: none; }
+  .scoring-method[open] summary { border-bottom: 1px solid #2a2d37; color: #e0e0e0; }
+  .scoring-body { padding: 12px 16px; font-size: 12px; line-height: 1.6; color: #ccc; }
+  .scoring-body p { margin: 0 0 10px; }
+  .score-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .score-table th { background: #1a1d27; color: #888; text-transform: uppercase; font-size: 9px; letter-spacing: 0.5px; padding: 6px 10px; text-align: left; border-bottom: 1px solid #2a2d37; }
+  .score-table td { padding: 8px 10px; border-bottom: 1px solid #1e2130; vertical-align: top; line-height: 1.5; }
+  .score-table code { background: #1e2130; padding: 1px 5px; border-radius: 3px; font-size: 10px; color: #f59e0b; }
+
+  /* Tooltip */
+  #tip { position: fixed; background: #1a1d27; color: #e0e0e0; border: 1px solid #3b82f6; padding: 12px 16px; border-radius: 6px; font-size: 12px; white-space: normal; width: 360px; max-width: 90vw; z-index: 9999; pointer-events: none; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; box-shadow: 0 4px 24px rgba(0,0,0,0.6); display: none; }
+</style>
+</head>
+<body>
+
+<h1>Android App Privacy Audit — 26 Apps</h1>
+<p class="subtitle">APK manifest + decompiled code analysis · apktool + jadx · Dec 2026</p>
+
+<div class="cards" id="cards"></div>
+
+<div class="insight-box">
+  <strong>How to read this table — 3 zones:</strong><br>
+  <strong style="color:#ef4444">🔴 SILENT</strong> = app does this without any user knowledge — discovering installed apps, reading clipboard, fingerprinting device. No popup, no consent, nothing.<br>
+  <strong style="color:#f59e0b">🟡 USER APPROVES</strong> = user sees an Android permission popup ("Allow app to access contacts?") and must tap Allow. P+C = approved AND code uses it. P = declared but code not confirmed. C = code found but shouldn't work without permission.<br>
+  <strong style="color:#22c55e">🟢 HEALTH</strong> = requires separate Health Connect consent screen. Declared in manifest but only activates when user explicitly approves in Health Connect.<br>
+  <strong style="color:#3b82f6">Sig /15</strong> = count of all P/C/P+C cells across the red + amber zones (one per column). <strong>#Pkgs</strong> = named apps silently checked. <strong>#Int</strong> = broad intents for app discovery. <strong style="color:#8b5cf6">Dark Patterns</strong> = deceptive UX (hover each tag for detail + code snippet). These are independent dimensions — not summed.
+</div>
+
+<details class="scoring-method">
+<summary>Scoring methodology — how to read the numbers ▸</summary>
+<div class="scoring-body">
+<p>No single composite score. Three independent raw counts so you can judge each dimension separately.</p>
+<table class="score-table">
+<tr><th>Column</th><th>What it counts</th><th>Range</th></tr>
+<tr><td><strong>Sig (/15)</strong></td><td>Active privacy signals. A signal counts if <strong>either</strong> the Android permission is declared (P) OR the matching API code is confirmed in decompiled source (C). P, C, and P+C all count as 1. All 15 signals match the individual columns: WiFi, Device ID, Clipboard, Accessibility, Screen Capture, Camera/Mic, Network, Storage, UI Overlay, Contacts, SMS, Call Log, Location, Bluetooth, Calendar.</td><td>0–15</td></tr>
+<tr><td><strong>#Pkgs</strong></td><td>Named packages in <code>&lt;queries&gt;&lt;package&gt;</code>. Each is a specific app this app silently checks for — no popup, no log. Tells the app exactly what's installed on your phone.</td><td>0–100+</td></tr>
+<tr><td><strong>#Int</strong></td><td>Broad intents in <code>&lt;queries&gt;&lt;intent&gt;</code>. Each intent discovers all apps matching that action (e.g., MAIN finds every app with a home icon, VIEW finds all browsers). Wider net than named packages.</td><td>0–30+</td></tr>
+</table>
+<p style="margin-top:8px;color:#888;font-size:11px"><strong>Why no composite:</strong> Packages and intents are unbounded and would dominate any weighted sum. A lending app with 5 packages but 13/15 signals is a very different risk profile from a ride-hailing app with 94 packages but 5/15 signals. Separate numbers let you see both dimensions clearly.</p>
+<p style="margin-top:6px;color:#888;font-size:11px"><strong>Dark patterns</strong> (purple column, far right) are tracked separately — not part of the signal score. These are deceptive UX techniques found in decompiled code, not privacy permissions. Six types checked: fake urgency, fake scarcity, confirm-shaming, exit interception, forced continuity, nagging permission.</p>
+</div>
+</details>
+
+<div class="filters">
+  <label>Category:</label>
+  <select id="catFilter" onchange="filterTable()"><option value="">All</option></select>
+  <label>Search:</label>
+  <input type="text" id="searchBox" placeholder="App name..." oninput="filterTable()">
+  <label>Sort:</label>
+  <select id="sortBy" onchange="sortTable()">
+    <option value="signals">Signals (/15)</option>
+    <option value="name">App Name</option>
+    <option value="pkgs">Named Packages</option>
+    <option value="intents">Intents</option>
+    <option value="dark">Dark Patterns</option>
+  </select>
+</div>
+
+<div class="table-wrap">
+<table id="mainTable">
+<thead>
+<tr class="group-header">
+  <th colspan="2"></th>
+  <th colspan="2" class="gh-meta">SCORES</th>
+  <th colspan="12" class="gh-silent" style="border-left:2px solid #ef444440">🔴 SILENT — no user knowledge, no popup, no consent</th>
+  <th colspan="6" class="gh-amber" style="border-left:2px solid #f59e0b40">🟡 USER APPROVES — permission popup required</th>
+  <th class="gh-health" style="border-left:2px solid #22c55e40">🟢 HEALTH</th>
+  <th class="gh-meta" style="border-left:2px solid #8b5cf640; color:#8b5cf6">DECEPTIVE UX</th>
+</tr>
+<tr>
+  <th style="min-width:140px;text-align:left">App</th>
+  <th data-t="App category">Cat</th>
+  <th data-t="Active privacy signals out of 15. Counts every P, C, or P+C cell across the red + amber zones. All 15 signals have a matching column: WiFi, Device ID, Clipboard, Accessibility, Screen Capture, Camera/Mic, Network, Storage, UI Overlay, Contacts, SMS, Call Log, Location, Bluetooth, Calendar.">Sig</th>
+  <th data-t="Number of broad intents declared in the queries block. Each intent lets the app discover all apps that handle that action — MAIN finds every app with a home icon, VIEW finds all browsers, DIAL finds all phone apps, etc. More intents = wider silent discovery.">#Int</th>
+  <th class="col-silent-start" data-t="MAIN+LAUNCHER query intent. Lets the app call queryIntentActivities() to get a list of EVERY app with a home screen icon on your phone. Functionally equivalent to QUERY_ALL_PACKAGES but with ZERO Google Play scrutiny. The app knows your full app inventory — fintech, dating, health, political — without asking.">MAIN</th>
+  <th data-t="Number of specific apps named in the queries/package XML block. The app can silently check whether each of these is installed. Used to profile you: do you have lending apps (credit risk), competitor apps (switching intent), work apps (employment), root tools (security bypass).">#Pkgs</th>
+  <th style="min-width:200px" data-t="The specific apps this app silently checks for. No permission, no popup, no log. Blue = known apps, Purple = Meta family, Red = root/hack detection tools.">Silently Queries These Apps</th>
+  <th data-t="WiFi SSID/BSSID collection. Uses ACCESS_WIFI_STATE (install-time, no popup) + WifiManager APIs. Your WiFi network name and router MAC address reveal your physical location without GPS — home, office, coffee shop. Can be mapped to location databases. Also reveals if you're on corporate/enterprise WiFi (employment signal).">WiFi</th>
+  <th data-t="Device ID fingerprinting. Reads ANDROID_ID, Advertising ID, or hardware identifiers. No permission needed for ANDROID_ID — any app can read it. Creates a persistent unique fingerprint that tracks you across apps, even after reinstall. Used for cross-app tracking, fraud detection, and ad targeting.">DevID</th>
+  <th data-t="Clipboard reading via ClipboardManager.getPrimaryClip(). NO permission required — any app can read your clipboard at any time. Whatever you last copied — passwords, OTPs, crypto addresses, bank account numbers, private messages — is accessible. Android 12+ shows a small toast notification, but the app already has the data.">Clip</th>
+  <th data-t="Accessibility service patterns found in code (AccessibilityService, onAccessibilityEvent). If enabled, can read ALL text on screen across ALL apps — passwords, messages, bank balances. Can also tap buttons and fill forms in other apps. Requires user to manually enable in Settings. Most apps use this legitimately for screen reader support, but combined with 'nagging permission' dark pattern, it's an abuse vector.">A11y</th>
+  <th data-t="Screen capture / MediaProjection API found in code. Can capture screenshots or record the screen. No permission declaration needed — just a one-time system dialog. Can silently capture sensitive content: banking screens, private chats, authentication codes. Rarely legitimate outside screen recording apps.">Scrn</th>
+  <th data-t="Camera and microphone access. Requires CAMERA + RECORD_AUDIO permissions (runtime popup). Once granted, can capture photos, video, and audio. Combined with foreground service, can record in background. 24/26 apps in this dataset declare camera/mic.">Cam</th>
+  <th data-t="Network state profiling. Uses ACCESS_NETWORK_STATE (install-time, no popup). Reads connection type (WiFi/mobile/VPN), carrier name, signal strength, roaming status. ALL 26 apps have this — it's nearly universal. Reveals if you're on WiFi vs mobile, which carrier you use, and whether you're using a VPN.">Net</th>
+  <th data-t="Storage access. Uses READ_EXTERNAL_STORAGE or MANAGE_EXTERNAL_STORAGE (varies by Android version). Can read files outside the app's sandbox — photos, downloads, documents. Android 13+ scoped storage limits this, but older permissions still declared for backwards compatibility. 22/26 apps declare this.">Stor</th>
+  <th data-t="UI manipulation / draw-over-apps. Uses SYSTEM_ALERT_WINDOW permission. Can draw floating windows on top of other apps — legitimate for chat bubbles and PiP, but also enables clickjacking (invisible overlay captures taps meant for another app) and phishing overlays that mimic login screens. 9/26 apps declare this.">UI</th>
+  <th class="col-amber-start" data-t="Contact list harvesting. Requires READ_CONTACTS runtime permission — user sees 'Allow access to contacts?' popup and must tap Allow. Once granted, app can read your entire contact list: names, phone numbers, emails, photos, employers, birthdays. Often uploaded to servers for 'friend finding' but also used to build social graphs and pressure networks (especially by lending apps for debt collection).">Cont</th>
+  <th data-t="SMS reading. Requires READ_SMS runtime permission — user sees popup. Google heavily restricts this since 2019: only default SMS apps allowed. Indian lending apps got exemptions for OTP verification. Once granted, app can read ALL your SMS messages — OTPs, bank alerts, transaction notifications, personal messages. Lending apps use this to check your bank balance, loan obligations, and spending patterns from SMS alerts.">SMS</th>
+  <th data-t="Call log access. Requires READ_CALL_LOG runtime permission — user sees popup. Google restricts this to default dialer apps only. Reveals who you talk to, how often, call duration, missed calls. Lending apps use this for 'alternative credit scoring' — inferring your social network quality and stability.">Call</th>
+  <th data-t="Location tracking. Requires ACCESS_FINE_LOCATION or ACCESS_COARSE_LOCATION — user sees popup. Fine = GPS-level (±3m), Coarse = cell tower (±1km). If ACCESS_BACKGROUND_LOCATION is also granted, app tracks you even when closed. Reveals home address, workplace, daily routines, places visited (hospitals, bars, religious sites, political events).">Loc</th>
+  <th data-t="Bluetooth scanning. Requires BLUETOOTH_SCAN permission on Android 12+ — user sees popup. Can discover nearby Bluetooth devices: headphones, smartwatches, cars, medical devices, other phones. Reveals physical proximity to other people/devices, can be used for indoor location tracking (Bluetooth beacons), and identifies device ownership patterns.">BT</th>
+  <th data-t="Calendar access. Requires READ_CALENDAR runtime permission — user sees popup. Can read all calendar events: meetings, doctor appointments, travel plans, personal events. Reveals your schedule, employer (work meetings), travel patterns, health appointments, and social life. WRITE_CALENDAR permission can also inject events (spam/ads).">Cal</th>
+  <th class="col-health-start" data-t="Health Connect permissions. Number of health data types the app has declared access to (steps, heart rate, sleep, weight, blood glucose, menstruation, etc). Requires SEPARATE consent in Health Connect app — not a standard Android popup. Once approved, can read health data continuously in background. Count of 40+ means the app wants access to virtually every health metric available.">Hlth</th>
+  <th class="col-dark-start" style="min-width:160px" data-t="Dark patterns found in decompiled code. These are deceptive UX techniques: fake urgency (countdown timers), fake scarcity ('only 2 left'), confirm-shaming ('No thanks, I prefer paying more'), exit interception (blocking back button), forced continuity (auto-renew defaults), nagging permission (repeated re-prompts after user declines). Not part of the privacy signal score — tracked separately as a UX manipulation indicator.">Dark Patterns</th>
+</tr>
+</thead>
+<tbody id="tbody"></tbody>
+</table>
+</div>
+
+<footer>Generated from APK decompilation · analyze_apks.py · 26 apps · Dec 2026</footer>
+
+<script>
+const DATA = [{"name": "IndiGo", "pkg": "in.goindigo.android", "category": "Travel", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 5, "signals": {"wifi": "P+C", "contacts": "C", "sms": "C", "calllog": "", "deviceid": "C", "location": "P+C", "bluetooth": "C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Notifications"], "runtime_count": 3, "score": 17, "dark_count": 3, "health_count": 0, "named_pkgs": "com.tatadigital.tcp.dev; com.tatadigital.tcp; com.google.android.apps.maps; com.facebook.katana; com.instagram.android", "signal_count": 10, "intent_count": 8, "dark_patterns": ["Fake urgency", "Exit interception", "Nagging permission"]}, {"name": "Zomato", "pkg": "com.application.zomato", "category": "Food Delivery", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 14, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "Phone State", "Call Phone", "Notifications"], "runtime_count": 8, "score": 31, "dark_count": 5, "health_count": 1, "named_pkgs": "com.google.android.apps.maps; com.carthero.driver; com.android.chrome; com.grofers.customerapp; com.application.zomato.district; com.google.android.googlequicksearchbox; net.one97.paytm; com.samsung.android.spay; com.samsung.android.samsungpay.gear; com.google.android.aicore; com.google.android.gms.policy_cast_dynamite; in.amazon.mShop.android.shopping; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 10, "intent_count": 17, "dark_patterns": ["Fake urgency", "Fake scarcity", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Dhan", "pkg": "com.dhan.live", "category": "Fintech", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 1, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "C", "location": "P+C", "bluetooth": "P", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "Notifications"], "runtime_count": 6, "score": 15, "dark_count": 4, "health_count": 0, "named_pkgs": "in.org.npci.upiapp", "signal_count": 12, "intent_count": 7, "dark_patterns": ["Fake urgency", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Google Agentspace", "pkg": "com.google.android.apps.agentspace", "category": "Productivity", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 13, "signals": {"wifi": "P", "contacts": "", "sms": "", "calllog": "", "deviceid": "C", "location": "C", "bluetooth": "C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Camera", "Mic", "Notifications"], "runtime_count": 3, "score": 19, "dark_count": 3, "health_count": 0, "named_pkgs": "com.google.corplogin.android; com.android.chrome; com.microsoft.emmx; org.mozilla.firefox; com.google.android.apps.internal.assistant; com.google.android.apps.chrome; com.azure.authenticator; com.microsoft.identity.testuserapp; com.microsoft.windowsintune.companyportal; com.microsoft.mockauthapp; com.microsoft.mockcp; com.microsoft.mockltw; com.microsoft.appmanager", "signal_count": 10, "intent_count": 3, "dark_patterns": ["Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "YouTube", "pkg": "com.google.android.youtube", "category": "Entertainment", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 14, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "Phone State", "Notifications"], "runtime_count": 7, "score": 32, "dark_count": 2, "health_count": 0, "named_pkgs": "com.google.android.apps.youtube.music; com.google.android.apps.youtube.gaming; com.google.android.apps.youtube.kids; com.google.android.apps.youtube.unplugged; com.google.android.apps.youtube.creator; com.google.android.apps.youtube.mango; com.google.android.apps.youtube.producer; com.google.android.youtube.sandbox; com.android.vending; com.google.android.apps.maps; com.google.android.apps.meetings; com.google.android.gm; com.google.android.apps.tachyon; com.google.android.apps.chrome", "signal_count": 12, "intent_count": 17, "dark_patterns": ["Exit interception", "Forced continuity"]}, {"name": "Grab", "pkg": "com.grabtaxi.passenger", "category": "Ride-hailing", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 28, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "P", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "BG Location", "Read Contacts", "Camera", "Mic", "Calendar", "Write Cal", "BT Connect", "Phone State", "Call Phone", "Notifications"], "runtime_count": 12, "score": 48, "dark_count": 5, "health_count": 0, "named_pkgs": "com.ubercab; com.android.calendar; com.viber.voip; com.whatsapp; com.zing.zalo; org.telegram.messenger; com.global.foodpanda.android; sg.ndi.sp; sg.com.gxs.app; com.grabtaxi.passenger; com.facebook.orca; jp.naver.line.android; com.grabtaxi.passenger.beta; com.facebook.katana; android.autoinstalls.config.samsung; android.autoinstalls.config.Xioami.model; android.autoinstalls.config.oppo; android.autoinstalls.config.sony.xperia; android.autoinstalls.oneplus; android.autoinstalls.google.nexus; android.autoinstalls.motorola.layout; android.autoinstalls.lge; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent; com.coloros.assistantscreen; com.oplus.metis; com.oplus.pantanal.ums", "signal_count": 14, "intent_count": 23, "dark_patterns": ["Fake urgency", "Confirm-shaming", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Blinkit", "pkg": "com.grofers.customerapp", "category": "Quick Commerce", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 29, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "Phone State", "Notifications"], "runtime_count": 7, "score": 40, "dark_count": 5, "health_count": 0, "named_pkgs": "com.android.chrome; com.chrome.beta; com.chrome.dev; com.google.android.talk; com.google.android.apps.docs; com.google.android.gm; com.google.android.googlequicksearchbox; com.google.android.apps.bard; com.google.android.apps.maps; com.facebook.katana; com.facebook.lite; com.facebook.orca; com.whatsapp; com.twitter.android; com.instagram.android; com.google.android.apps.messaging; com.android.mms; com.Slack; com.application.zomato; com.blinkit.delivery; com.grofers.customerapp; com.blinkit.bistro; com.application.zomato.district; com.grofers.customerapp.lit; net.one97.paytm; com.samsung.android.spay; com.samsung.android.samsungpay.gear; in.amazon.mShop.android.shopping; com.samsung.android.mapsagent", "signal_count": 11, "intent_count": 15, "dark_patterns": ["Fake urgency", "Fake scarcity", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Instagram", "pkg": "com.instagram.android", "category": "Social", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 46, "signals": {"wifi": "P", "contacts": "P", "sms": "", "calllog": "P", "deviceid": "P", "location": "P", "bluetooth": "P", "calendar": "", "clipboard": "", "accessibility": "", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Read Contacts", "Call Log", "Camera", "Mic", "BT Connect", "Phone State", "Call Phone", "Notifications"], "runtime_count": 9, "score": 54, "dark_count": 0, "health_count": 0, "named_pkgs": "com.facebook.katana; com.facebook.wakizashi; com.instagram.lite; com.whatsapp; com.google.ar.core; com.facebook.stella; com.facebook.stella_debug; com.google.android.gms.policy_cast_dynamite; tech.butterfly.app; com.replit.app; com.arco.youware; com.emergentagent.app; dev.a0.android.app; com.google.android.apps.labs.language.tailwind; com.openai.chatgpt; com.google.android.apps.bard; com.microsoft.copilot; ai.perplexity.app.android; com.anthropic.claude; ai.replika.app; ai.character.app; com.quora.poe; com.inflection.pi; net.dinglisch.android.taskerm; com.ifttt.ifttt; com.zapier.android; com.arlosoft.macrodroid; com.llamalab.automate; io.homeassistant.companion.android; notion.id; com.formagrid.airtable; com.facebook.aura; com.android.vending; com.facebook.orca; com.instagram.android; com.instagram.barcelona; com.twitter.android; com.facebook.appmanager; com.facebook.system; com.facebook.services; com.LogiaGroup.LogiaDeck; com.google.android.apps.maps; com.spotify.music; com.spotify.music.debug; com.spotify.music.canary; com.spotify.music.partners", "signal_count": 9, "intent_count": 18, "dark_patterns": []}, {"name": "Klarna", "pkg": "com.myklarnamobile", "category": "Fintech", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 69, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "BT Connect", "Phone State", "Notifications"], "runtime_count": 8, "score": 71, "dark_count": 4, "health_count": 0, "named_pkgs": "me.lyft.android; com.ubercab; com.waze; com.citymapper.app.release; com.tranzmate; de.stocard.stocard; com.noshufou.android.su; com.noshufou.android.su.elite; eu.chainfire.supersu; com.koushikdutta.superuser; com.thirdparty.superuser; com.yellowes.su; com.topjohnwu.magisk; com.kingroot.kinguser; com.kingo.root; com.smedialink.oneclickroot; com.zhiqupk.root.global; com.alephzain.framaroot; com.koushikdutta.rommanager; com.koushikdutta.rommanager.license; com.dimonvideo.luckypatcher; com.chelpus.lackypatch; com.ramdroid.appquarantine; com.ramdroid.appquarantinepro; com.android.vending.billing.InAppBillingService.COIN; com.android.vending.billing.InAppBillingService.LUCK; com.chelpus.luckypatcher; com.blackmartalpha; org.blackmart.market; com.allinone.free; com.repodroid.app; org.creeplays.hack; com.baseappfull.fwd; com.zmapp; com.dv.marketmod.installer; org.mobilism.android; com.android.wp.net.log; com.android.camera.update; cc.madkite.freedom; com.solohsu.android.edxp.manager; org.meowcat.edxposed.manager; com.xmodgame; com.cih.game_cih; com.charles.lpoqasert; catch_.me_.if_.you_.can_; com.devadvance.rootcloak; com.devadvance.rootcloakplus; de.robv.android.xposed.installer; com.saurik.substrate; com.zachspong.temprootremovejb; com.amphoras.hidemyroot; com.amphoras.hidemyrootadfree; com.formyhm.hiderootPremium; com.formyhm.hideroot; me.bmax.apatch; me.weishu.kernelsu; com.rifsxd.ksunext; com.sukisu.ultra; com.samsung.android.spay; com.samsung.android.samsungpay.gear; com.android.systemui; com.google.android.apps.maps; com.myklarnamobile; com.facebook.katana; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent; com.google.android.webview; com.android.webview", "signal_count": 12, "intent_count": 16, "dark_patterns": ["Confirm-shaming", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Netflix", "pkg": "com.netflix.mediaclient", "category": "Entertainment", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 21, "signals": {"wifi": "P+C", "contacts": "", "sms": "C", "calllog": "", "deviceid": "C", "location": "C", "bluetooth": "P+C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Camera", "Mic", "Notifications"], "runtime_count": 3, "score": 32, "dark_count": 2, "health_count": 0, "named_pkgs": "com.facebook.katana; com.facebook.lite; com.facebook.orca; com.facebook.mlite; com.instagram.android; jp.naver.line.android; com.snapchat.android; com.twitter.android; com.whatsapp; com.kakao.talk; com.google.android.gm; com.google.android.apps.messaging; com.netflix.partner.activation; com.android.vending; com.google.android.modulemetadata; com.google.mainline.go.primary; com.google.mainline.primary; com.android.modulemetadata; com.huawei.hwid; com.netflix.kids; com.google.android.gms.policy_cast_dynamite", "signal_count": 10, "intent_count": 12, "dark_patterns": ["Exit interception", "Forced continuity"]}, {"name": "Ola", "pkg": "com.olacabs.customer", "category": "Ride-hailing", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 9, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Read SMS", "Send SMS", "Receive SMS", "Camera", "Mic", "Phone State", "Call Phone", "Notifications"], "runtime_count": 11, "score": 33, "dark_count": 4, "health_count": 0, "named_pkgs": "com.facebook.katana; com.instagram.android; com.google.android.apps.maps; in.amazon.mShop.android.shopping; com.android.chrome; com.tatadigital.tcp.dev; com.tatadigital.tcp; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 12, "intent_count": 23, "dark_patterns": ["Fake urgency", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "ChatGPT", "pkg": "com.openai.chatgpt", "category": "AI", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 42, "signals": {"wifi": "P+C", "contacts": "P", "sms": "P+C", "calllog": "P", "deviceid": "P+C", "location": "P", "bluetooth": "P", "calendar": "P", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Read SMS", "Send SMS", "Call Log", "Camera", "Mic", "Calendar", "Write Cal", "BT Connect", "Phone State", "Call Phone", "Notifications"], "runtime_count": 14, "score": 61, "dark_count": 1, "health_count": 43, "named_pkgs": "com.spotify.music; com.onepassword.android; com.google.android.apps.healthdata; com.google.android.gm; com.google.android.apps.maps; com.google.android.contacts; com.google.android.youtube; com.linkedin.android; com.ubercab; com.waymo.carapp; me.lyft.android; com.google.android.apps.messaging; com.samsung.android.messaging; com.android.mms; com.instagram.android; com.instagram.lite; com.facebook.orca; com.facebook.mlite; com.facebook.katana; com.whatsapp; com.whatsapp.w4b; org.telegram.messenger; org.thunderdog.challegram; org.thoughtcrime.securesms; com.kakao.talk; com.viber.voip; com.zing.zalo; com.tencent.mm; jp.naver.line.android; com.snapchat.android; com.google.android.gm.lite; com.microsoft.office.outlook; com.samsung.android.email.provider; com.yahoo.mobile.client.android.mail; com.zhiliaoapp.musically; com.ss.android.ugc.trill; com.twitter.android; com.android.vending; com.google.android.gms; com.heytap.market; com.oppo.market; com.android.chrome", "signal_count": 12, "intent_count": 29, "dark_patterns": ["Forced continuity"]}, {"name": "Piramal Finance", "pkg": "com.piramal.app.pchf", "category": "Lending", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 5, "signals": {"wifi": "P+C", "contacts": "C", "sms": "P+C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read SMS", "Receive SMS", "Camera", "Mic", "BT Scan", "BT Connect", "Phone State", "Notifications"], "runtime_count": 10, "score": 35, "dark_count": 3, "health_count": 0, "named_pkgs": "in.gov.uidai.facerd.nonprod; in.gov.uidai.facerd; in.gov.uidai.facerdplus.nonprod; in.gov.uidai.facerdplus; in.gov.uidai.mAadhaarPlus", "signal_count": 13, "intent_count": 29, "dark_patterns": ["Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Rapido", "pkg": "com.rapido.passenger", "category": "Ride-hailing", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 34, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "Phone State", "Call Phone", "Notifications"], "runtime_count": 8, "score": 56, "dark_count": 5, "health_count": 0, "named_pkgs": "com.google.android.apps.nbu.paisa.user; com.phonepe.app; in.org.npci.upiapp; net.one97.paytm; com.dreamplug.androidapp; com.IndianBank.IndOASIS; com.snapwork.hdfc; air.app.scb.breeze.android.main.in.prod; in.amazon.mShop.android.shopping; com.upi.axispay; com.enstage.wibmo.hdfc; com.whatsapp; cred_InApp; com.csam.icici.bank.imobile; com.freecharge.android; com.myairtelapp; com.bankofbaroda.upi; com.icicibank.pockets; com.android.chrome; com.tatadigital.tcp.dev; com.tatadigital.tcp; com.pubmatic.openwrapapp; com.einnovation.temu; com.android.vending; com.google.android.youtube; com.google.android.gm; com.google.android.googlequicksearchbox; com.google.android.calculator; com.google.android.deskclock; com.google.android.apps.maps; com.facebook.katana; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 13, "intent_count": 29, "dark_patterns": ["Fake urgency", "Confirm-shaming", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Shazam", "pkg": "com.shazam.android", "category": "Entertainment", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 14, "signals": {"wifi": "P", "contacts": "", "sms": "C", "calllog": "", "deviceid": "C", "location": "P+C", "bluetooth": "", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "", "uimanip": "P"}, "runtime": ["Coarse Location", "Mic", "Notifications"], "runtime_count": 3, "score": 22, "dark_count": 3, "health_count": 0, "named_pkgs": "com.spotify.music; com.apple.android.music; com.apple.android.music.classical; deezer.android.app; com.google.android.apps.youtube.music; com.google.android.youtube; com.audiomack; com.anghami; com.afmobi.boomplayer; com.amazon.mp3; com.whatsapp; com.zhiliaoapp.musically; com.apple.atve.androidtv.appletv; com.shazam.android", "signal_count": 11, "intent_count": 5, "dark_patterns": ["Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Spotify", "pkg": "com.spotify.music", "category": "Entertainment", "qap": false, "has_main": false, "has_view": false, "num_pkgs": 2, "signals": {"wifi": "P", "contacts": "", "sms": "", "calllog": "", "deviceid": "C", "location": "", "bluetooth": "P+C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["BT Connect", "Notifications"], "runtime_count": 2, "score": 8, "dark_count": 2, "health_count": 0, "named_pkgs": "com.google.android.wearable.healthservices; com.google.android.wearable.protolayout.renderer", "signal_count": 7, "intent_count": 2, "dark_patterns": ["Exit interception", "Forced continuity"]}, {"name": "Stashfin", "pkg": "com.stashfin.android", "category": "Lending", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 38, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Read SMS", "Send SMS", "Receive SMS", "Camera", "Mic", "Phone State", "Notifications"], "runtime_count": 10, "score": 47, "dark_count": 4, "health_count": 0, "named_pkgs": "in.amazon.mShop.android.shopping; com.google.android.apps.nbu.paisa.user; com.phonepe.app; net.one97.paytm; in.org.npci.upiapp; com.amazon.mShop.android.shopping; com.mobikwik_new; com.freecharge.android; com.topjohnwu.magisk; com.topjohnwu.magisk.lite; com.topjohnwu.magisk.stub; com.topjohnwu.magisk.canary; com.topjohnwu.magisk.manager; eu.chainfire.supersu; com.kingroot.kinguser; com.kingo.root; de.robv.android.xposed.installer; org.meowcat.edxposed.manager; com.solohsu.android.edxp.manager; com.dimonvideo.luckypatcher; org.sbtools.gameguardian; com.cih.game_cih; re.frida.server; com.applisto.appcloner; com.lbe.parallel.intl; io.va.exposed; app.greyshirts.sslcapture; com.minhui.networkcapture; com.evilsocket.bettercap; com.termux; jackpal.androidterm; com.android.vending; com.huawei.appmarket; com.facebook.katana; com.google.android.apps.maps; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 12, "intent_count": 13, "dark_patterns": ["Confirm-shaming", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "Truecaller", "pkg": "com.truecaller", "category": "Utility", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 33, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "P+C", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Write Contacts", "Read SMS", "Send SMS", "Receive SMS", "Call Log", "Camera", "Mic", "BT Scan", "BT Connect", "Phone State", "Call Phone", "Notifications", "Activity"], "runtime_count": 16, "score": 54, "dark_count": 3, "health_count": 0, "named_pkgs": "se.bankgirot.swish; com.google.android.apps.nbu.paisa.user; com.phonepe.app; net.one97.paytm; in.org.npci.upiapp; com.whatsapp; com.whatsapp.w4b; org.telegram.messenger; org.telegram.messenger.web; org.thunderdog.challegram; com.viber.voip; com.android.vending; com.android.chrome; com.google.android.apps.maps; com.topjohnwu.magisk; eu.chainfire.supersu; com.noshufou.android.su; com.koushikdutta.superuser; com.thirdparty.superuser; com.truecaller; com.truecaller.debug; com.google.market; com.amazon.venezia; com.sec.android.app.samsungapps; com.xiaomi.market; com.huawei.appmarket; com.oppo.market; com.bbk.appstore; com.facebook.katana; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent; com.appnext.nexdk", "signal_count": 13, "intent_count": 27, "dark_patterns": ["Fake urgency", "Forced continuity", "Nagging permission"]}, {"name": "Uber", "pkg": "com.ubercab", "category": "Ride-hailing", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 94, "signals": {"wifi": "P", "contacts": "P", "sms": "", "calllog": "", "deviceid": "P", "location": "P", "bluetooth": "P", "calendar": "", "clipboard": "", "accessibility": "", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "BT Scan", "BT Connect", "Phone State", "Call Phone", "Notifications"], "runtime_count": 9, "score": 88, "dark_count": 0, "health_count": 0, "named_pkgs": "com.ubercab; com.ubercab.rider; com.ubercab.nightly; com.ubercab.presidio; com.ubercab.rider.internal; com.android.settings; com.google.android.gms; com.koushikdutta.superuser; com.noshufou.android.su; com.ramdroid.appquarantine; com.thirdparty.superuser; com.zachspong.temprootremovejb; eu.chainfire.supersu; com.ubercab.eats; com.ubercab.eats.internal; com.ubercab.eats.nightly; com.ubercab.eats.debug; com.ubercab.eats.exo; com.google.android.apps.maps; com.android.chrome; com.chrome.beta; com.chrome.dev; org.mozilla.firefox; com.whatsapp; com.whatsapp.w4b; com.facebook.katana; com.ubercab.presidio.exo; com.ubercab.presidio.development; com.ubercab.driver; com.ubercab.driver.internal; com.ubercab.driver.nightly; com.ubercab.driver.exo; com.ubercab.driver.debug; com.google.android.talk; com.android.mms; com.facebook.orca; com.bbm; com.groupme.android; com.viber.voip; com.skype.raider; com.tencent.mm; com.sina.weibo; jp.naver.line.android; com.kakao.talk; com.paypal.android.p2pmobile; com.venmo; jp.ne.paypay.android.app; com.mnsoft.mappyobn; com.nhn.android.nmap; com.skt.tmap.ku; ru.dublgis.dgismobile; com.waze; ru.yandex.yandexnavi; com.cornershopapp.android; com.postmates.android; com.postmates.android.beta; com.postmates.android.nightly; com.postmates.android.debug; com.postmates.android.exo; com.ubercab.fleet; com.ubercab.fleet.internal; com.ubercab.fleet.nightly; com.ubercab.fleet.development; com.ubercab.fleet.exo; com.ubercab.freight; com.ubercab.freight.internal; com.ubercab.freight.nightly; com.ubercab.freight.development; com.ubercab.freight.exo; com.ubercab.uberlite; com.ubercab.uberlite.internal; com.ubercab.uberlite.nightly; com.ubercab.uberlite.development; com.ubercab.uberlite.exo; com.uber.restaurants; com.uber.restaurants.beta; com.uber.restaurants.nightly; com.uber.restaurants.development; com.uber.restaurants.exo; com.uber.restaurantmanager; com.uber.restaurantmanager.internal; com.uber.restaurantmanager.nightly; com.uber.restaurantmanager.development; com.uber.restaurantmanager.exo; com.uber.passenger; com.uber.passenger.internal; com.uber.passenger.nightly; com.uber.passenger.development; com.uber.passenger.exo; com.uber.incartablet; com.uber.incartablet.internal; com.uber.incartablet.nightly; com.uber.incartablet.development; com.uber.incartablet.exo", "signal_count": 9, "intent_count": 16, "dark_patterns": []}, {"name": "Venmo", "pkg": "com.venmo", "category": "Payments", "qap": false, "has_main": false, "has_view": true, "num_pkgs": 3, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "BT Scan", "BT Connect", "Phone State", "Call Phone", "Notifications"], "runtime_count": 10, "score": 18, "dark_count": 5, "health_count": 0, "named_pkgs": "com.venmo; com.paypal.android.p2pmobile; com.google.android.apps.maps", "signal_count": 11, "intent_count": 11, "dark_patterns": ["Fake urgency", "Confirm-shaming", "Exit interception", "Forced continuity", "Nagging permission"]}, {"name": "WhatsApp Business", "pkg": "com.whatsapp.w4b", "category": "Messaging", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 38, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "P+C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Write Contacts", "Send SMS", "Camera", "Mic", "BT Connect", "Phone State", "Notifications"], "runtime_count": 10, "score": 56, "dark_count": 2, "health_count": 0, "named_pkgs": "com.facebook.orca; com.facebook.adsmanager; com.facebook.analytics; com.facebook.talk; com.facebook.arstudio.player; com.instagram.boomerang; com.facebook.katana; com.facebook.lite; com.instagram.android; com.instagram.barcelona; com.oculus.home; com.oculus.horizon; com.facebook.services; com.whatsapp; com.facebook.aura; com.google.android.aicore; com.google.android.apps.pixelmigrate; com.google.android.apps.restore; com.google.android.apps.nbu.paisa.user; com.phonepe.app; net.one97.paytm; com.dreamplug.androidapp; com.mobikwik_new; in.amazon.mShop.android.shopping; in.org.npci.upiapp; com.naviapp; com.google.android.tts; com.android.telephonycore; com.google.android.telephonycore; com.whatsapp.w4b; com.meta.testing; com.facebook.stella; com.facebook.stella_debug; com.facebook.appmanager; com.facebook.system; com.LogiaGroup.LogiaDeck; com.google.android.apps.maps; com.google.android.desktop.gpointer.app", "signal_count": 13, "intent_count": 25, "dark_patterns": ["Exit interception", "Forced continuity"]}, {"name": "Zepto", "pkg": "com.zeptoconsumerapp", "category": "Quick Commerce", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 22, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "", "deviceid": "P+C", "location": "P+C", "bluetooth": "C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Read SMS", "Send SMS", "Receive SMS", "Camera", "Mic", "Phone State", "Notifications"], "runtime_count": 10, "score": 41, "dark_count": 3, "health_count": 0, "named_pkgs": "in.amazon.mShop.android.shopping; com.android.chrome; com.whatsapp; com.whatsapp.w4b; com.otpless.app; org.telegram.messenger; jp.naver.line.android; com.michatapp.im; com.discord; com.Slack; com.viber.voip; org.thoughtcrime.securesms; im.thebot.messenger; com.truecaller; com.tatadigital.tcp.dev; com.tatadigital.tcp; com.google.android.apps.maps; com.truecaller.debug; com.facebook.katana; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 12, "intent_count": 22, "dark_patterns": ["Confirm-shaming", "Exit interception", "Forced continuity"]}, {"name": "TikTok", "pkg": "com.zhiliaoapp.musically", "category": "Social", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 96, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "C", "calllog": "C", "deviceid": "C", "location": "P+C", "bluetooth": "P+C", "calendar": "C", "clipboard": "C", "accessibility": "C", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Camera", "Mic", "BT Scan", "BT Connect", "Notifications"], "runtime_count": 8, "score": 100, "dark_count": 5, "health_count": 0, "named_pkgs": "com.zhiliao.musically.livewallpaper; com.google.ar.core; com.sprint.w.installer; com.sec.android.app.sbrowser; com.android.chrome; org.mozilla.firefox; com.dti.tracfone; com.moonvideo.android.resso; com.whatsapp; com.snapchat.android; com.twitter.android; com.twitter.android.beta; projekt.substratum; com.vkontakte.android; com.reddit.frontpage; com.facebook.mlite; com.facebook.orca; com.LogiaGroup.LogiaDeck; com.nhn.android.band; com.kakao.story; com.nhn.android.blog; com.zing.zalo; com.dti.cricket; jp.naver.line.android; org.telegram.messenger; com.imgur.mobile; com.viber.voip; com.facebook.lite; com.instagram.android; com.kakao.talk; com.facebook.katana; com.nhn.android.navercafe; com.ironsrc.aura.tmo; com.chrome.beta; com.chrome.dev; com.ironsrc.aura.appmanager.tmo; com.zhiliaoapp.musically.go; com.ss.android.lark; com.tiktok.android.music; com.ss.android.ugc.now; com.ss.android.ugc.spark; com.ticketmaster.mobile.android.na; com.apple.android.music; com.amazon.mp3; com.iloen.melon; deezer.android.app; com.soundcloud.android; com.google.android.apps.youtube.music; com.anghami; com.sprint.ce.updater; com.ss.android.ttmd.video; com.tokopedia.tkpd; com.ttshopapp.shop; com.samsung.android.mapsagent; com.tmobile.dm.cm; com.tiktok.manager; com.ss.android.ugc.trill; com.zhiliaoapp.musically; com.android.vending; com.nc.tiktok.usmain; com.tiktok.lite.go; com.google.android.webview; com.google.android.webview.beta; com.google.android.webview.dev; com.google.android.webview.canary; com.google.android.webview.debug; com.android.webview; com.coloros.ocs.opencapabilityservice; com.oplus.ocs; com.coloros.karaoke; com.bairenkeji.icaller; com.coloros.safecenter; com.yulong.android.security; com.meizu.safe.security.SHOW_APPSEC; com.miui.securitycenter; com.sonymobile.cta; com.discord; com.pinterest; com.google.android.youtube; com.whatsapp.w4b; com.bd.nproject; com.google.android.apps.maps; com.google.android.engage.verifyapp; com.google.android.gms.policy_cast_dynamite; com.oplus.cosa; com.coloros.gamespace; com.kakao.talk.alpha; com.kakao.talk.sandbox; com.kakao.onetalk; com.google.android.aicore; com.venmo; com.paypal.android.p2pmobile; com.spotify.music; com.spotify.music.debug; com.spotify.music.canary; com.spotify.music.partners", "signal_count": 14, "intent_count": 26, "dark_patterns": ["Fake urgency", "Fake scarcity", "Confirm-shaming", "Forced continuity", "Nagging permission"]}, {"name": "Disney+ Hotstar", "pkg": "in.startv.hotstartvonly", "category": "Entertainment", "qap": false, "has_main": false, "has_view": false, "num_pkgs": 8, "signals": {"wifi": "P+C", "contacts": "", "sms": "", "calllog": "", "deviceid": "P+C", "location": "C", "bluetooth": "", "calendar": "", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "", "uimanip": ""}, "runtime": ["Mic", "Phone State"], "runtime_count": 2, "score": 15, "dark_count": 3, "health_count": 0, "named_pkgs": "com.mitv.tvhome.atv; tv.accedo.studio.paytv.tatasky; com.tataskymore.open.uat; com.media.jio.sso.stb; com.google.android.gms.policy_cast_dynamite; com.android.vending; com.google.android.engage.verifyapp; com.jio.stb.catv", "signal_count": 8, "intent_count": 4, "dark_patterns": ["Fake urgency", "Exit interception", "Forced continuity"]}, {"name": "Swiggy", "pkg": "in.swiggy.android", "category": "Food Delivery", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 19, "signals": {"wifi": "P", "contacts": "P", "sms": "P", "calllog": "", "deviceid": "P", "location": "P", "bluetooth": "P", "calendar": "", "clipboard": "", "accessibility": "", "screencap": "", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": "P"}, "runtime": ["Fine Location", "Coarse Location", "Read Contacts", "Read SMS", "Send SMS", "Receive SMS", "Camera", "Mic", "Phone State", "Call Phone", "Notifications"], "runtime_count": 11, "score": 43, "dark_count": 0, "health_count": 0, "named_pkgs": "com.google.android.apps.maps; com.google.android.gms; com.whatsapp; com.facebook.katana; com.twitter.android; in.swiggy.deliveryapp; com.google.android.webview; in.swiggy.android.instamart; de.robv.android.xposed.installer; com.saurik.substrate; de.robv.android.xposed; com.android.vending; in.amazon.mShop.android.shopping; com.android.chrome; com.google.android.aicore; com.phonepe.app; com.instagram.android; com.facebook.lite; com.samsung.android.mapsagent", "signal_count": 10, "intent_count": 29, "dark_patterns": []}, {"name": "Muse (Meta)", "pkg": "com.facebook.aura", "category": "Social", "qap": false, "has_main": true, "has_view": true, "num_pkgs": 22, "signals": {"wifi": "P+C", "contacts": "P+C", "sms": "P+C", "calllog": "P+C", "deviceid": "C", "location": "P+C", "bluetooth": "P+C", "calendar": "P+C", "clipboard": "C", "accessibility": "C", "screencap": "C", "cameramic": "P", "netprof": "P", "storage": "P", "uimanip": ""}, "runtime": ["Fine Location", "Coarse Location", "BG Location", "Read Contacts", "Write Contacts", "Read SMS", "Send SMS", "Call Log", "Camera", "Mic", "Calendar", "Write Cal", "BT Scan", "BT Connect", "Call Phone", "Notifications"], "runtime_count": 16, "score": 40, "dark_count": 4, "health_count": 21, "named_pkgs": "com.facebook.katana; com.facebook.wakizashi; com.facebook.lite; com.facebook.orca; com.facebook.orca.debug; com.instagram.android; com.instagram.lite; com.instagram.barcelona; com.twitter.android; com.facebook.stella; com.facebook.stella_debug; com.whatsapp; com.whatsapp.w4b; com.google.android.apps.docs; com.google.android.apps.healthdata; com.google.android.webview; com.android.webview; com.onepassword.android; com.facebook.appmanager; com.facebook.system; com.facebook.services; com.LogiaGroup.LogiaDeck", "signal_count": 14, "intent_count": 19, "dark_patterns": ["Fake scarcity", "Exit interception", "Forced continuity", "Nagging permission"]}];
+
+const sensitivePerms = new Set(['Read SMS','Send SMS','Receive SMS','Call Log','BG Location','Read Contacts','Write Contacts','Call Phone','Body Sensors','Activity']);
+
+function sig(v) {
+  if (v==='P+C') return '<span class="s s-pc">P+C</span>';
+  if (v==='P') return '<span class="s s-p">P</span>';
+  if (v==='C') return '<span class="s s-c">C</span>';
+  return '<span class="s s-none">·</span>';
+}
+
+function yn(v) { return v ? '<span class="y">YES</span>' : '<span class="n">—</span>'; }
+
+function nc(v,hi,mid) {
+  if (v>=hi) return `<span class="nh">${v}</span>`;
+  if (v>=mid) return `<span class="nm">${v}</span>`;
+  return `<span class="nl">${v}</span>`;
+}
+
+const darkInfo = {
+  'Fake urgency': 'Creates artificial time pressure to force quick decisions.\n\nCode pattern: CountDownTimer, setCountdown(), \"expires in\", \"hurry\", \"limited time\"\n\nExample: \"This offer expires in 04:59!\" — but the timer resets every visit.',
+  'Fake scarcity': 'Shows fabricated low-stock warnings to pressure purchases.\n\nCode pattern: \"only X left\", \"selling fast\", \"high demand\", inventory_count randomization\n\nExample: \"Only 2 left at this price!\" — the number is often hardcoded or randomized.',
+  'Confirm-shaming': 'Uses guilt-tripping language on decline buttons to manipulate choice.\n\nCode pattern: Negative-framing on opt-out CTAs, dismiss button text includes shame language\n\nExample: \"No thanks, I prefer paying full price\" instead of a neutral \"Decline\".',
+  'Exit interception': 'Blocks or interrupts the user when trying to leave or go back.\n\nCode pattern: onBackPressed() override, EXIT_DIALOG, finish() suppression, \"are you sure\" on back\n\nExample: Pressing back triggers a popup with a discount instead of actually exiting.',
+  'Forced continuity': 'Defaults to auto-renewal or makes cancellation deliberately difficult.\n\nCode pattern: auto_renew=true default, subscription state management, cancel flow with multiple friction steps\n\nExample: Free trial auto-converts to paid with no reminder. Cancel button buried 4 screens deep.',
+  'Nagging permission': 'Repeatedly re-prompts for permissions after the user has already declined.\n\nCode pattern: shouldShowRequestPermissionRationale(), permission request loop, \"later\" instead of \"deny\"\n\nExample: User taps \"Deny\" for contacts, app shows a custom dialog explaining why and asks again on next screen.',
+};
+function renderDark(arr) {
+  if (!arr || arr.length===0) return '<span class="nl">—</span>';
+  return arr.map(p => `<span class="dp-tag" data-t="${darkInfo[p]||p}">${p}</span>`).join(' ');
+}
+
+function catCls(c) { return 'cat-'+c.toLowerCase().replace(/[^a-z]/g,'-').replace(/-+/g,'-'); }
+
+function perms(arr) {
+  return arr.map(p => `<span class="pt${sensitivePerms.has(p)?' sen':''}">${p}</span>`).join('');
+}
+
+const knownApps = {
+  'com.whatsapp':'WhatsApp','com.whatsapp.w4b':'WA Business','com.facebook.katana':'Facebook','com.facebook.lite':'FB Lite','com.facebook.orca':'Messenger','com.facebook.mlite':'Msgr Lite','com.instagram.android':'Instagram','com.instagram.lite':'IG Lite','com.instagram.barcelona':'Threads','com.twitter.android':'X/Twitter','com.snapchat.android':'Snapchat','org.telegram.messenger':'Telegram','com.viber.voip':'Viber','com.discord':'Discord','com.Slack':'Slack','com.pinterest':'Pinterest','com.reddit.frontpage':'Reddit','com.vkontakte.android':'VK','jp.naver.line.android':'LINE','com.kakao.talk':'KakaoTalk','com.zing.zalo':'Zalo','com.tencent.mm':'WeChat','com.google.android.apps.maps':'Maps','com.google.android.youtube':'YouTube','com.android.chrome':'Chrome','com.google.android.gm':'Gmail','com.google.android.apps.bard':'Gemini','com.google.android.aicore':'AI Core','com.google.android.apps.docs':'Google Docs','com.google.android.contacts':'Contacts','com.google.android.apps.messaging':'Messages','com.android.vending':'Play Store','com.google.android.gms':'Play Services','in.amazon.mShop.android.shopping':'Amazon','com.flipkart.android':'Flipkart','com.application.zomato':'Zomato','com.grofers.customerapp':'Blinkit','in.swiggy.android':'Swiggy','com.zeptoconsumerapp':'Zepto','com.ubercab':'Uber','com.olacabs.customer':'Ola','com.rapido.passenger':'Rapido','com.phonepe.app':'PhonePe','net.one97.paytm':'Paytm','com.dreamplug.androidapp':'CRED','in.org.npci.upiapp':'BHIM','com.mobikwik_new':'MobiKwik','com.freecharge.android':'Freecharge','com.nextbillion.groww':'Groww','com.truecaller':'Truecaller','com.openai.chatgpt':'ChatGPT','com.anthropic.claude':'Claude','com.microsoft.copilot':'Copilot','ai.perplexity.app.android':'Perplexity','com.spotify.music':'Spotify','com.apple.android.music':'Apple Music','com.netflix.mediaclient':'Netflix','com.zhiliaoapp.musically':'TikTok','com.facebook.aura':'Muse','com.linkedin.android':'LinkedIn','com.paypal.android.p2pmobile':'PayPal','com.venmo':'Venmo','com.google.android.apps.nbu.paisa.user':'GPay','com.samsung.android.spay':'Samsung Pay','com.onepassword.android':'1Password','com.google.android.apps.healthdata':'Health Connect','com.tatadigital.tcp':'Tata Neu',
+};
+const rootApps = new Set(['com.topjohnwu.magisk','eu.chainfire.supersu','com.noshufou.android.su','com.koushikdutta.superuser','com.thirdparty.superuser','com.kingroot.kinguser','com.kingo.root','de.robv.android.xposed.installer','org.meowcat.edxposed.manager','com.solohsu.android.edxp.manager','com.dimonvideo.luckypatcher','com.chelpus.luckypatcher','com.saurik.substrate','re.frida.server','com.zachspong.temprootremovejb','me.bmax.apatch','me.weishu.kernelsu']);
+const metaApps = new Set(['com.facebook.katana','com.facebook.lite','com.facebook.orca','com.facebook.mlite','com.facebook.wakizashi','com.facebook.stella','com.facebook.stella_debug','com.facebook.orca.debug','com.facebook.aura','com.facebook.appmanager','com.facebook.system','com.facebook.services','com.instagram.android','com.instagram.lite','com.instagram.barcelona','com.whatsapp','com.whatsapp.w4b','com.facebook.adsmanager','com.facebook.analytics','com.facebook.talk','com.facebook.arstudio.player','com.instagram.boomerang','com.oculus.home','com.oculus.horizon']);
+
+function renderQA(pkgStr) {
+  if (!pkgStr) return '<span class="nl">—</span>';
+  const pkgs = pkgStr.split('; ').filter(p=>p.trim());
+  const MAX = 12;
+  const shown = pkgs.slice(0, MAX);
+  const rest = pkgs.length - MAX;
+  let html = shown.map(p => {
+    const name = knownApps[p];
+    const label = name || p.replace(/^com\.|^in\.|^org\./,'').split('.').slice(0,2).join('.');
+    let cls = 'qa-tag';
+    if (rootApps.has(p)) cls += ' qa-root';
+    else if (metaApps.has(p)) cls += ' qa-meta';
+    else if (name) cls += ' qa-known';
+    return `<span class="${cls}" title="${p}">${label}</span>`;
+  }).join('');
+  if (rest > 0) html += ` <span class="qa-more">+${rest} more</span>`;
+  return html;
+}
+
+function pcCount(s) { return Object.values(s).filter(v=>v==='P+C').length; }
+
+const cats = [...new Set(DATA.map(d=>d.category))].sort();
+const cs = document.getElementById('catFilter');
+cats.forEach(c => { const o=document.createElement('option'); o.value=c; o.textContent=c; cs.appendChild(o); });
+
+function renderCards(data) {
+  const m = data.filter(d=>d.has_main).length;
+  const avgSig = (data.reduce((s,d)=>s+d.signal_count,0)/data.length).toFixed(1);
+  const hiSig = data.filter(d=>d.signal_count>=10).length;
+  const hd = data.filter(d=>d.dark_count>=3).length;
+  const avgPkg = Math.round(data.reduce((s,d)=>s+d.num_pkgs,0)/data.length);
+  document.getElementById('cards').innerHTML = `
+    <div class="card blue"><div class="num">${data.length}</div><div class="label">Apps</div></div>
+    <div class="card red"><div class="num">${m}</div><div class="label">Use MAIN intent</div></div>
+    <div class="card red"><div class="num">${hiSig}</div><div class="label">≥10 signals (/15)</div></div>
+    <div class="card amber"><div class="num">${avgSig}</div><div class="label">Avg signals</div></div>
+    <div class="card amber"><div class="num">${avgPkg}</div><div class="label">Avg pkgs queried</div></div>
+    <div class="card amber"><div class="num">${hd}</div><div class="label">≥3 dark patterns</div></div>
+  `;
+}
+
+let currentData = [...DATA];
+
+function renderTable(data) {
+  document.getElementById('tbody').innerHTML = data.map(d => {
+    const hl = d.health_count > 10 ? 'nh' : d.health_count > 0 ? 'nm' : 'nl';
+    return `<tr>
+      <td><span class="app-name">${d.name}</span><span class="app-pkg">${d.pkg}</span></td>
+      <td><span class="cat ${catCls(d.category)}">${d.category}</span></td>
+      <td>${nc(d.signal_count,10,7)}<span style="color:#555;font-size:9px">/15</span></td>
+      <td>${nc(d.intent_count,20,10)}</td>
+      <td class="col-silent-start">${yn(d.has_main)}</td>
+      <td>${nc(d.num_pkgs,50,20)}</td>
+      <td><div class="qa">${renderQA(d.named_pkgs)}</div></td>
+      <td>${sig(d.signals.wifi)}</td>
+      <td>${sig(d.signals.deviceid)}</td>
+      <td>${sig(d.signals.clipboard)}</td>
+      <td>${sig(d.signals.accessibility)}</td>
+      <td>${sig(d.signals.screencap)}</td>
+      <td>${sig(d.signals.cameramic)}</td>
+      <td>${sig(d.signals.netprof)}</td>
+      <td>${sig(d.signals.storage)}</td>
+      <td>${sig(d.signals.uimanip)}</td>
+      <td class="col-amber-start">${sig(d.signals.contacts)}</td>
+      <td>${sig(d.signals.sms)}</td>
+      <td>${sig(d.signals.calllog)}</td>
+      <td>${sig(d.signals.location)}</td>
+      <td>${sig(d.signals.bluetooth)}</td>
+      <td>${sig(d.signals.calendar)}</td>
+      <td class="col-health-start"><span class="${hl}">${d.health_count||'—'}</span></td>
+      <td class="col-dark-start" style="text-align:left;white-space:normal;font-size:10px;line-height:1.4">${renderDark(d.dark_patterns)}</td>
+    </tr>`;
+  }).join('');
+}
+
+function filterTable() {
+  const cat = document.getElementById('catFilter').value;
+  const q = document.getElementById('searchBox').value.toLowerCase();
+  currentData = DATA.filter(d => {
+    if (cat && d.category!==cat) return false;
+    if (q && !d.name.toLowerCase().includes(q) && !d.pkg.includes(q)) return false;
+    return true;
+  });
+  sortTable();
+}
+
+function sortTable() {
+  const s = document.getElementById('sortBy').value;
+  const fn = {
+    signals:(a,b)=>b.signal_count-a.signal_count,
+    name:(a,b)=>a.name.localeCompare(b.name),
+    pkgs:(a,b)=>b.num_pkgs-a.num_pkgs,
+    intents:(a,b)=>b.intent_count-a.intent_count,
+    dark:(a,b)=>b.dark_count-a.dark_count,
+  };
+  currentData.sort(fn[s]||fn.signals);
+  renderCards(currentData);
+  renderTable(currentData);
+}
+
+sortTable();
+</script>
+<div id="tip"></div>
+<script>
+(function(){
+  const tip = document.getElementById('tip');
+  document.addEventListener('mouseenter', e => {
+    const el = e.target.closest('[data-t]');
+    if (!el) return;
+    tip.style.whiteSpace = 'pre-wrap';
+    tip.textContent = el.getAttribute('data-t');
+    tip.style.display = 'block';
+    const r = el.getBoundingClientRect();
+    let left = r.left + r.width/2 - 180;
+    if (left < 8) left = 8;
+    if (left + 370 > window.innerWidth) left = window.innerWidth - 370;
+    let top = r.top - tip.offsetHeight - 8;
+    if (top < 8) { top = r.bottom + 8; }
+    tip.style.left = left + 'px';
+    tip.style.top = top + 'px';
+  }, true);
+  document.addEventListener('mouseleave', e => {
+    const el = e.target.closest('[data-t]');
+    if (!el) return;
+    tip.style.display = 'none';
+  }, true);
+})();
+</script>
+</body>
+</html>

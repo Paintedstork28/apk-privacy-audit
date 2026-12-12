@@ -1,0 +1,27 @@
+app_name,package_name,signal_wifi_ssid_collection,signal_device_fingerprinting,signal_clipboard_access,signal_accessibility_abuse,signal_screen_capture,signal_camera_mic,signal_network_profiling,signal_storage_access,signal_ui_manipulation,signal_contact_harvesting,signal_sms_access,signal_call_log_access,signal_location_tracking,signal_bluetooth_scanning,signal_calendar_access,signal_subtotal (/15),queried_packages_count,declared_intents_count,dark_fake_urgency,dark_fake_scarcity,dark_confirm_shaming,dark_exit_interception,dark_forced_continuity,dark_nagging_permission,dark_pattern_count
+@string/app_name,in.goindigo.android,1,1,1,1,0,0,1,1,0,1,1,0,1,1,0,10,5,8,1,0,0,1,0,1,3
+@string/app_name,com.application.zomato,1,1,1,1,0,1,1,1,0,1,1,0,1,0,0,10,14,17,1,1,0,1,1,1,5
+@string/app_name,com.dhan.live,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,12,1,7,1,0,0,1,1,1,4
+@string/app_name,com.google.android.apps.agentspace,1,1,1,1,1,1,1,1,0,0,0,0,1,1,0,10,13,3,0,0,0,1,1,1,3
+@string/application_name,com.google.android.youtube,1,1,1,1,1,1,1,1,1,1,0,0,1,1,0,12,14,17,0,0,0,1,1,0,2
+@string/grab,com.grabtaxi.passenger,1,1,1,1,1,1,1,1,1,1,1,0,1,1,1,14,28,23,1,0,1,1,1,1,5
+@string/app_name,com.grofers.customerapp,1,1,1,1,0,1,1,1,0,1,1,0,1,0,1,11,29,15,1,1,0,1,1,1,5
+@string/APKTOOL_DUMMYVAL_0x7f130009,com.instagram.android,1,1,0,0,0,1,1,1,0,1,0,1,1,1,0,9,46,18,0,0,0,0,0,0,0
+@string/app_name,com.myklarnamobile,1,1,1,1,1,1,1,1,0,1,1,0,1,1,0,12,69,16,0,0,1,1,1,1,4
+@string/2132017477,com.netflix.mediaclient,1,1,1,1,0,1,1,1,0,0,1,0,1,1,0,10,21,12,0,0,0,1,1,0,2
+@string/app_name,com.olacabs.customer,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,12,9,23,1,0,0,1,1,1,4
+@string/ed,com.openai.chatgpt,1,1,1,1,0,1,1,0,0,1,1,1,1,1,1,12,42,29,0,0,0,0,1,0,1
+@string/app_name,com.piramal.app.pchf,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,13,5,29,0,0,0,1,1,1,3
+@string/app_name,com.rapido.passenger,1,1,1,1,1,1,1,0,1,1,1,0,1,1,1,13,34,29,1,0,1,1,1,1,5
+@string/app_name,com.shazam.android,1,1,1,1,1,1,1,0,1,0,1,0,1,0,1,11,14,5,0,0,0,1,1,1,3
+@string/app_name,com.spotify.music,1,1,1,1,0,0,1,1,0,0,0,0,0,1,0,7,2,2,0,0,0,1,1,0,2
+@string/app_name,com.stashfin.android,1,1,1,1,0,1,1,1,1,1,1,0,1,1,0,12,38,13,0,0,1,1,1,1,4
+@string/AppName,com.truecaller,1,1,1,1,0,1,1,1,1,1,1,1,1,1,0,13,33,27,1,0,0,0,1,1,3
+@string/ub__rider_app_name,com.ubercab,1,1,0,0,0,1,1,1,1,1,0,0,1,1,0,9,94,16,0,0,0,0,0,0,0
+@string/app_name,com.venmo,1,1,1,1,0,1,1,1,0,1,1,0,1,1,0,11,3,11,1,0,1,1,1,1,5
+@string/APKTOOL_DUMMYVAL_0x7f1269b9,com.whatsapp.w4b,1,1,1,1,1,1,1,1,0,1,1,0,1,1,1,13,38,25,0,0,0,1,1,0,2
+@string/app_name,com.zeptoconsumerapp,1,1,1,1,0,1,1,1,0,1,1,0,1,1,1,12,22,22,0,0,1,1,1,0,3
+@string/lpz,com.zhiliaoapp.musically,1,1,1,1,0,1,1,1,1,1,1,1,1,1,1,14,96,26,1,1,1,0,1,1,5
+@string/hs_application_name,in.startv.hotstartvonly,1,1,1,1,1,1,1,0,0,0,0,0,1,0,0,8,8,4,1,0,0,1,1,0,3
+@string/app_name,in.swiggy.android,1,1,0,0,0,1,1,1,1,1,1,0,1,1,0,10,19,29,0,0,0,0,0,0,0
+Muse,com.facebook.aura,1,1,1,1,1,1,1,1,0,1,1,1,1,1,1,14,22,19,0,1,0,1,1,1,4

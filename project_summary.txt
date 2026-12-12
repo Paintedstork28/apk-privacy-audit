@@ -1,0 +1,47 @@
+APK Package Query Analyzer
+==========================
+
+1. Project Concept
+   Privacy research tool that decompiles Android APKs and analyzes how apps
+   query the list of installed packages on a user's device. Classifies apps by
+   query method (QUERY_ALL_PACKAGES / specific <queries> / broad intents),
+   identifies which SDKs perform the collection, detects exfiltration patterns
+   (enum → serialize → HTTP), and extracts destination URLs.
+
+   Target audience: privacy researchers, policy analysts, app reviewers.
+
+2. How It Was Built
+   - Single Python 3 script (~250 lines), stdlib only
+   - Uses `apktool` (manifest decoding) and `jadx` (Java decompilation) via subprocess
+   - xml.etree for manifest parsing, regex for code pattern matching
+   - CSV output + terminal summary report
+
+3. Database Structure
+   No database. Output is a flat CSV file with one row per APK.
+
+4. Data Sources
+   - User-supplied APK files (downloaded manually from APKMirror or similar)
+
+5. APIs & Costs
+   - No APIs used. Fully offline analysis.
+   - Requires `apktool` and `jadx` (both free, open source).
+     Install: brew install apktool jadx
+
+6. Data Refresh
+   Manual — user downloads new APKs and re-runs the script.
+
+7. Deployment
+   Local CLI tool. Not deployed to any server.
+
+8. What It Can Be Used For
+   - Privacy audits of Android apps
+   - Research on installed-app enumeration practices
+   - Identifying which SDKs collect device fingerprint data
+   - Policy/regulatory analysis (e.g., India DPDP Act compliance)
+
+9. Suggested Next Steps
+   - Add XAPK / split APK support
+   - Batch download integration (e.g., APKMirror scraper)
+   - HTML report output with clickable code snippets
+   - Diff mode: compare two versions of the same app
+   - Integration with VirusTotal or Exodus Privacy for cross-referencing
