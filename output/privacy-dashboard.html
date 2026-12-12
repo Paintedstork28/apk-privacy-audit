@@ -6,149 +6,127 @@
 <title>Android App Privacy Audit — 26 Apps</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f1117; color: #e0e0e0; padding: 20px; font-size: 12px; }
-  h1 { font-size: 20px; margin-bottom: 2px; color: #fff; }
-  .subtitle { color: #888; font-size: 12px; margin-bottom: 16px; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8f9fa; color: #1a1a2e; padding: 20px; font-size: 12px; }
+  h1 { font-size: 20px; margin-bottom: 2px; color: #1a1a2e; }
+  .subtitle { color: #6b7280; font-size: 12px; margin-bottom: 16px; }
 
   /* Cards */
   .cards { display: flex; gap: 10px; margin-bottom: 16px; flex-wrap: wrap; }
-  .card { background: #1a1d27; border: 1px solid #2a2d37; border-radius: 6px; padding: 10px 14px; }
-  .card .num { font-size: 22px; font-weight: 700; color: #fff; }
-  .card .label { font-size: 10px; color: #888; }
-  .card.red .num { color: #ef4444; }
-  .card.amber .num { color: #f59e0b; }
-  .card.blue .num { color: #3b82f6; }
+  .card { background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; padding: 10px 14px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .card .num { font-size: 22px; font-weight: 700; color: #1a1a2e; }
+  .card .label { font-size: 10px; color: #6b7280; }
+  .card.red .num { color: #dc2626; }
+  .card.amber .num { color: #d97706; }
+  .card.blue .num { color: #2563eb; }
 
   /* Key insight box */
-  .insight-box { background: #1a1d27; border: 1px solid #ef444440; border-left: 3px solid #ef4444; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px; line-height: 1.5; }
-  .insight-box strong { color: #ef4444; }
+  .insight-box { background: #fff; border: 1px solid #fecaca; border-left: 3px solid #dc2626; border-radius: 6px; padding: 12px 16px; margin-bottom: 16px; font-size: 12px; line-height: 1.5; }
+  .insight-box strong { color: #dc2626; }
 
   /* Filters */
   .filters { display: flex; gap: 8px; margin-bottom: 10px; flex-wrap: wrap; align-items: center; }
-  .filters label { font-size: 11px; color: #888; }
-  .filters select, .filters input { background: #1a1d27; border: 1px solid #2a2d37; color: #e0e0e0; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
+  .filters label { font-size: 11px; color: #6b7280; }
+  .filters select, .filters input { background: #fff; border: 1px solid #d1d5db; color: #1a1a2e; padding: 4px 8px; border-radius: 4px; font-size: 11px; }
   .filters input { width: 180px; }
 
   /* Legend */
-  .legend { display: flex; gap: 14px; margin-bottom: 10px; font-size: 11px; color: #888; flex-wrap: wrap; }
+  .legend { display: flex; gap: 14px; margin-bottom: 10px; font-size: 11px; color: #6b7280; flex-wrap: wrap; }
   .legend span { display: inline-flex; align-items: center; gap: 3px; }
   .legend .dot { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
-  .dot-pc { background: #ef4444; }
-  .dot-p { background: #f59e0b; }
-  .dot-c { background: #8b5cf6; }
-  .dot-none { background: #1a1d27; border: 1px solid #333; }
-
-  /* Section labels above table */
-  .section-labels { display: flex; font-size: 9px; font-weight: 700; letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 2px; color: #666; }
-  .sl-silent { margin-left: 232px; color: #ef4444; padding: 3px 8px; background: #ef444410; border-radius: 3px; }
-  .sl-visible { color: #22c55e; padding: 3px 8px; background: #22c55e10; border-radius: 3px; margin-left: 8px; }
+  .dot-pc { background: #dc2626; }
+  .dot-p { background: #d97706; }
+  .dot-c { background: #7c3aed; }
+  .dot-none { background: #f3f4f6; border: 1px solid #d1d5db; }
 
   /* Table */
-  .table-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid #2a2d37; }
+  .table-wrap { overflow-x: auto; border-radius: 6px; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
   table { border-collapse: collapse; width: 100%; font-size: 11px; white-space: nowrap; }
-  th { background: #14161e; color: #777; font-weight: 600; text-transform: uppercase; font-size: 9px; letter-spacing: 0.3px; padding: 5px 5px; text-align: center; border-bottom: 2px solid #2a2d37; cursor: pointer; user-select: none; }
+  th { background: #f9fafb; color: #6b7280; font-weight: 600; text-transform: uppercase; font-size: 9px; letter-spacing: 0.3px; padding: 5px 5px; text-align: center; border-bottom: 2px solid #e5e7eb; cursor: pointer; user-select: none; }
   th:first-child { text-align: left; padding-left: 8px; }
-  th:hover { color: #fff; }
-  td { padding: 3px 5px; border-bottom: 1px solid #1a1d27; vertical-align: middle; text-align: center; line-height: 1.3; }
+  th:hover { color: #1a1a2e; }
+  td { padding: 3px 5px; border-bottom: 1px solid #f3f4f6; vertical-align: middle; text-align: center; line-height: 1.3; }
   td:first-child { text-align: left; padding-left: 8px; }
-  tr:hover td { background: #161923; }
+  tr:hover td { background: #f0f4ff; }
 
   /* Column group borders */
-  .col-silent-start { border-left: 2px solid #ef444440; }
-  .col-amber-start { border-left: 2px solid #f59e0b40; }
-  .col-health-start { border-left: 2px solid #22c55e40; }
-  .col-dark-start { border-left: 2px solid #8b5cf640; }
+  .col-silent-start { border-left: 2px solid #fecaca; }
+  .col-amber-start { border-left: 2px solid #fde68a; }
+  .col-health-start { border-left: 2px solid #bbf7d0; }
+  .col-dark-start { border-left: 2px solid #ddd6fe; }
 
   /* Dark pattern tags */
-  .dp-tag { display: inline-block; background: #8b5cf615; color: #a78bfa; border: 1px solid #8b5cf630; border-radius: 3px; padding: 1px 5px; margin: 1px; font-size: 9px; }
+  .dp-tag { display: inline-block; background: #f5f3ff; color: #6d28d9; border: 1px solid #ddd6fe; border-radius: 3px; padding: 1px 5px; margin: 1px; font-size: 9px; }
 
   /* App name */
-  .app-name { font-weight: 600; color: #fff; font-size: 11px; }
-  .app-pkg { color: #555; font-size: 9px; display: block; line-height: 1.2; }
+  .app-name { font-weight: 600; color: #1a1a2e; font-size: 11px; }
+  .app-pkg { color: #9ca3af; font-size: 9px; display: block; line-height: 1.2; }
 
   /* Category */
   .cat { padding: 1px 6px; border-radius: 8px; font-size: 9px; font-weight: 500; }
-  .cat-social { background: #3b82f615; color: #60a5fa; }
-  .cat-fintech { background: #22c55e15; color: #4ade80; }
-  .cat-lending { background: #ef444415; color: #f87171; }
-  .cat-food-delivery { background: #f59e0b15; color: #fbbf24; }
-  .cat-quick-commerce { background: #f59e0b15; color: #fbbf24; }
-  .cat-ride-hailing { background: #8b5cf615; color: #a78bfa; }
-  .cat-entertainment { background: #ec489915; color: #f472b6; }
-  .cat-messaging { background: #14b8a615; color: #2dd4bf; }
-  .cat-utility { background: #64748b15; color: #94a3b8; }
-  .cat-payments { background: #22c55e15; color: #4ade80; }
-  .cat-travel { background: #0ea5e915; color: #38bdf8; }
-  .cat-ai { background: #a855f715; color: #c084fc; }
-  .cat-productivity { background: #64748b15; color: #94a3b8; }
+  .cat-social { background: #eff6ff; color: #2563eb; }
+  .cat-fintech { background: #f0fdf4; color: #16a34a; }
+  .cat-lending { background: #fef2f2; color: #dc2626; }
+  .cat-food-delivery { background: #fffbeb; color: #d97706; }
+  .cat-quick-commerce { background: #fffbeb; color: #d97706; }
+  .cat-ride-hailing { background: #f5f3ff; color: #7c3aed; }
+  .cat-entertainment { background: #fdf2f8; color: #db2777; }
+  .cat-messaging { background: #f0fdfa; color: #0d9488; }
+  .cat-utility { background: #f8fafc; color: #64748b; }
+  .cat-payments { background: #f0fdf4; color: #16a34a; }
+  .cat-travel { background: #ecfeff; color: #0891b2; }
+  .cat-ai { background: #faf5ff; color: #9333ea; }
+  .cat-productivity { background: #f8fafc; color: #64748b; }
 
   /* Signal cells */
   .s { width: 24px; height: 16px; display: inline-flex; align-items: center; justify-content: center; border-radius: 2px; font-size: 7px; font-weight: 800; letter-spacing: -0.3px; }
-  .s-pc { background: #ef4444; color: #fff; }
-  .s-p { background: #f59e0b; color: #000; }
-  .s-c { background: #8b5cf6; color: #fff; }
-  .s-none { background: transparent; color: #222; }
+  .s-pc { background: #dc2626; color: #fff; }
+  .s-p { background: #d97706; color: #fff; }
+  .s-c { background: #7c3aed; color: #fff; }
+  .s-none { background: transparent; color: #d1d5db; }
 
   /* Yes/No */
-  .y { color: #ef4444; font-weight: 700; font-size: 10px; }
-  .n { color: #2a2d37; font-size: 10px; }
-
-  /* Score */
-  .score { font-weight: 700; font-size: 12px; }
-  .sc-h { color: #ef4444; }
-  .sc-m { color: #f59e0b; }
-  .sc-l { color: #22c55e; }
+  .y { color: #dc2626; font-weight: 700; font-size: 10px; }
+  .n { color: #d1d5db; font-size: 10px; }
 
   /* Number */
-  .nh { color: #ef4444; font-weight: 600; }
-  .nm { color: #f59e0b; font-weight: 600; }
-  .nl { color: #888; }
-
-  /* Runtime perms - compact */
-  .rt { white-space: normal; max-width: 180px; line-height: 1.4; text-align: left; }
-  .pt { display: inline; font-size: 9px; color: #999; }
-  .pt.sen { color: #f87171; font-weight: 600; }
-  .pt::after { content: ', '; color: #444; }
-  .pt:last-child::after { content: ''; }
-
-  /* Dark count */
-  .dk { display: inline-flex; align-items: center; justify-content: center; width: 18px; height: 18px; border-radius: 50%; font-weight: 700; font-size: 9px; }
-  .dk-h { background: #ef444430; color: #f87171; }
-  .dk-m { background: #f59e0b25; color: #fbbf24; }
-  .dk-l { background: #22c55e15; color: #4ade80; }
+  .nh { color: #dc2626; font-weight: 600; }
+  .nm { color: #d97706; font-weight: 600; }
+  .nl { color: #9ca3af; }
 
   /* Queried apps column */
   .qa { white-space: normal; max-width: 220px; line-height: 1.5; text-align: left; }
-  .qa-tag { display: inline-block; padding: 0px 4px; border-radius: 3px; font-size: 9px; margin: 1px; background: #1e2130; color: #777; }
-  .qa-tag.qa-known { background: #3b82f615; color: #60a5fa; }
-  .qa-tag.qa-root { background: #ef444415; color: #f87171; }
-  .qa-tag.qa-meta { background: #8b5cf615; color: #a78bfa; }
-  .qa-more { font-size: 9px; color: #555; cursor: pointer; }
-  .qa-more:hover { color: #888; }
+  .qa-tag { display: inline-block; padding: 0px 4px; border-radius: 3px; font-size: 9px; margin: 1px; background: #f3f4f6; color: #6b7280; }
+  .qa-tag.qa-known { background: #eff6ff; color: #2563eb; }
+  .qa-tag.qa-root { background: #fef2f2; color: #dc2626; }
+  .qa-tag.qa-meta { background: #f5f3ff; color: #7c3aed; }
+  .qa-more { font-size: 9px; color: #2563eb; cursor: pointer; text-decoration: underline; }
+  .qa-more:hover { color: #1d4ed8; }
+  .qa-hidden { display: none; }
+  .qa-hidden.qa-open { display: inline; }
 
   /* Group header rows */
-  .group-header th { background: #0f1117; padding: 2px 5px; font-size: 8px; border-bottom: 1px solid #2a2d37; }
-  .gh-silent { color: #ef4444; }
-  .gh-amber { color: #f59e0b; }
-  .gh-health { color: #22c55e; }
-  .gh-meta { color: #3b82f6; }
+  .group-header th { background: #f3f4f6; padding: 2px 5px; font-size: 8px; border-bottom: 1px solid #e5e7eb; }
+  .gh-silent { color: #dc2626; }
+  .gh-amber { color: #d97706; }
+  .gh-health { color: #16a34a; }
+  .gh-meta { color: #2563eb; }
 
-  footer { margin-top: 16px; color: #444; font-size: 10px; text-align: center; }
+  footer { margin-top: 16px; color: #9ca3af; font-size: 10px; text-align: center; }
 
   /* Scoring methodology */
-  .scoring-method { margin: 8px 0; background: #12141c; border: 1px solid #2a2d37; border-radius: 6px; }
-  .scoring-method summary { padding: 8px 14px; cursor: pointer; font-size: 12px; font-weight: 600; color: #aaa; list-style: none; }
+  .scoring-method { margin: 8px 0; background: #fff; border: 1px solid #e5e7eb; border-radius: 6px; box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+  .scoring-method summary { padding: 8px 14px; cursor: pointer; font-size: 12px; font-weight: 600; color: #6b7280; list-style: none; }
   .scoring-method summary::-webkit-details-marker { display: none; }
-  .scoring-method[open] summary { border-bottom: 1px solid #2a2d37; color: #e0e0e0; }
-  .scoring-body { padding: 12px 16px; font-size: 12px; line-height: 1.6; color: #ccc; }
+  .scoring-method[open] summary { border-bottom: 1px solid #e5e7eb; color: #1a1a2e; }
+  .scoring-body { padding: 12px 16px; font-size: 12px; line-height: 1.6; color: #374151; }
   .scoring-body p { margin: 0 0 10px; }
   .score-table { width: 100%; border-collapse: collapse; font-size: 11px; }
-  .score-table th { background: #1a1d27; color: #888; text-transform: uppercase; font-size: 9px; letter-spacing: 0.5px; padding: 6px 10px; text-align: left; border-bottom: 1px solid #2a2d37; }
-  .score-table td { padding: 8px 10px; border-bottom: 1px solid #1e2130; vertical-align: top; line-height: 1.5; }
-  .score-table code { background: #1e2130; padding: 1px 5px; border-radius: 3px; font-size: 10px; color: #f59e0b; }
+  .score-table th { background: #f9fafb; color: #6b7280; text-transform: uppercase; font-size: 9px; letter-spacing: 0.5px; padding: 6px 10px; text-align: left; border-bottom: 1px solid #e5e7eb; }
+  .score-table td { padding: 8px 10px; border-bottom: 1px solid #f3f4f6; vertical-align: top; line-height: 1.5; }
+  .score-table code { background: #f3f4f6; padding: 1px 5px; border-radius: 3px; font-size: 10px; color: #d97706; }
 
   /* Tooltip */
-  #tip { position: fixed; background: #1a1d27; color: #e0e0e0; border: 1px solid #3b82f6; padding: 12px 16px; border-radius: 6px; font-size: 12px; white-space: normal; width: 360px; max-width: 90vw; z-index: 9999; pointer-events: none; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; box-shadow: 0 4px 24px rgba(0,0,0,0.6); display: none; }
+  #tip { position: fixed; background: #fff; color: #1a1a2e; border: 1px solid #2563eb; padding: 12px 16px; border-radius: 6px; font-size: 12px; white-space: normal; width: 360px; max-width: 90vw; z-index: 9999; pointer-events: none; font-weight: 400; text-transform: none; letter-spacing: 0; line-height: 1.6; box-shadow: 0 4px 24px rgba(0,0,0,0.12); display: none; }
 </style>
 </head>
 <body>
@@ -160,10 +138,10 @@
 
 <div class="insight-box">
   <strong>How to read this table — 3 zones:</strong><br>
-  <strong style="color:#ef4444">🔴 SILENT</strong> = app does this without any user knowledge — discovering installed apps, reading clipboard, fingerprinting device. No popup, no consent, nothing.<br>
-  <strong style="color:#f59e0b">🟡 USER APPROVES</strong> = user sees an Android permission popup ("Allow app to access contacts?") and must tap Allow. P+C = approved AND code uses it. P = declared but code not confirmed. C = code found but shouldn't work without permission.<br>
-  <strong style="color:#22c55e">🟢 HEALTH</strong> = requires separate Health Connect consent screen. Declared in manifest but only activates when user explicitly approves in Health Connect.<br>
-  <strong style="color:#3b82f6">Sig /15</strong> = count of all P/C/P+C cells across the red + amber zones (one per column). <strong>#Pkgs</strong> = named apps silently checked. <strong>#Int</strong> = broad intents for app discovery. <strong style="color:#8b5cf6">Dark Patterns</strong> = deceptive UX (hover each tag for detail + code snippet). These are independent dimensions — not summed.
+  <strong style="color:#dc2626">🔴 SILENT</strong> = app does this without any user knowledge — discovering installed apps, reading clipboard, fingerprinting device. No popup, no consent, nothing.<br>
+  <strong style="color:#d97706">🟡 USER APPROVES</strong> = user sees an Android permission popup ("Allow app to access contacts?") and must tap Allow. P+C = approved AND code uses it. P = declared but code not confirmed. C = code found but shouldn't work without permission.<br>
+  <strong style="color:#16a34a">🟢 HEALTH</strong> = requires separate Health Connect consent screen. Declared in manifest but only activates when user explicitly approves in Health Connect.<br>
+  <strong style="color:#2563eb">Sig /15</strong> = count of all P/C/P+C cells across the red + amber zones (one per column). <strong>#Pkgs</strong> = named apps silently checked. <strong>#Int</strong> = broad intents for app discovery. <strong style="color:#7c3aed">Dark Patterns</strong> = deceptive UX (hover each tag for detail + code snippet). These are independent dimensions — not summed.
 </div>
 
 <details class="scoring-method">
@@ -202,10 +180,10 @@
 <tr class="group-header">
   <th colspan="2"></th>
   <th colspan="2" class="gh-meta">SCORES</th>
-  <th colspan="12" class="gh-silent" style="border-left:2px solid #ef444440">🔴 SILENT — no user knowledge, no popup, no consent</th>
-  <th colspan="6" class="gh-amber" style="border-left:2px solid #f59e0b40">🟡 USER APPROVES — permission popup required</th>
-  <th class="gh-health" style="border-left:2px solid #22c55e40">🟢 HEALTH</th>
-  <th class="gh-meta" style="border-left:2px solid #8b5cf640; color:#8b5cf6">DECEPTIVE UX</th>
+  <th colspan="12" class="gh-silent" style="border-left:2px solid #fecaca">🔴 SILENT — no user knowledge, no popup, no consent</th>
+  <th colspan="6" class="gh-amber" style="border-left:2px solid #fde68a">🟡 USER APPROVES — permission popup required</th>
+  <th class="gh-health" style="border-left:2px solid #bbf7d0">🟢 HEALTH</th>
+  <th class="gh-meta" style="border-left:2px solid #ddd6fe; color:#7c3aed">DECEPTIVE UX</th>
 </tr>
 <tr>
   <th style="min-width:140px;text-align:left">App</th>
@@ -285,13 +263,13 @@ const knownApps = {
 const rootApps = new Set(['com.topjohnwu.magisk','eu.chainfire.supersu','com.noshufou.android.su','com.koushikdutta.superuser','com.thirdparty.superuser','com.kingroot.kinguser','com.kingo.root','de.robv.android.xposed.installer','org.meowcat.edxposed.manager','com.solohsu.android.edxp.manager','com.dimonvideo.luckypatcher','com.chelpus.luckypatcher','com.saurik.substrate','re.frida.server','com.zachspong.temprootremovejb','me.bmax.apatch','me.weishu.kernelsu']);
 const metaApps = new Set(['com.facebook.katana','com.facebook.lite','com.facebook.orca','com.facebook.mlite','com.facebook.wakizashi','com.facebook.stella','com.facebook.stella_debug','com.facebook.orca.debug','com.facebook.aura','com.facebook.appmanager','com.facebook.system','com.facebook.services','com.instagram.android','com.instagram.lite','com.instagram.barcelona','com.whatsapp','com.whatsapp.w4b','com.facebook.adsmanager','com.facebook.analytics','com.facebook.talk','com.facebook.arstudio.player','com.instagram.boomerang','com.oculus.home','com.oculus.horizon']);
 
+let qaId = 0;
 function renderQA(pkgStr) {
   if (!pkgStr) return '<span class="nl">—</span>';
   const pkgs = pkgStr.split('; ').filter(p=>p.trim());
-  const MAX = 12;
-  const shown = pkgs.slice(0, MAX);
-  const rest = pkgs.length - MAX;
-  let html = shown.map(p => {
+  const MAX = 8;
+  const id = qaId++;
+  function tag(p) {
     const name = knownApps[p];
     const label = name || p.replace(/^com\.|^in\.|^org\./,'').split('.').slice(0,2).join('.');
     let cls = 'qa-tag';
@@ -299,8 +277,12 @@ function renderQA(pkgStr) {
     else if (metaApps.has(p)) cls += ' qa-meta';
     else if (name) cls += ' qa-known';
     return `<span class="${cls}" title="${p}">${label}</span>`;
-  }).join('');
-  if (rest > 0) html += ` <span class="qa-more">+${rest} more</span>`;
+  }
+  let html = pkgs.slice(0, MAX).map(tag).join('');
+  if (pkgs.length > MAX) {
+    html += `<span class="qa-hidden" id="qx${id}">${pkgs.slice(MAX).map(tag).join('')}</span>`;
+    html += ` <span class="qa-more" onclick="document.getElementById('qx${id}').classList.toggle('qa-open');this.textContent=this.textContent.startsWith('+')?'▴ less':'+${pkgs.length-MAX} more'">+${pkgs.length-MAX} more</span>`;
+  }
   return html;
 }
 
@@ -334,7 +316,7 @@ function renderTable(data) {
     return `<tr>
       <td><span class="app-name">${d.name}</span><span class="app-pkg">${d.pkg}</span></td>
       <td><span class="cat ${catCls(d.category)}">${d.category}</span></td>
-      <td>${nc(d.signal_count,10,7)}<span style="color:#555;font-size:9px">/15</span></td>
+      <td>${nc(d.signal_count,10,7)}<span style="color:#9ca3af;font-size:9px">/15</span></td>
       <td>${nc(d.intent_count,20,10)}</td>
       <td class="col-silent-start">${yn(d.has_main)}</td>
       <td>${nc(d.num_pkgs,50,20)}</td>
