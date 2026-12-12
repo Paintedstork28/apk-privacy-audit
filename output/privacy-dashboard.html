@@ -211,6 +211,7 @@
   <label>Sort:</label>
   <select id="sortBy" onchange="sortTable()">
     <option value="signals">Signals (/15)</option>
+    <option value="category">Group by Category</option>
     <option value="name">App Name</option>
     <option value="extpkgs">External Packages</option>
     <option value="pkgs">Total Packages</option>
@@ -565,36 +566,57 @@ function renderCards(data) {
 
 let currentData = [...DATA];
 
+function appRow(d) {
+  return `<tr>
+    <td><span class="app-name">${d.name}</span><span class="app-pkg">${d.pkg}</span></td>
+    <td><span class="cat ${catCls(d.category)}">${d.category}</span></td>
+    <td>${nc(d.signal_count,10,7)}<span style="color:#9ca3af;font-size:9px">/15</span></td>
+    <td style="white-space:normal;text-align:left">${renderIntents(d.intent_list, d.intent_count)}</td>
+    <td class="col-silent-start">${yn(d.has_main)}</td>
+    <td>${nc(d.ext_pkgs,30,10)}<span style="color:#9ca3af;font-size:9px">/${d.num_pkgs} (${d.num_pkgs?Math.round(d.ext_pkgs/d.num_pkgs*100):0}%)</span></td>
+    <td><div class="qa">${renderQA(d.pkg_cats, d.num_pkgs)}</div></td>
+    <td>${sig(d.signals.wifi)}</td>
+    <td>${sig(d.signals.deviceid)}</td>
+    <td>${sig(d.signals.clipboard)}</td>
+    <td>${sig(d.signals.accessibility)}</td>
+    <td>${sig(d.signals.screencap)}</td>
+    <td>${sig(d.signals.cameramic)}</td>
+    <td>${sig(d.signals.netprof)}</td>
+    <td>${sig(d.signals.storage)}</td>
+    <td>${sig(d.signals.uimanip)}</td>
+    <td class="col-amber-start">${sig(d.signals.contacts)}</td>
+    <td>${sig(d.signals.sms)}</td>
+    <td>${sig(d.signals.calllog)}</td>
+    <td>${sig(d.signals.location)}</td>
+    <td>${sig(d.signals.bluetooth)}</td>
+    <td>${sig(d.signals.calendar)}</td>
+    <td class="col-health-start" style="text-align:left;white-space:normal">${renderHealth(d.health_list, d.health_count)}</td>
+    <td class="col-dark-start" style="text-align:left;white-space:normal;font-size:10px;line-height:1.4">${renderDark(d.dark_patterns)}</td>
+  </tr>`;
+}
+
 function renderTable(data) {
-  document.getElementById('tbody').innerHTML = data.map(d => {
-    const hl = d.health_count > 10 ? 'nh' : d.health_count > 0 ? 'nm' : 'nl';
-    return `<tr>
-      <td><span class="app-name">${d.name}</span><span class="app-pkg">${d.pkg}</span></td>
-      <td><span class="cat ${catCls(d.category)}">${d.category}</span></td>
-      <td>${nc(d.signal_count,10,7)}<span style="color:#9ca3af;font-size:9px">/15</span></td>
-      <td style="white-space:normal;text-align:left">${renderIntents(d.intent_list, d.intent_count)}</td>
-      <td class="col-silent-start">${yn(d.has_main)}</td>
-      <td>${nc(d.ext_pkgs,30,10)}<span style="color:#9ca3af;font-size:9px">/${d.num_pkgs} (${d.num_pkgs?Math.round(d.ext_pkgs/d.num_pkgs*100):0}%)</span></td>
-      <td><div class="qa">${renderQA(d.pkg_cats, d.num_pkgs)}</div></td>
-      <td>${sig(d.signals.wifi)}</td>
-      <td>${sig(d.signals.deviceid)}</td>
-      <td>${sig(d.signals.clipboard)}</td>
-      <td>${sig(d.signals.accessibility)}</td>
-      <td>${sig(d.signals.screencap)}</td>
-      <td>${sig(d.signals.cameramic)}</td>
-      <td>${sig(d.signals.netprof)}</td>
-      <td>${sig(d.signals.storage)}</td>
-      <td>${sig(d.signals.uimanip)}</td>
-      <td class="col-amber-start">${sig(d.signals.contacts)}</td>
-      <td>${sig(d.signals.sms)}</td>
-      <td>${sig(d.signals.calllog)}</td>
-      <td>${sig(d.signals.location)}</td>
-      <td>${sig(d.signals.bluetooth)}</td>
-      <td>${sig(d.signals.calendar)}</td>
-      <td class="col-health-start" style="text-align:left;white-space:normal">${renderHealth(d.health_list, d.health_count)}</td>
-      <td class="col-dark-start" style="text-align:left;white-space:normal;font-size:10px;line-height:1.4">${renderDark(d.dark_patterns)}</td>
-    </tr>`;
-  }).join('');
+  const isGrouped = document.getElementById('sortBy').value === 'category';
+  if (isGrouped) {
+    const groups = {};
+    data.forEach(d => {
+      if (!groups[d.category]) groups[d.category] = [];
+      groups[d.category].push(d);
+    });
+    const sortedCats = Object.keys(groups).sort();
+    let html = '';
+    for (const cat of sortedCats) {
+      const apps = groups[cat];
+      apps.sort((a,b) => b.signal_count - a.signal_count);
+      const avgSig = (apps.reduce((s,d) => s + d.signal_count, 0) / apps.length).toFixed(1);
+      const avgExt = Math.round(apps.reduce((s,d) => s + d.ext_pkgs, 0) / apps.length);
+      html += `<tr style="background:#f1f5f9"><td colspan="24" style="padding:8px 10px;font-weight:700;font-size:12px;color:#1e293b;border-top:2px solid #cbd5e1">${cat} <span style="font-weight:400;color:#6b7280;font-size:10px">${apps.length} apps · avg ${avgSig} signals · avg ${avgExt} ext pkgs</span></td></tr>`;
+      html += apps.map(appRow).join('');
+    }
+    document.getElementById('tbody').innerHTML = html;
+  } else {
+    document.getElementById('tbody').innerHTML = data.map(appRow).join('');
+  }
 }
 
 function filterTable() {
@@ -612,6 +634,7 @@ function sortTable() {
   const s = document.getElementById('sortBy').value;
   const fn = {
     signals:(a,b)=>b.signal_count-a.signal_count,
+    category:(a,b)=>a.category.localeCompare(b.category) || b.signal_count-a.signal_count,
     name:(a,b)=>a.name.localeCompare(b.name),
     extpkgs:(a,b)=>b.ext_pkgs-a.ext_pkgs,
     pkgs:(a,b)=>b.num_pkgs-a.num_pkgs,
