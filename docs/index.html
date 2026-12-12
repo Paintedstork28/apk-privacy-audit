@@ -130,8 +130,8 @@
   .qa-cat-header.qh-other { color: #6b7280; }
 
   /* Intent expandable */
-  .int-wrap { text-align: left; }
-  .int-tag { display: inline-block; padding: 1px 4px; border-radius: 3px; font-size: 9px; margin: 1px; background: #f3f4f6; color: #6b7280; white-space: nowrap; max-width: 200px; overflow: hidden; text-overflow: ellipsis; }
+  .int-wrap { text-align: left; white-space: normal; max-width: 220px; }
+  .int-tag { display: inline-block; padding: 1px 4px; border-radius: 3px; font-size: 9px; margin: 1px; background: #f3f4f6; color: #6b7280; white-space: normal; word-break: break-word; max-width: 210px; cursor: default; }
   .int-tag.int-action { background: #eff6ff; color: #2563eb; }
   .int-tag.int-data { background: #fefce8; color: #a16207; }
   .int-tag.int-main { background: #fef2f2; color: #dc2626; font-weight: 600; }
@@ -358,17 +358,73 @@ function renderQA(pkgCats, totalPkgs) {
   return html;
 }
 
+// Intent descriptions for tooltips
+const intentInfo = {
+  'android.intent.action.MAIN': 'MAIN + LAUNCHER: Discovers EVERY app with a home screen icon on the device. Functionally equivalent to seeing the user\'s full app drawer — fintech, dating, health, political apps. No permission needed.',
+  'android.intent.action.VIEW': 'VIEW: Finds all apps that can open URLs — browsers, deep-link handlers, PDF viewers. Combined with data schemes (https, tel, geo), discovers which apps handle which content types.',
+  'android.intent.action.SEND': 'SEND: Discovers all apps that accept shared content — messaging, email, social, notes. Reveals the user\'s communication and productivity app stack.',
+  'android.intent.action.SENDTO': 'SENDTO: Finds apps that handle direct messaging (SMS, email). With scheme=smsto discovers SMS apps; scheme=mailto discovers email clients.',
+  'android.intent.action.PICK': 'PICK: Discovers apps that provide content selection — contacts picker, file managers, photo galleries. Can reveal what content management apps are installed.',
+  'android.intent.action.GET_CONTENT': 'GET_CONTENT: Finds apps that can provide files/content of a specific MIME type. Used to discover document managers, photo apps, media players.',
+  'android.intent.action.DIAL': 'DIAL: Discovers all phone/dialer apps. With scheme=tel, finds every app that can initiate calls — built-in dialer, VoIP apps (Skype, WhatsApp), business phone apps.',
+  'android.intent.action.CALL': 'CALL: Direct call intent — finds apps that can place phone calls. More privileged than DIAL (actually initiates the call vs just opening the dialer).',
+  'android.media.action.IMAGE_CAPTURE': 'IMAGE_CAPTURE: Discovers all camera apps on the device. Reveals third-party camera apps, scanner apps, and specialized photography tools.',
+  'android.media.action.VIDEO_CAPTURE': 'VIDEO_CAPTURE: Discovers all apps that can record video. Similar to IMAGE_CAPTURE but for video recording apps.',
+  'android.intent.action.PROCESS_TEXT': 'PROCESS_TEXT: Discovers apps that can process selected text — translators, dictionaries, AI assistants, note-taking apps. Reveals productivity tools installed.',
+  'android.intent.action.TTS_SERVICE': 'TTS_SERVICE: Discovers text-to-speech engines installed. Reveals accessibility tools and language support.',
+  'android.intent.action.RECOGNIZE_SPEECH': 'RECOGNIZE_SPEECH: Discovers speech recognition services. Reveals voice assistant and dictation apps.',
+  'android.intent.action.WEB_SEARCH': 'WEB_SEARCH: Discovers all apps that can perform web searches — browsers, search engines, AI assistants.',
+  'android.intent.action.OPEN_DOCUMENT': 'OPEN_DOCUMENT: Discovers document provider apps — cloud storage (Drive, Dropbox), file managers. Reveals where the user stores files.',
+  'android.intent.action.CREATE_DOCUMENT': 'CREATE_DOCUMENT: Discovers apps that can create/save documents. Reveals document editors and cloud storage apps.',
+  'android.settings.ACTION_NFC_SETTINGS': 'NFC_SETTINGS: Checks for NFC capability and payment apps. Can indicate contactless payment setup.',
+  'android.nfc.action.NDEF_DISCOVERED': 'NDEF_DISCOVERED: Discovers apps that handle NFC tags — payment apps, transit cards, smart home devices.',
+  'android.intent.action.INSERT': 'INSERT: Discovers apps that accept new data entries — calendar apps, contact managers, task managers.',
+  'android.speech.RecognitionService': 'RecognitionService: Discovers speech recognition providers. Reveals which voice assistant or dictation engine is installed.',
+  'android.support.customtabs.action.CustomTabsService': 'CustomTabsService: Discovers browsers that support Chrome Custom Tabs. Reveals which browsers are installed and which is the default.',
+  'android.intent.action.CHOOSER': 'CHOOSER: Shows the system share sheet. Used to discover which apps appear in the share menu.',
+};
+const intentDataInfo = {
+  'scheme=upi': 'UPI scheme: Discovers all UPI payment apps (PhonePe, GPay, Paytm, BHIM). Reveals which payment infrastructure the user has.',
+  'scheme=tel': 'Tel scheme: Discovers apps that handle phone numbers — dialers, VoIP apps, business phone systems.',
+  'scheme=mailto': 'Mailto scheme: Discovers email client apps installed on the device.',
+  'scheme=smsto': 'SMS scheme: Discovers SMS/messaging apps that can send text messages.',
+  'scheme=https': 'HTTPS scheme: Discovers all apps that can open web links — every browser plus apps with deep link handlers.',
+  'scheme=http': 'HTTP scheme: Discovers apps handling web URLs. Similar to https but for unencrypted links.',
+  'scheme=geo': 'Geo scheme: Discovers mapping and navigation apps (Google Maps, Waze, etc.).',
+  'scheme=content': 'Content scheme: Discovers apps that serve as content providers — contacts, files, media galleries.',
+  'scheme=market': 'Market scheme: Discovers app store apps (Play Store, alternative stores).',
+  'scheme=vnd.youtube': 'YouTube scheme: Checks specifically for YouTube or YouTube-compatible video players.',
+  'mimeType=image': 'Image MIME type: Discovers apps that handle images — galleries, editors, cameras, sharing apps.',
+  'mimeType=video': 'Video MIME type: Discovers apps that handle video — players, editors, streaming apps.',
+  'mimeType=audio': 'Audio MIME type: Discovers apps that handle audio — music players, podcast apps, recorders.',
+  'mimeType=application/pdf': 'PDF MIME type: Discovers PDF reader and editor apps.',
+  'mimeType=text': 'Text MIME type: Discovers text editors, note apps, code editors.',
+  'mimeType=vnd.android.cursor': 'Cursor MIME type: Discovers content provider apps — usually contacts or media databases.',
+};
+
 let intId = 0;
 function renderIntents(intentList, count) {
   if (!intentList || count === 0) return '<span class="nl">—</span>';
   const id = intId++;
+  function getIntentTip(intent) {
+    // Check exact matches first
+    for (const [key, desc] of Object.entries(intentInfo)) {
+      if (intent.includes(key)) return desc;
+    }
+    // Check data scheme/mime matches
+    for (const [key, desc] of Object.entries(intentDataInfo)) {
+      if (intent.includes(key)) return desc;
+    }
+    return intent;
+  }
   function itag(intent) {
     let cls = 'int-tag';
-    const short = intent.length > 50 ? intent.slice(0, 47) + '...' : intent;
+    const short = intent.length > 60 ? intent.slice(0, 57) + '…' : intent;
     if (intent.includes('android.intent.action.MAIN')) cls += ' int-main';
     else if (intent.startsWith('android.') || intent.includes('.action.')) cls += ' int-action';
     else if (intent.startsWith('data(')) cls += ' int-data';
-    return `<span class="${cls}" title="${intent.replace(/"/g,'&quot;')}">${short}</span>`;
+    const tip = getIntentTip(intent).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    return `<span class="${cls}" data-t="${tip}">${short}</span>`;
   }
   let html = `<div class="int-wrap">`;
   html += `<span style="font-weight:600">${count}</span>`;
@@ -380,6 +436,61 @@ function renderIntents(intentList, count) {
   return html;
 }
 
+// Health permission descriptions for tooltips
+const healthInfo = {
+  'READ_STEPS': 'Step count data from pedometer/accelerometer. Reveals daily activity level, routines, and whether the user is sedentary or active.',
+  'READ_HEART_RATE': 'Real-time and historical heart rate from wearable sensors. Can reveal stress levels, exercise intensity, sleep quality, and medical conditions like arrhythmia.',
+  'READ_ACTIVE_CALORIES_BURNED': 'Calories burned during active exercise. Combined with other data, reveals workout intensity and fitness level.',
+  'READ_TOTAL_CALORIES_BURNED': 'Total daily calorie expenditure including basal metabolism. Reveals overall metabolic profile.',
+  'READ_DISTANCE': 'Distance traveled (walking, running, cycling). Reveals daily movement patterns and exercise habits.',
+  'READ_EXERCISE': 'Detailed exercise sessions — type, duration, intensity, heart rate zones. Full workout history.',
+  'READ_SLEEP': 'Sleep duration, stages (light/deep/REM), interruptions. Reveals sleep disorders, irregular schedules, shift work.',
+  'READ_WEIGHT': 'Body weight history. Trends reveal diet effectiveness, health conditions, pregnancy.',
+  'READ_HEIGHT': 'User height. Combined with weight, enables BMI calculation.',
+  'READ_BODY_FAT': 'Body fat percentage from smart scales or manual entry. Detailed body composition data.',
+  'READ_BODY_WATER_MASS': 'Body water content. Used in detailed body composition analysis.',
+  'READ_BONE_MASS': 'Bone density/mass measurements. Can indicate osteoporosis risk.',
+  'READ_LEAN_BODY_MASS': 'Lean (non-fat) body mass. Part of detailed body composition profiling.',
+  'READ_BASAL_METABOLIC_RATE': 'Base calorie burn rate at rest. Reveals metabolic health and body composition.',
+  'READ_BLOOD_GLUCOSE': 'Blood sugar levels from glucose monitors. Reveals diabetes status, pre-diabetes, dietary patterns. Highly sensitive medical data.',
+  'READ_BLOOD_PRESSURE': 'Systolic/diastolic blood pressure readings. Reveals hypertension, cardiovascular risk. Sensitive medical data.',
+  'READ_BODY_TEMPERATURE': 'Body temperature readings. Can reveal fever, illness, menstrual cycle tracking (basal temp).',
+  'READ_OXYGEN_SATURATION': 'Blood oxygen (SpO2) levels. Low readings indicate respiratory issues, sleep apnea, COVID symptoms.',
+  'READ_RESTING_HEART_RATE': 'Heart rate at rest. Key cardiovascular fitness indicator. Changes can signal health issues.',
+  'READ_RESPIRATORY_RATE': 'Breathing rate. Abnormal rates can indicate respiratory disease, anxiety, fitness level.',
+  'READ_HEART_RATE_VARIABILITY': 'Beat-to-beat heart rate variation. Used for stress monitoring, recovery assessment, autonomic nervous system health. Highly detailed cardiac data.',
+  'READ_VO2_MAX': 'Maximum oxygen consumption — the gold standard of cardiovascular fitness. Correlates with longevity and overall health.',
+  'READ_ELEVATION_GAINED': 'Altitude climbed during activities. Reveals terrain of exercise and stair climbing.',
+  'READ_FLOORS_CLIMBED': 'Number of floors/flights of stairs climbed. Activity level indicator.',
+  'READ_WHEELCHAIR_PUSHES': 'Push count for wheelchair users. Reveals disability status and mobility level. Sensitive.',
+  'READ_ACTIVITY_INTENSITY': 'Activity intensity minutes (moderate/vigorous). WHO exercise guideline tracking.',
+  'READ_NUTRITION': 'Food and nutrient intake logging — calories, macros, vitamins. Reveals detailed dietary habits.',
+  'READ_HYDRATION': 'Water intake tracking. Reveals hydration habits.',
+  'READ_ALCOHOL_CONSUMPTION': 'Alcohol intake tracking. Reveals drinking habits — frequency, quantity. Highly sensitive behavioral data.',
+  'READ_BASAL_BODY_TEMPERATURE': 'Basal body temperature (BBT). Primarily used for fertility/menstrual cycle tracking. Reveals reproductive health status.',
+  'READ_CERVICAL_MUCUS': 'Cervical mucus observations for fertility tracking. Very intimate reproductive health data.',
+  'READ_INTERMENSTRUAL_BLEEDING': 'Spotting/bleeding between periods. Reproductive health indicator.',
+  'READ_MENSTRUAL_CYCLE_PHASE': 'Current phase of menstrual cycle (follicular, ovulation, luteal). Reproductive health tracking.',
+  'READ_MENSTRUATION': 'Menstrual period tracking — start, end, flow. Core reproductive health data.',
+  'READ_OVULATION_TEST': 'Ovulation test results. Fertility tracking data.',
+  'READ_SEXUAL_ACTIVITY': 'Sexual activity logging. Extremely intimate behavioral data.',
+  'READ_POWER': 'Power output during cycling/exercise (watts). Performance metric for athletes.',
+  'READ_SPEED': 'Movement speed during activities. Reveals exercise performance and patterns.',
+  'READ_SKIN_TEMPERATURE': 'Skin temperature from wearable sensors. Can indicate illness, stress, menstrual cycle phase.',
+  'READ_MINDFULNESS': 'Mindfulness/meditation session data. Reveals mental health practices.',
+  'READ_PLANNED_EXERCISE': 'Scheduled future workouts. Reveals exercise planning and routine.',
+  'READ_HEALTH_DATA_HISTORY': 'ACCESS TO HISTORICAL HEALTH DATA: Can read health records from before the app was installed. Gives access to the user\'s full health history, not just data collected going forward.',
+  'READ_HEALTH_DATA_IN_BACKGROUND': 'BACKGROUND HEALTH ACCESS: Can read health data even when the app is not open or visible. Enables continuous passive monitoring without the user actively using the app.',
+  'WRITE_STEPS': 'Can write step count data to Health Connect. Could inject fabricated activity data.',
+  'WRITE_HEART_RATE': 'Can write heart rate data. Could inject readings from external sensors or fabricate data.',
+  'WRITE_EXERCISE': 'Can write exercise session data to Health Connect.',
+  'WRITE_SLEEP': 'Can write sleep data to Health Connect.',
+  'WRITE_WEIGHT': 'Can write body weight data to Health Connect.',
+  'WRITE_DISTANCE': 'Can write distance data to Health Connect.',
+  'WRITE_ACTIVE_CALORIES_BURNED': 'Can write calorie burn data to Health Connect.',
+  'WRITE_NUTRITION': 'Can write food/nutrition intake data to Health Connect.',
+};
+
 let hlId = 0;
 function renderHealth(healthList, count) {
   if (!healthList || count === 0) return '<span class="nl">—</span>';
@@ -390,7 +501,8 @@ function renderHealth(healthList, count) {
     else if (perm.startsWith('WRITE_')) cls += ' hl-write';
     else cls += ' hl-read';
     const label = perm.replace('READ_','').replace('WRITE_','✎ ').replace(/_/g,' ').toLowerCase();
-    return `<span class="${cls}" title="${perm}">${label}</span>`;
+    const tip = (healthInfo[perm] || perm).replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    return `<span class="${cls}" data-t="${tip}">${label}</span>`;
   }
   let html = `<span style="font-weight:600">${count}</span>`;
   html += `<div class="hl-hidden" id="hl${id}">`;
@@ -437,7 +549,7 @@ function renderTable(data) {
       <td><span class="app-name">${d.name}</span><span class="app-pkg">${d.pkg}</span></td>
       <td><span class="cat ${catCls(d.category)}">${d.category}</span></td>
       <td>${nc(d.signal_count,10,7)}<span style="color:#9ca3af;font-size:9px">/15</span></td>
-      <td>${renderIntents(d.intent_list, d.intent_count)}</td>
+      <td style="white-space:normal;text-align:left">${renderIntents(d.intent_list, d.intent_count)}</td>
       <td class="col-silent-start">${yn(d.has_main)}</td>
       <td>${nc(d.ext_pkgs,30,10)}<span style="color:#9ca3af;font-size:9px">/${d.num_pkgs} (${d.num_pkgs?Math.round(d.ext_pkgs/d.num_pkgs*100):0}%)</span></td>
       <td><div class="qa">${renderQA(d.pkg_cats, d.num_pkgs)}</div></td>
