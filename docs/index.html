@@ -182,8 +182,8 @@
 
 <div class="insight-box">
   <strong>How to read this table — 3 zones:</strong><br>
-  <strong style="color:#dc2626">🔴 SILENT</strong> = app does this without any user knowledge — discovering installed apps, reading clipboard, fingerprinting device. No popup, no consent, nothing.<br>
-  <strong style="color:#d97706">🟡 USER APPROVES</strong> = user sees an Android permission popup ("Allow app to access contacts?") and must tap Allow. P+C = approved AND code uses it. P = declared but code not confirmed. C = code found but shouldn't work without permission.<br>
+  <strong style="color:#dc2626">🔴 SILENT</strong> = app does this without any user knowledge or consent. WiFi scanning, device fingerprinting, clipboard reading, accessibility abuse, screen capture — no popup, no permission dialog, nothing.<br>
+  <strong style="color:#d97706">🟡 USER APPROVES</strong> = user sees an Android permission popup or system dialog and must explicitly approve. Includes camera/mic (runtime permission), storage (runtime permission), UI overlay (system setting on older Android), plus contacts, SMS, call log, location, bluetooth, calendar. P+C = declared AND code uses it. P = declared but code not confirmed. C = code found but shouldn't work without permission.<br>
   <strong style="color:#16a34a">🟢 HEALTH</strong> = requires separate Health Connect consent screen. Declared in manifest but only activates when user explicitly approves in Health Connect.<br>
   <strong style="color:#2563eb">Sig /15</strong> = count of all P/C/P+C cells across the red + amber zones (one per column). <strong>#Pkgs</strong> = named apps silently checked. <strong>#Int</strong> = broad intents for app discovery. <strong style="color:#7c3aed">Dark Patterns</strong> = deceptive UX (hover each tag for detail + code snippet). These are independent dimensions — not summed.
 </div>
@@ -194,7 +194,7 @@
 <p>No single composite score. Three independent raw counts so you can judge each dimension separately.</p>
 <table class="score-table">
 <tr><th>Column</th><th>What it counts</th><th>Range</th></tr>
-<tr><td><strong>Sig (/15)</strong></td><td>Active privacy signals. A signal counts if <strong>either</strong> the Android permission is declared (P) OR the matching API code is confirmed in decompiled source (C). P, C, and P+C all count as 1. All 15 signals match the individual columns: WiFi, Device ID, Clipboard, Accessibility, Screen Capture, Camera/Mic, Network, Storage, UI Overlay, Contacts, SMS, Call Log, Location, Bluetooth, Calendar.</td><td>0–15</td></tr>
+<tr><td><strong>Sig (/15)</strong></td><td>Active privacy signals. A signal counts if <strong>either</strong> the Android permission is declared (P) OR the matching API code is confirmed in decompiled source (C). P, C, and P+C all count as 1. All 15 signals match the individual columns — Silent zone: WiFi, Device ID, Clipboard, Accessibility, Screen Capture, Network Profile (6 signals); User Approves zone: Camera/Mic, Storage, UI Overlay, Contacts, SMS, Call Log, Location, Bluetooth, Calendar (9 signals).</td><td>0–15</td></tr>
 <tr><td><strong>#Pkgs</strong></td><td>Named packages in <code>&lt;queries&gt;&lt;package&gt;</code>. Each is a specific app this app silently checks for — no popup, no log. Tells the app exactly what's installed on your phone.</td><td>0–100+</td></tr>
 <tr><td><strong>#Int</strong></td><td>Broad intents in <code>&lt;queries&gt;&lt;intent&gt;</code>. Each intent discovers all apps matching that action (e.g., MAIN finds every app with a home icon, VIEW finds all browsers). Wider net than named packages.</td><td>0–30+</td></tr>
 </table>
@@ -226,8 +226,8 @@
 <tr class="group-header">
   <th colspan="2"></th>
   <th colspan="2" class="gh-meta">SCORES</th>
-  <th colspan="12" class="gh-silent" style="border-left:2px solid #fecaca">🔴 SILENT — no user knowledge, no popup, no consent</th>
-  <th colspan="6" class="gh-amber" style="border-left:2px solid #fde68a">🟡 USER APPROVES — permission popup required</th>
+  <th colspan="9" class="gh-silent" style="border-left:2px solid #fecaca">🔴 SILENT — no user knowledge, no popup, no consent</th>
+  <th colspan="9" class="gh-amber" style="border-left:2px solid #fde68a">🟡 USER APPROVES — permission popup or system dialog required</th>
   <th class="gh-health" style="border-left:2px solid #bbf7d0">🟢 HEALTH</th>
   <th class="gh-meta" style="border-left:2px solid #ddd6fe; color:#7c3aed">DECEPTIVE UX</th>
 </tr>
@@ -243,12 +243,12 @@
   <th data-t="Device ID fingerprinting. Reads ANDROID_ID, Advertising ID, or hardware identifiers. No permission needed for ANDROID_ID — any app can read it. Creates a persistent unique fingerprint that tracks you across apps, even after reinstall. Used for cross-app tracking, fraud detection, and ad targeting.">DevID</th>
   <th data-t="Clipboard reading via ClipboardManager.getPrimaryClip(). NO permission required — any app can read your clipboard at any time. Whatever you last copied — passwords, OTPs, crypto addresses, bank account numbers, private messages — is accessible. Android 12+ shows a small toast notification, but the app already has the data.">Clip</th>
   <th data-t="Accessibility service patterns found in code (AccessibilityService, onAccessibilityEvent). If enabled, can read ALL text on screen across ALL apps — passwords, messages, bank balances. Can also tap buttons and fill forms in other apps. Requires user to manually enable in Settings. Most apps use this legitimately for screen reader support, but combined with 'nagging permission' dark pattern, it's an abuse vector.">A11y</th>
-  <th data-t="Screen capture / MediaProjection API found in code. Can capture screenshots or record the screen. No permission declaration needed — just a one-time system dialog. Can silently capture sensitive content: banking screens, private chats, authentication codes. Rarely legitimate outside screen recording apps.">Scrn</th>
-  <th data-t="Camera and microphone access. Requires CAMERA + RECORD_AUDIO permissions (runtime popup). Once granted, can capture photos, video, and audio. Combined with foreground service, can record in background. 24/26 apps in this dataset declare camera/mic.">Cam</th>
+  <th data-t="Screen capture / MediaProjection API found in code. Can capture screenshots or record the screen. Shows a one-time system dialog ('Start recording?') — not a standard permission popup, but the user does see it once. After approval, can silently capture sensitive content: banking screens, private chats, authentication codes.">Scrn</th>
   <th data-t="Network state profiling. Uses ACCESS_NETWORK_STATE (install-time, no popup). Reads connection type (WiFi/mobile/VPN), carrier name, signal strength, roaming status. ALL 26 apps have this — it's nearly universal. Reveals if you're on WiFi vs mobile, which carrier you use, and whether you're using a VPN.">Net</th>
-  <th data-t="Storage access. Uses READ_EXTERNAL_STORAGE or MANAGE_EXTERNAL_STORAGE (varies by Android version). Can read files outside the app's sandbox — photos, downloads, documents. Android 13+ scoped storage limits this, but older permissions still declared for backwards compatibility. 22/26 apps declare this.">Stor</th>
-  <th data-t="UI manipulation / draw-over-apps. Uses SYSTEM_ALERT_WINDOW permission. Can draw floating windows on top of other apps — legitimate for chat bubbles and PiP, but also enables clickjacking (invisible overlay captures taps meant for another app) and phishing overlays that mimic login screens. 9/26 apps declare this.">UI</th>
-  <th class="col-amber-start" data-t="Contact list harvesting. Requires READ_CONTACTS runtime permission — user sees 'Allow access to contacts?' popup and must tap Allow. Once granted, app can read your entire contact list: names, phone numbers, emails, photos, employers, birthdays. Often uploaded to servers for 'friend finding' but also used to build social graphs and pressure networks (especially by lending apps for debt collection).">Cont</th>
+  <th class="col-amber-start" data-t="Camera and microphone access. Requires CAMERA + RECORD_AUDIO runtime permissions — user sees a popup ('Allow app to take pictures and record video?'). Once granted, can capture photos, video, and audio. Combined with foreground service, can record in background. 24/26 apps in this dataset declare camera/mic.">Cam</th>
+  <th data-t="Storage access. Requires READ_EXTERNAL_STORAGE runtime permission — user sees popup ('Allow access to photos, media, and files?'). On Android 13+ replaced by granular READ_MEDIA_IMAGES/VIDEO/AUDIO. Can read files outside the app's sandbox — photos, downloads, documents. 22/26 apps declare this.">Stor</th>
+  <th data-t="UI manipulation / draw-over-apps. Uses SYSTEM_ALERT_WINDOW permission. On Android 10+ auto-granted for Play Store apps, but on older versions user must manually approve in Settings. Can draw floating windows on top of other apps — legitimate for chat bubbles and PiP, but also enables clickjacking (invisible overlay captures taps meant for another app) and phishing overlays.">UI</th>
+  <th data-t="Contact list harvesting. Requires READ_CONTACTS runtime permission — user sees 'Allow access to contacts?' popup and must tap Allow. Once granted, app can read your entire contact list: names, phone numbers, emails, photos, employers, birthdays. Often uploaded to servers for 'friend finding' but also used to build social graphs and pressure networks (especially by lending apps for debt collection).">Cont</th>
   <th data-t="SMS reading. Requires READ_SMS runtime permission — user sees popup. Google heavily restricts this since 2019: only default SMS apps allowed. Indian lending apps got exemptions for OTP verification. Once granted, app can read ALL your SMS messages — OTPs, bank alerts, transaction notifications, personal messages. Lending apps use this to check your bank balance, loan obligations, and spending patterns from SMS alerts.">SMS</th>
   <th data-t="Call log access. Requires READ_CALL_LOG runtime permission — user sees popup. Google restricts this to default dialer apps only. Reveals who you talk to, how often, call duration, missed calls. Lending apps use this for 'alternative credit scoring' — inferring your social network quality and stability.">Call</th>
   <th data-t="Location tracking. Requires ACCESS_FINE_LOCATION or ACCESS_COARSE_LOCATION — user sees popup. Fine = GPS-level (±3m), Coarse = cell tower (±1km). If ACCESS_BACKGROUND_LOCATION is also granted, app tracks you even when closed. Reveals home address, workplace, daily routines, places visited (hospitals, bars, religious sites, political events).">Loc</th>
@@ -580,11 +580,11 @@ function appRow(d) {
     <td>${sig(d.signals.clipboard)}</td>
     <td>${sig(d.signals.accessibility)}</td>
     <td>${sig(d.signals.screencap)}</td>
-    <td>${sig(d.signals.cameramic)}</td>
     <td>${sig(d.signals.netprof)}</td>
+    <td class="col-amber-start">${sig(d.signals.cameramic)}</td>
     <td>${sig(d.signals.storage)}</td>
     <td>${sig(d.signals.uimanip)}</td>
-    <td class="col-amber-start">${sig(d.signals.contacts)}</td>
+    <td>${sig(d.signals.contacts)}</td>
     <td>${sig(d.signals.sms)}</td>
     <td>${sig(d.signals.calllog)}</td>
     <td>${sig(d.signals.location)}</td>
