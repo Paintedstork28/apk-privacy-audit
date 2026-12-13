@@ -1856,7 +1856,11 @@ def analyze_apk(apk_path, output_dir=None):
                 result["call_log_access"] = "call_log_access" in risk_cats
                 result["device_fingerprinting"] = "device_fingerprinting" in risk_cats
                 result["location_tracking"] = "location_tracking" in risk_cats
-                result["wifi_collection"] = "network_profiling" in risk_cats
+                # WiFi SSID collection requires ACCESS_WIFI_STATE or CHANGE_WIFI_STATE specifically.
+                # ACCESS_NETWORK_STATE (which triggers network_profiling) only gives connection type/carrier info,
+                # NOT WiFi SSID/BSSID — so we check permissions directly instead of using the risk_cats bucket.
+                wifi_perms = {"android.permission.ACCESS_WIFI_STATE", "android.permission.CHANGE_WIFI_STATE"}
+                result["wifi_collection"] = bool(wifi_perms & set(manifest_data["permissions"]))
                 result["bluetooth_scanning"] = "bluetooth_scanning" in risk_cats
                 result["calendar_access"] = "calendar_access" in risk_cats
                 result["accessibility_abuse"] = manifest_data["has_accessibility_service"]
