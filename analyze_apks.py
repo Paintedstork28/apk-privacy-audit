@@ -406,8 +406,16 @@ DARK_PATTERN_PATTERNS = {
         re.compile(r"(freeTrialEnd|trialExpir).{0,200}(charge|bill|payment|convert)", re.DOTALL | re.IGNORECASE),
     ],
     "nagging_permission": [
-        re.compile(r"(shouldShowRequestPermissionRationale|requestPermission).{0,500}(retry|again|count|attempt)", re.DOTALL | re.IGNORECASE),
-        re.compile(r"(permissionDenied|permission_denied).{0,300}(retry|prompt|ask|show|dialog)", re.DOTALL | re.IGNORECASE),
+        # Tracking denial state in persistent storage (SharedPreferences, DB) to re-prompt later
+        re.compile(r"(SharedPreferences|putBoolean|putInt|putString).{0,200}(permission.{0,30}denied|denied.{0,30}permission|permission.{0,30}count|ask.{0,20}count)", re.DOTALL | re.IGNORECASE),
+        # Custom rationale/denial dialogs (not the system popup — app-built UI to pressure user)
+        re.compile(r"(showPermissionDeniedDialog|ShowPermissionDeniedDialog|showRationale.*Dialog|permissionRationale.*BottomSheet|PermissionDeniedText)", re.IGNORECASE),
+        # Tracking which permissions were previously denied to retry strategically
+        re.compile(r"(denied_previously|DENIED_PREVIOUSLY|deniedBefore|permissionDeniedPreviously|DENIED_AFTER_PROMPT)", re.IGNORECASE),
+        # Configurable permission prompt systems (title, message, icon = custom nag dialog infrastructure)
+        re.compile(r"(PermissionConfig|NotificationPermissionConfig|PermissionPromptConfig).{0,300}(dialogTitle|dialogIcon|message|enabled)", re.DOTALL | re.IGNORECASE),
+        # Redirecting to system Settings after denial (bypassing Android's "don't ask again")
+        re.compile(r"(NEVER_ASK_AGAIN|never_ask_again).{0,300}(ACTION_APPLICATION_DETAILS_SETTINGS|startActivity|openSettings|goToSettings)", re.DOTALL | re.IGNORECASE),
     ],
 }
 
@@ -988,6 +996,18 @@ def scan_business_logic_patterns(java_files):
         except OSError:
             continue
 
+        # Skip framework boilerplate files for nagging_permission detection
+        jf_str = str(jf)
+        _is_framework_file = any(frag in jf_str for frag in [
+            "com/facebook/react/modules/permissions/",
+            "io/flutter/embedding/",
+            "com/google/firebase/",
+            "androidx/media3/",
+            "androidx/compose/foundation/",
+            "androidx/core/app/ActivityCompat",
+            "androidx/activity/result/",
+        ])
+
         # 5b: Context signals near API/pricing code
         for signal_name, patterns in CONTEXT_SIGNAL_PATTERNS.items():
             if signal_name in results["context_signals"]:
@@ -999,6 +1019,8 @@ def scan_business_logic_patterns(java_files):
 
         # 5c: Dark patterns
         for pattern_name, patterns in DARK_PATTERN_PATTERNS.items():
+            if pattern_name == "nagging_permission" and _is_framework_file:
+                continue
             if pattern_name in results["dark_patterns"]:
                 continue
             for pat in patterns:
@@ -1225,11 +1247,25 @@ def scan_business_logic_with_evidence(java_files, jadx_dir):
 
         rel = _rel_path(jf, jadx_dir)
 
+        # Skip framework boilerplate files for nagging_permission detection
+        _is_framework_file = any(frag in rel for frag in [
+            "com/facebook/react/modules/permissions/",
+            "io/flutter/embedding/",
+            "com/google/firebase/",
+            "androidx/media3/",
+            "androidx/compose/foundation/",
+            "androidx/core/app/ActivityCompat",
+            "androidx/activity/result/",
+        ])
+
         # Read lines separately for snippet building (only if needed)
         lines = None
 
         for group_key, pattern_dict in all_pattern_groups:
             for pattern_name, patterns in pattern_dict.items():
+                # Skip nagging_permission detection in framework boilerplate files
+                if pattern_name == "nagging_permission" and _is_framework_file:
+                    continue
                 if pattern_name in results[group_key]:
                     # Already found, but collect more evidence if under cap
                     if len(evidence[group_key].get(pattern_name, [])) >= MAX_EVIDENCE_PER_PATTERN:
