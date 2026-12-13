@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>App Privacy Audit — Slides</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #0f172a; color: #e2e8f0; }
+  
+  /* Slide container */
+  .slide { display: none; min-height: 100vh; padding: 40px 50px; }
+  .slide.active { display: flex; flex-direction: column; }
+  
+  /* Navigation */
+  .nav { position: fixed; bottom: 20px; right: 20px; z-index: 100; display: flex; gap: 8px; align-items: center; }
+  .nav button { background: #334155; color: #e2e8f0; border: 1px solid #475569; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 13px; font-weight: 600; }
+  .nav button:hover { background: #475569; }
+  .nav button:disabled { opacity: 0.3; cursor: default; }
+  .nav .counter { color: #94a3b8; font-size: 12px; }
+  
+  /* Progress bar */
+  .progress { position: fixed; top: 0; left: 0; height: 3px; background: #3b82f6; transition: width 0.3s; z-index: 100; }
+  
+  /* Title slide */
+  .title-slide { display: flex; flex-direction: column; justify-content: center; flex: 1; }
+  .title-slide h1 { font-size: 36px; font-weight: 800; color: #f8fafc; margin-bottom: 8px; }
+  .title-slide .subtitle { font-size: 16px; color: #94a3b8; margin-bottom: 32px; }
+  
+  .stat-grid { display: flex; gap: 16px; margin-bottom: 24px; flex-wrap: wrap; }
+  .stat-card { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px 20px; min-width: 140px; }
+  .stat-card .stat-num { font-size: 28px; font-weight: 800; color: #f8fafc; }
+  .stat-card.red .stat-num { color: #f87171; }
+  .stat-card.amber .stat-num { color: #fbbf24; }
+  .stat-card .stat-label { font-size: 11px; color: #94a3b8; margin-top: 2px; }
+  
+  .callouts { display: flex; gap: 16px; margin-bottom: 20px; }
+  .callout { background: #1e293b; border-left: 3px solid #3b82f6; padding: 10px 14px; font-size: 13px; color: #cbd5e1; border-radius: 0 6px 6px 0; }
+  
+  .method { font-size: 11px; color: #64748b; margin-top: 16px; }
+  
+  /* Category slide */
+  .slide-header { border-left: 4px solid; padding-left: 16px; margin-bottom: 20px; }
+  .slide-header h2 { font-size: 24px; font-weight: 700; }
+  .slide-meta { font-size: 12px; color: #94a3b8; }
+  
+  /* Table */
+  .slide-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+  .slide-table thead th { background: #1e293b; color: #94a3b8; font-size: 9px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 6px 5px; text-align: center; border-bottom: 2px solid #334155; white-space: nowrap; }
+  .slide-table th.app-th { text-align: left; min-width: 120px; }
+  .slide-table th.dark-th { text-align: left; min-width: 140px; }
+  .slide-table th.sig-th { font-size: 8px; padding: 6px 3px; }
+  .slide-table th.sig-silent { color: #f87171; }
+  .slide-table th.sig-approve { color: #fbbf24; }
+  
+  .slide-table tbody tr { border-bottom: 1px solid #1e293b; }
+  .slide-table tbody tr:hover { background: #1e293b; }
+  .slide-table td { padding: 7px 5px; text-align: center; vertical-align: middle; }
+  .slide-table .app-cell { text-align: left; font-size: 12px; }
+  .slide-table .num-cell { white-space: nowrap; }
+  .slide-table .dark-cell { text-align: left; white-space: normal; max-width: 160px; }
+  .slide-table .main-cell { text-align: center; }
+  
+  .detail-row { border-bottom: 1px solid #334155 !important; }
+  .detail-row td { padding: 0 5px 6px; }
+  .ext-detail { text-align: left !important; font-size: 9px; white-space: normal; }
+  
+  /* Signal badges */
+  .sig-pc { background: #dc2626; color: #fff; padding: 1px 4px; border-radius: 3px; font-size: 8px; font-weight: 700; }
+  .sig-p { background: #334155; color: #fbbf24; padding: 1px 4px; border-radius: 3px; font-size: 8px; font-weight: 600; }
+  .sig-c { background: #334155; color: #38bdf8; padding: 1px 4px; border-radius: 3px; font-size: 8px; font-weight: 600; }
+  .sig-no { color: #475569; }
+  
+  .yn-y { color: #f87171; font-weight: 700; }
+  .yn-n { color: #475569; }
+  
+  .dk { display: inline-block; background: #3b0764; color: #c084fc; padding: 1px 5px; border-radius: 3px; font-size: 8px; margin: 1px; white-space: nowrap; }
+  
+  .dim { color: #64748b; font-size: 10px; }
+  
+  /* Key findings */
+  .findings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 24px 0; }
+  .finding-box { background: #1e293b; border: 1px solid #334155; border-radius: 8px; padding: 16px; }
+  .finding-box h3 { font-size: 13px; color: #94a3b8; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .mini-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+  .mini-table th { color: #64748b; font-size: 10px; text-align: left; padding: 4px 8px; border-bottom: 1px solid #334155; }
+  .mini-table td { padding: 6px 8px; border-bottom: 1px solid #1e293b; }
+  
+  .key-insights { margin-top: 20px; }
+  .insight { background: #1e293b; border-left: 3px solid #f87171; padding: 10px 14px; margin-bottom: 8px; font-size: 13px; color: #cbd5e1; border-radius: 0 6px 6px 0; }
+  
+  /* Keyboard hint */
+  .hint { position: fixed; bottom: 20px; left: 20px; color: #475569; font-size: 10px; }
+</style>
+</head>
+<body>
+
+<div class="progress" id="progress"></div>
+
+
+<div class="slide" id="slide-0">
+  <div class="title-slide">
+    <h1>Android App Privacy Audit</h1>
+    <p class="subtitle">What 26 popular apps silently know about your phone</p>
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-num">26</div><div class="stat-label">Apps analyzed</div></div>
+      <div class="stat-card red"><div class="stat-num">11.3</div><div class="stat-label">Avg signals /15</div></div>
+      <div class="stat-card amber"><div class="stat-num">21</div><div class="stat-label">Avg external pkgs</div></div>
+      <div class="stat-card red"><div class="stat-num">14</div><div class="stat-label">Use MAIN intent</div></div>
+      <div class="stat-card amber"><div class="stat-num">18</div><div class="stat-label">≥3 dark patterns</div></div>
+      <div class="stat-card"><div class="stat-num">3</div><div class="stat-label">Access Health data</div></div>
+    </div>
+    <div class="callouts">
+      <div class="callout"><strong>Highest signals:</strong> Grab (14/15)</div>
+      <div class="callout"><strong>Most external pkgs:</strong> TikTok (82 external / 96 total)</div>
+    </div>
+    <p class="method">Source: APK manifest + decompiled code analysis · No runtime testing · P = Permission declared · C = Code confirmed</p>
+  </div>
+</div>
+
+<div class="slide" id="slide-1">
+  <div class="slide-header" style="border-color:#9333ea">
+    <h2 style="color:#9333ea">AI</h2>
+    <span class="slide-meta">3 apps · avg 12.0 signals · avg 20 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>Muse (Meta)</strong></td>
+          <td class="num-cell"><strong>14</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>6</strong><span class="dim">/22 (27%)</span></td>
+          <td class="num-cell">19</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td>
+          <td class="num-cell">21</td>
+          <td class="dark-cell"><span class="dk">Fake scarcity</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">1 social</span> · <span style="color:#6b7280">4 google</span> · <span style="color:#ca8a04">1 identity</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>ChatGPT</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>42</strong><span class="dim">/42 (100%)</span></td>
+          <td class="num-cell">29</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td class="num-cell">43</td>
+          <td class="dark-cell"><span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">18 social</span> · <span style="color:#6b7280">9 google</span> · <span style="color:#6b7280">3 oem</span> · <span style="color:#db2777">1 entertainment</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Google Agentspace</strong></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>11</strong><span class="dim">/13 (85%)</span></td>
+          <td class="num-cell">3</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#0284c7">2 browsers</span> · <span style="color:#ca8a04">9 identity</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-2">
+  <div class="slide-header" style="border-color:#db2777">
+    <h2 style="color:#db2777">Entertainment</h2>
+    <span class="slide-meta">5 apps · avg 9.6 signals · avg 8 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>YouTube</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>0</strong><span class="dim">/14 (0%)</span></td>
+          <td class="num-cell">17</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span class="dim">—</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Shazam</strong></td>
+          <td class="num-cell"><strong>11</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/14 (71%)</span></td>
+          <td class="num-cell">5</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">2 competitors</span> · <span style="color:#2563eb">1 social</span> · <span style="color:#6b7280">1 google</span> · <span style="color:#db2777">4 entertainment</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Netflix</strong></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>19</strong><span class="dim">/21 (90%)</span></td>
+          <td class="num-cell">12</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">10 social</span> · <span style="color:#6b7280">8 google</span> · <span style="color:#6b7280">1 oem</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Disney+ Hotstar</strong></td>
+          <td class="num-cell"><strong>8</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>8</strong><span class="dim">/8 (100%)</span></td>
+          <td class="num-cell">4</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#6b7280">3 google</span> · <span style="color:#6b7280">5 other</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Spotify</strong></td>
+          <td class="num-cell"><strong>7</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>2</strong><span class="dim">/2 (100%)</span></td>
+          <td class="num-cell">2</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#6b7280">2 google</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-3">
+  <div class="slide-header" style="border-color:#16a34a">
+    <h2 style="color:#16a34a">Financial Services</h2>
+    <span class="slide-meta">5 apps · avg 12.0 signals · avg 23 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>Piramal Finance</strong></td>
+          <td class="num-cell"><strong>13</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>5</strong><span class="dim">/5 (100%)</span></td>
+          <td class="num-cell">29</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-c">C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ca8a04">5 identity</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Dhan</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>1</strong><span class="dim">/1 (100%)</span></td>
+          <td class="num-cell">7</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#16a34a">1 payment</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Klarna</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>68</strong><span class="dim">/69 (99%)</span></td>
+          <td class="num-cell">16</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#dc2626">52 root/hack</span> · <span style="color:#2563eb">3 social</span> · <span style="color:#16a34a">2 payment</span> · <span style="color:#6b7280">3 google</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Stashfin</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>38</strong><span class="dim">/38 (100%)</span></td>
+          <td class="num-cell">13</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#dc2626">23 root/hack</span> · <span style="color:#2563eb">3 social</span> · <span style="color:#16a34a">5 payment</span> · <span style="color:#6b7280">3 google</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Venmo</strong></td>
+          <td class="num-cell"><strong>11</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>1</strong><span class="dim">/3 (33%)</span></td>
+          <td class="num-cell">11</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#6b7280">1 google</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-4">
+  <div class="slide-header" style="border-color:#ea580c">
+    <h2 style="color:#ea580c">Food & Quick Commerce</h2>
+    <span class="slide-meta">4 apps · avg 10.8 signals · avg 18 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>Zepto</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>22</strong><span class="dim">/22 (100%)</span></td>
+          <td class="num-cell">22</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">13 social</span> · <span style="color:#6b7280">1 google</span> · <span style="color:#6b7280">1 oem</span> · <span style="color:#0284c7">1 browsers</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Blinkit</strong></td>
+          <td class="num-cell"><strong>11</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>23</strong><span class="dim">/29 (79%)</span></td>
+          <td class="num-cell">15</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Fake scarcity</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">1 competitors</span> · <span style="color:#2563eb">7 social</span> · <span style="color:#16a34a">3 payment</span> · <span style="color:#6b7280">7 google</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Zomato</strong></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>11</strong><span class="dim">/14 (79%)</span></td>
+          <td class="num-cell">17</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell">1</td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Fake scarcity</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">1 competitors</span> · <span style="color:#2563eb">1 social</span> · <span style="color:#16a34a">3 payment</span> · <span style="color:#6b7280">4 google</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Swiggy</strong></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>17</strong><span class="dim">/19 (89%)</span></td>
+          <td class="num-cell">29</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dim">None</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#dc2626">3 root/hack</span> · <span style="color:#2563eb">5 social</span> · <span style="color:#16a34a">1 payment</span> · <span style="color:#6b7280">5 google</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-5">
+  <div class="slide-header" style="border-color:#2563eb">
+    <h2 style="color:#2563eb">Ride-hailing</h2>
+    <span class="slide-meta">4 apps · avg 12.0 signals · avg 26 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>Grab</strong></td>
+          <td class="num-cell"><strong>14</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>26</strong><span class="dim">/28 (93%)</span></td>
+          <td class="num-cell">23</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-p">P</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">2 competitors</span> · <span style="color:#2563eb">9 social</span> · <span style="color:#6b7280">13 oem</span> · <span style="color:#ca8a04">2 identity</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Rapido</strong></td>
+          <td class="num-cell"><strong>13</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>34</strong><span class="dim">/34 (100%)</span></td>
+          <td class="num-cell">29</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Confirm-shaming</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">4 social</span> · <span style="color:#16a34a">14 payment</span> · <span style="color:#6b7280">8 google</span> · <span style="color:#6b7280">2 oem</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Ola</strong></td>
+          <td class="num-cell"><strong>12</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>9</strong><span class="dim">/9 (100%)</span></td>
+          <td class="num-cell">23</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Exit interception</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">3 social</span> · <span style="color:#6b7280">1 google</span> · <span style="color:#6b7280">1 oem</span> · <span style="color:#0284c7">1 browsers</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Uber</strong></td>
+          <td class="num-cell"><strong>9</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>36</strong><span class="dim">/94 (38%)</span></td>
+          <td class="num-cell">16</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dim">None</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">1 competitors</span> · <span style="color:#dc2626">6 root/hack</span> · <span style="color:#2563eb">12 social</span> · <span style="color:#16a34a">3 payment</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-6">
+  <div class="slide-header" style="border-color:#7c3aed">
+    <h2 style="color:#7c3aed">Social & Messaging</h2>
+    <span class="slide-meta">3 apps · avg 12.0 signals · avg 43 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>TikTok</strong></td>
+          <td class="num-cell"><strong>14</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>82</strong><span class="dim">/96 (85%)</span></td>
+          <td class="num-cell">26</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Fake scarcity</span> <span class="dk">Confirm-shaming</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">6 competitors</span> · <span style="color:#dc2626">1 root/hack</span> · <span style="color:#2563eb">21 social</span> · <span style="color:#16a34a">2 payment</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>WhatsApp Business</strong></td>
+          <td class="num-cell"><strong>13</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>16</strong><span class="dim">/38 (42%)</span></td>
+          <td class="num-cell">25</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Exit interception</span> <span class="dk">Forced continuity</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#16a34a">5 payment</span> · <span style="color:#6b7280">8 google</span> · <span style="color:#6b7280">1 oem</span> · <span style="color:#6b7280">2 other</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>Instagram</strong></td>
+          <td class="num-cell"><strong>9</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>32</strong><span class="dim">/46 (70%)</span></td>
+          <td class="num-cell">18</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dim">None</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#ea580c">1 competitors</span> · <span style="color:#6b7280">6 google</span> · <span style="color:#9333ea">8 ai</span> · <span style="color:#db2777">4 entertainment</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-7">
+  <div class="slide-header" style="border-color:#6b7280">
+    <h2 style="color:#6b7280">Travel & Utility</h2>
+    <span class="slide-meta">2 apps · avg 11.5 signals · avg 18 ext pkgs</span>
+  </div>
+  <table class="slide-table">
+    <thead>
+      <tr>
+        <th class="app-th">App</th>
+        <th>Sig</th>
+        <th>Ext/Tot</th>
+        <th>#Int</th>
+        <th>MAIN</th>
+        <th class="sig-th sig-silent">WiFi</th><th class="sig-th sig-silent">DevID</th><th class="sig-th sig-silent">Clip</th><th class="sig-th sig-silent">A11y</th><th class="sig-th sig-silent">Scrn</th><th class="sig-th sig-silent">Cam</th><th class="sig-th sig-silent">Net</th><th class="sig-th sig-silent">Stor</th><th class="sig-th sig-silent">UI</th>
+        <th class="sig-th sig-approve">Cont</th><th class="sig-th sig-approve">SMS</th><th class="sig-th sig-approve">Call</th><th class="sig-th sig-approve">Loc</th><th class="sig-th sig-approve">BT</th><th class="sig-th sig-approve">Cal</th>
+        <th>Hlth</th>
+        <th class="dark-th">Dark Patterns</th>
+      </tr>
+    </thead>
+    <tbody><tr>
+          <td class="app-cell"><strong>Truecaller</strong></td>
+          <td class="num-cell"><strong>13</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>31</strong><span class="dim">/33 (94%)</span></td>
+          <td class="num-cell">27</td>
+          <td class="main-cell"><span class="yn-y">Y</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Forced continuity</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#dc2626">5 root/hack</span> · <span style="color:#2563eb">9 social</span> · <span style="color:#16a34a">4 payment</span> · <span style="color:#6b7280">3 google</span></td><td colspan="19"></td></tr><tr>
+          <td class="app-cell"><strong>IndiGo</strong></td>
+          <td class="num-cell"><strong>10</strong><span class="dim">/15</span></td>
+          <td class="num-cell"><strong>5</strong><span class="dim">/5 (100%)</span></td>
+          <td class="num-cell">8</td>
+          <td class="main-cell"><span class="yn-n">N</span></td>
+          <td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-no">—</span></td><td><span class="sig-p">P</span></td><td><span class="sig-p">P</span></td><td><span class="sig-no">—</span></td>
+          <td><span class="sig-c">C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td><td><span class="sig-pc">P+C</span></td><td><span class="sig-c">C</span></td><td><span class="sig-no">—</span></td>
+          <td class="num-cell"><span class="dim">—</span></td>
+          <td class="dark-cell"><span class="dk">Fake urgency</span> <span class="dk">Exit interception</span> <span class="dk">Nagging permission</span></td>
+        </tr>
+        <tr class="detail-row"><td></td><td colspan="3" class="ext-detail"><span style="color:#2563eb">2 social</span> · <span style="color:#6b7280">1 google</span> · <span style="color:#6b7280">2 other</span></td><td colspan="19"></td></tr></tbody>
+  </table>
+</div>
+
+<div class="slide" id="slide-8">
+  <div class="title-slide">
+    <h1>Key Findings</h1>
+    <div class="findings-grid">
+      <div class="finding-box">
+        <h3>Most external app profiling</h3>
+        <table class="mini-table">
+          <tr><th>App</th><th>External</th><th>Total</th></tr>
+          <tr><td>TikTok</td><td><strong>82</strong></td><td>96</td></tr><tr><td>Klarna</td><td><strong>68</strong></td><td>69</td></tr><tr><td>ChatGPT</td><td><strong>42</strong></td><td>42</td></tr><tr><td>Stashfin</td><td><strong>38</strong></td><td>38</td></tr><tr><td>Uber</td><td><strong>36</strong></td><td>94</td></tr>
+        </table>
+      </div>
+      <div class="finding-box">
+        <h3>Highest signal count (/15)</h3>
+        <table class="mini-table">
+          <tr><th>App</th><th>Signals</th><th>Category</th></tr>
+          <tr><td>Grab</td><td><strong>14</strong></td><td>Ride-hailing</td></tr><tr><td>TikTok</td><td><strong>14</strong></td><td>Social</td></tr><tr><td>Muse (Meta)</td><td><strong>14</strong></td><td>AI</td></tr><tr><td>Piramal Finance</td><td><strong>13</strong></td><td>Financial Services</td></tr><tr><td>Rapido</td><td><strong>13</strong></td><td>Ride-hailing</td></tr>
+        </table>
+      </div>
+    </div>
+    <div class="key-insights">
+      <div class="insight">Every app in this dataset reads your <strong>WiFi network name</strong> and <strong>device fingerprint</strong> — no permission popup required.</div>
+      <div class="insight"><strong>14/26 apps</strong> use the MAIN intent to silently discover your complete app inventory.</div>
+      <div class="insight">Lending apps (Stashfin, Piramal) check for <strong>root/hack tools</strong> — 23-52 packages — to detect device tampering.</div>
+      <div class="insight">ChatGPT declared <strong>43 health permissions</strong> — every data type available including menstruation, sexual activity, and alcohol consumption.</div>
+    </div>
+    <p class="method">Full interactive dashboard: paintedstork28.github.io/apk-privacy-audit</p>
+  </div>
+</div>
+
+
+<div class="nav">
+  <button id="prevBtn" onclick="go(-1)">← Prev</button>
+  <span class="counter" id="counter"></span>
+  <button id="nextBtn" onclick="go(1)">Next →</button>
+</div>
+<div class="hint">← → arrow keys to navigate</div>
+
+<script>
+const total = 9;
+let current = 0;
+
+function show(n) {
+  document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
+  document.getElementById('slide-' + n).classList.add('active');
+  current = n;
+  document.getElementById('counter').textContent = (n + 1) + ' / ' + total;
+  document.getElementById('prevBtn').disabled = n === 0;
+  document.getElementById('nextBtn').disabled = n === total - 1;
+  document.getElementById('progress').style.width = ((n + 1) / total * 100) + '%';
+}
+
+function go(dir) {
+  const next = current + dir;
+  if (next >= 0 && next < total) show(next);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'ArrowRight' || e.key === ' ') go(1);
+  if (e.key === 'ArrowLeft') go(-1);
+});
+
+show(0);
+</script>
+</body>
+</html>
