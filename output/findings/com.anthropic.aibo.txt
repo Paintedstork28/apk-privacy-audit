@@ -1,0 +1,1143 @@
+================================================================================
+FINDINGS: com.anthropic.aibo (@string/APKTOOL_DUMMYVAL_0x7f14014c)
+================================================================================
+Generated: 2026-12-15 16:02
+Privacy Risk Score: 42/100
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1: MANIFEST (Layer 1)
+────────────────────────────────────────────────────────────────────────────────
+
+Target SDK: 
+Query Method: Method 2+3 — 18 packages + broad intents: android.intent.action.TTS_SERVICE, android.support.customtabs.action.CustomTabsService, android.intent.action.VIEW
+Accessibility Service: No
+
+PERMISSIONS (23 total — 6 require user approval, 17 granted automatically):
+
+  RUNTIME PERMISSIONS (require popup — user must tap Allow):
+    [location_tracking] android.permission.ACCESS_COARSE_LOCATION
+    [location_tracking] android.permission.ACCESS_FINE_LOCATION
+    [calendar_access] android.permission.READ_CALENDAR
+    [calendar_access] android.permission.WRITE_CALENDAR
+    [camera_mic] android.permission.RECORD_AUDIO
+    [other] android.permission.POST_NOTIFICATIONS
+
+  INSTALL-TIME PERMISSIONS (granted automatically — no user prompt):
+    [network_profiling] android.permission.ACCESS_NETWORK_STATE
+    [other] android.permission.INTERNET
+    [other] android.permission.VIBRATE
+    [other] android.permission.FOREGROUND_SERVICE_MICROPHONE
+    [other] com.android.alarm.permission.SET_ALARM
+    [other] android.permission.HIDE_OVERLAY_WINDOWS
+    [other] android.permission.POST_PROMOTED_NOTIFICATIONS
+    [other] android.permission.FOREGROUND_SERVICE
+    [other] android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+    [other] android.permission.WAKE_LOCK
+    [other] android.permission.USE_BIOMETRIC
+    [other] android.permission.MODIFY_AUDIO_SETTINGS
+    [other] com.android.vending.BILLING
+    [other] com.google.android.c2dm.permission.RECEIVE
+    [other] android.permission.RECEIVE_BOOT_COMPLETED
+    [other] com.anthropic.aibo.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    [other] com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+
+QUERIED PACKAGES (18) — no permission required, extracted from <queries> XML block below:
+  com.anthropic.claude
+  com.android.chrome
+  com.onepassword.android
+  com.Slack
+  com.android.vending
+  com.google.android.modulemetadata
+  com.android.modulemetadata
+  com.google.android.art
+  com.google.android.go.art
+  com.android.art
+  com.google.android.conscrypt
+  com.google.android.go.conscrypt
+  com.android.conscrypt
+  com.google.android.tethering
+  com.google.android.go.tethering
+  com.android.tethering
+  com.google.android.profiling
+  com.google.android.apps.maps
+
+DECLARED INTENTS (15) — no permission required, app can silently discover installed apps:
+  android.intent.action.TTS_SERVICE
+  android.support.customtabs.action.CustomTabsService
+  android.intent.action.VIEW | category=android.intent.category.BROWSABLE | data(scheme=https)
+  android.intent.action.SENDTO | data(scheme=smsto)
+  android.intent.action.WEB_SEARCH
+  android.intent.action.VIEW | data(scheme=tel)
+  android.intent.action.VIEW | data(scheme=sms)
+  android.intent.action.VIEW | data(scheme=geo)
+  android.intent.action.VIEW | data(scheme=https)
+  android.media.action.IMAGE_CAPTURE
+  android.media.action.VIDEO_CAPTURE
+  android.content.action.DOCUMENTS_PROVIDER
+  android.settings.SECURITY_SETTINGS
+  com.android.vending.billing.InAppBillingService.BIND
+  com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND
+
+RAW <queries> XML:
+<queries>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SENDTO"/>
+            <data android:scheme="smsto"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.WEB_SEARCH"/>
+        </intent>
+        <package android:name="com.anthropic.claude"/>
+        <package android:name="com.android.chrome"/>
+        <package android:name="com.onepassword.android"/>
+        <package android:name="com.Slack"/>
+        <package android:name="com.android.vending"/>
+        <provider android:authorities="androidx.car.app.connection"/>
+        <package android:name="com.google.android.modulemetadata"/>
+        <package android:name="com.android.modulemetadata"/>
+        <package android:name="com.google.android.art"/>
+        <package android:name="com.google.android.go.art"/>
+        <package android:name="com.android.art"/>
+        <package android:name="com.google.android.conscrypt"/>
+        <package android:name="com.google.android.go.conscrypt"/>
+        <package android:name="com.android.conscrypt"/>
+        <package android:name="com.google.android.tethering"/>
+        <package android:name="com.google.android.go.tethering"/>
+        <package android:name="com.android.tethering"/>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="tel"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="sms"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="geo"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.VIDEO_CAPTURE"/>
+        </intent>
+        <intent>
+            <action android:name="android.content.action.DOCUMENTS_PROVIDER"/>
+        </intent>
+        <intent>
+            <action android:name="android.settings.SECURITY_SETTINGS"/>
+        </intent>
+        <intent>
+            <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"/>
+        </intent>
+        <package android:name="com.google.android.profiling"/>
+        <package android:name="com.google.android.apps.maps"/>
+    </queries>
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2: ENUMERATION APIs (Layer 2)
+────────────────────────────────────────────────────────────────────────────────
+
+[getInstalledPackages] — not found
+
+[getInstalledApplications] — not found
+
+[queryIntentActivities] — FOUND
+  sources/h17/gq.java:686
+  |   676:     public static final Intent T(Context context, Uri uri, String str, boolean z, String str2) {
+  |   677:         Intent intentAddFlags = new Intent("android.intent.action.SEND").setType(str).putExtra("android.intent.extra.STREAM", uri).addFlags(1);
+  |   678:         intentAddFlags.getClass();
+  |   679:         if (str2 != null && !m80.w.FQ(str2)) {
+  |   680:             intentAddFlags.putExtra("android.intent.extra.SUBJECT", str2);
+  |   681:         }
+  |   682:         intentAddFlags.setClipData(ClipData.newRawUri(null, uri));
+  |   683:         Intent intentAddFlags2 = Intent.createChooser(intentAddFlags, null).addFlags(268435456);
+  |   684:         intentAddFlags2.getClass();
+  |   685:         if (z) {
+  |>   686:             List<ResolveInfo> listQueryIntentActivities = context.getPackageManager().queryIntentActivities(new Intent(intentAddFlags).setPackage(context.getPackageName()), 0);
+  |   687:             listQueryIntentActivities.getClass();
+  |   688:             ArrayList arrayList = new ArrayList(m54.b2.B5(listQueryIntentActivities, 10));
+  |   689:             Iterator<T> it = listQueryIntentActivities.iterator();
+  |   690:             while (it.hasNext()) {
+  |   691:                 ActivityInfo activityInfo = ((ResolveInfo) it.next()).activityInfo;
+  |   692:                 arrayList.add(new ComponentName(activityInfo.packageName, activityInfo.name));
+  |   693:             }
+  |   694:             intentAddFlags2.putExtra("android.intent.extra.EXCLUDE_COMPONENTS", (ComponentName[]) arrayList.toArray(new ComponentName[0]));
+  |   695:         }
+  |   696:         return intentAddFlags2;
+  |   697:     }
+
+  sources/h17/gq.java:687
+  |   676:     public static final Intent T(Context context, Uri uri, String str, boolean z, String str2) {
+  |   677:         Intent intentAddFlags = new Intent("android.intent.action.SEND").setType(str).putExtra("android.intent.extra.STREAM", uri).addFlags(1);
+  |   678:         intentAddFlags.getClass();
+  |   679:         if (str2 != null && !m80.w.FQ(str2)) {
+  |   680:             intentAddFlags.putExtra("android.intent.extra.SUBJECT", str2);
+  |   681:         }
+  |   682:         intentAddFlags.setClipData(ClipData.newRawUri(null, uri));
+  |   683:         Intent intentAddFlags2 = Intent.createChooser(intentAddFlags, null).addFlags(268435456);
+  |   684:         intentAddFlags2.getClass();
+  |   685:         if (z) {
+  |   686:             List<ResolveInfo> listQueryIntentActivities = context.getPackageManager().queryIntentActivities(new Intent(intentAddFlags).setPackage(context.getPackageName()), 0);
+  |>   687:             listQueryIntentActivities.getClass();
+  |   688:             ArrayList arrayList = new ArrayList(m54.b2.B5(listQueryIntentActivities, 10));
+  |   689:             Iterator<T> it = listQueryIntentActivities.iterator();
+  |   690:             while (it.hasNext()) {
+  |   691:                 ActivityInfo activityInfo = ((ResolveInfo) it.next()).activityInfo;
+  |   692:                 arrayList.add(new ComponentName(activityInfo.packageName, activityInfo.name));
+  |   693:             }
+  |   694:             intentAddFlags2.putExtra("android.intent.extra.EXCLUDE_COMPONENTS", (ComponentName[]) arrayList.toArray(new ComponentName[0]));
+  |   695:         }
+  |   696:         return intentAddFlags2;
+  |   697:     }
+
+  sources/h17/gq.java:688
+  |   676:     public static final Intent T(Context context, Uri uri, String str, boolean z, String str2) {
+  |   677:         Intent intentAddFlags = new Intent("android.intent.action.SEND").setType(str).putExtra("android.intent.extra.STREAM", uri).addFlags(1);
+  |   678:         intentAddFlags.getClass();
+  |   679:         if (str2 != null && !m80.w.FQ(str2)) {
+  |   680:             intentAddFlags.putExtra("android.intent.extra.SUBJECT", str2);
+  |   681:         }
+  |   682:         intentAddFlags.setClipData(ClipData.newRawUri(null, uri));
+  |   683:         Intent intentAddFlags2 = Intent.createChooser(intentAddFlags, null).addFlags(268435456);
+  |   684:         intentAddFlags2.getClass();
+  |   685:         if (z) {
+  |   686:             List<ResolveInfo> listQueryIntentActivities = context.getPackageManager().queryIntentActivities(new Intent(intentAddFlags).setPackage(context.getPackageName()), 0);
+  |   687:             listQueryIntentActivities.getClass();
+  |>   688:             ArrayList arrayList = new ArrayList(m54.b2.B5(listQueryIntentActivities, 10));
+  |   689:             Iterator<T> it = listQueryIntentActivities.iterator();
+  |   690:             while (it.hasNext()) {
+  |   691:                 ActivityInfo activityInfo = ((ResolveInfo) it.next()).activityInfo;
+  |   692:                 arrayList.add(new ComponentName(activityInfo.packageName, activityInfo.name));
+  |   693:             }
+  |   694:             intentAddFlags2.putExtra("android.intent.extra.EXCLUDE_COMPONENTS", (ComponentName[]) arrayList.toArray(new ComponentName[0]));
+  |   695:         }
+  |   696:         return intentAddFlags2;
+  |   697:     }
+
+  sources/h17/gq.java:689
+  |   676:     public static final Intent T(Context context, Uri uri, String str, boolean z, String str2) {
+  |   677:         Intent intentAddFlags = new Intent("android.intent.action.SEND").setType(str).putExtra("android.intent.extra.STREAM", uri).addFlags(1);
+  |   678:         intentAddFlags.getClass();
+  |   679:         if (str2 != null && !m80.w.FQ(str2)) {
+  |   680:             intentAddFlags.putExtra("android.intent.extra.SUBJECT", str2);
+  |   681:         }
+  |   682:         intentAddFlags.setClipData(ClipData.newRawUri(null, uri));
+  |   683:         Intent intentAddFlags2 = Intent.createChooser(intentAddFlags, null).addFlags(268435456);
+  |   684:         intentAddFlags2.getClass();
+  |   685:         if (z) {
+  |   686:             List<ResolveInfo> listQueryIntentActivities = context.getPackageManager().queryIntentActivities(new Intent(intentAddFlags).setPackage(context.getPackageName()), 0);
+  |   687:             listQueryIntentActivities.getClass();
+  |   688:             ArrayList arrayList = new ArrayList(m54.b2.B5(listQueryIntentActivities, 10));
+  |>   689:             Iterator<T> it = listQueryIntentActivities.iterator();
+  |   690:             while (it.hasNext()) {
+  |   691:                 ActivityInfo activityInfo = ((ResolveInfo) it.next()).activityInfo;
+  |   692:                 arrayList.add(new ComponentName(activityInfo.packageName, activityInfo.name));
+  |   693:             }
+  |   694:             intentAddFlags2.putExtra("android.intent.extra.EXCLUDE_COMPONENTS", (ComponentName[]) arrayList.toArray(new ComponentName[0]));
+  |   695:         }
+  |   696:         return intentAddFlags2;
+  |   697:     }
+
+  sources/c99/df.java:141
+  |   127:                         Object obj2 = arrayListB8.get(i);
+  |   128:                         i++;
+  |   129:                         if (f62Var.GZ(((d00.cr7) obj2).B) != null) {
+  |   130:                             z = true;
+  |   131:                         }
+
+DESTINATION URLs (found near enumeration calls):
+  https://example.com/
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3: SDKs (Layer 3)
+────────────────────────────────────────────────────────────────────────────────
+
+DETECTED SDKs:
+  Sentry
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4: PRIVACY SIGNALS (Layer 4)
+────────────────────────────────────────────────────────────────────────────────
+
+[WiFi SSID Collection] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/l72/l.java:7
+  |     4: import android.content.SharedPreferences;
+  |     5: import android.media.AudioFormat;
+  |     6: import android.media.AudioManager;
+  |>     7: import android.net.wifi.WifiManager;
+  |     8: import android.os.Build;
+  |     9: import android.os.Handler;
+  |    10: import android.view.WindowInsetsAnimation;
+
+  sources/l72/l.java:321
+  |   320:         boolean z11 = false;
+  |>   321:         if (z && ((WifiManager.WifiLock) this.BZ) == null) {
+  |   322:             if (context.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |   323:                 w5.b.L("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |   324:                 return;
+  |   325:             }
+  |   326:             WifiManager wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
+  |   327:             if (wifiManager == null) {
+  |   328:                 w5.b.L("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |   329:                 return;
+  |   330:             } else {
+  |   331:                 WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |   332:                 this.BZ = wifiLockCreateWifiLock;
+  |   333:                 wifiLockCreateWifiLock.setReferenceCounted(false);
+  |   334:             }
+  |   335:         }
+
+  sources/l72/l.java:326
+  |   320:         boolean z11 = false;
+  |   321:         if (z && ((WifiManager.WifiLock) this.BZ) == null) {
+  |   322:             if (context.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |   323:                 w5.b.L("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |   324:                 return;
+  |   325:             }
+  |>   326:             WifiManager wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
+  |   327:             if (wifiManager == null) {
+  |   328:                 w5.b.L("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |   329:                 return;
+  |   330:             } else {
+  |   331:                 WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |   332:                 this.BZ = wifiLockCreateWifiLock;
+  |   333:                 wifiLockCreateWifiLock.setReferenceCounted(false);
+  |   334:             }
+  |   335:         }
+
+  sources/l72/l.java:327
+  |   320:         boolean z11 = false;
+  |   321:         if (z && ((WifiManager.WifiLock) this.BZ) == null) {
+  |   322:             if (context.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |   323:                 w5.b.L("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |   324:                 return;
+  |   325:             }
+  |   326:             WifiManager wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
+  |>   327:             if (wifiManager == null) {
+  |   328:                 w5.b.L("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |   329:                 return;
+  |   330:             } else {
+  |   331:                 WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |   332:                 this.BZ = wifiLockCreateWifiLock;
+  |   333:                 wifiLockCreateWifiLock.setReferenceCounted(false);
+  |   334:             }
+  |   335:         }
+
+  sources/l72/l.java:328
+  |   320:         boolean z11 = false;
+  |   321:         if (z && ((WifiManager.WifiLock) this.BZ) == null) {
+  |   322:             if (context.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |   323:                 w5.b.L("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |   324:                 return;
+  |   325:             }
+  |   326:             WifiManager wifiManager = (WifiManager) context.getApplicationContext().getSystemService("wifi");
+  |   327:             if (wifiManager == null) {
+  |>   328:                 w5.b.L("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |   329:                 return;
+  |   330:             } else {
+  |   331:                 WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |   332:                 this.BZ = wifiLockCreateWifiLock;
+  |   333:                 wifiLockCreateWifiLock.setReferenceCounted(false);
+  |   334:             }
+  |   335:         }
+
+[Contact Harvesting] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/j16/c.java:6
+  |     3: import android.content.ContentResolver;
+  |     4: import android.content.res.AssetManager;
+  |     5: import android.net.Uri;
+  |>     6: import android.provider.ContactsContract;
+  |     7: import android.util.Log;
+  |     8: import java.io.FileNotFoundException;
+  |     9: import java.io.IOException;
+
+  sources/j16/c.java:107
+  |   105:         int iMatch = r.C1.match(uri);
+  |   106:         if (iMatch == 1) {
+  |>   107:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   108:             if (uriLookupContact != null) {
+  |   109:                 throw new FileNotFoundException("Contact cannot be found");
+  |   110:             }
+  |   111:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   112:         } else if (iMatch == 3) {
+  |   113:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uri, true);
+  |   114:         } else if (iMatch != 5) {
+  |   115:             inputStreamOpenContactPhotoInputStream = contentResolver.openInputStream(uri);
+  |   116:         } else {
+  |   117:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   118:             if (uriLookupContact != null) {
+  |   119:                 throw new FileNotFoundException("Contact cannot be found");
+  |   120:             }
+  |   121:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   122:         }
+
+  sources/j16/c.java:111
+  |   105:         int iMatch = r.C1.match(uri);
+  |   106:         if (iMatch == 1) {
+  |   107:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   108:             if (uriLookupContact != null) {
+  |   109:                 throw new FileNotFoundException("Contact cannot be found");
+  |   110:             }
+  |>   111:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   112:         } else if (iMatch == 3) {
+  |   113:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uri, true);
+  |   114:         } else if (iMatch != 5) {
+  |   115:             inputStreamOpenContactPhotoInputStream = contentResolver.openInputStream(uri);
+  |   116:         } else {
+  |   117:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   118:             if (uriLookupContact != null) {
+  |   119:                 throw new FileNotFoundException("Contact cannot be found");
+  |   120:             }
+  |   121:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   122:         }
+
+  sources/j16/c.java:113
+  |   105:         int iMatch = r.C1.match(uri);
+  |   106:         if (iMatch == 1) {
+  |   107:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   108:             if (uriLookupContact != null) {
+  |   109:                 throw new FileNotFoundException("Contact cannot be found");
+  |   110:             }
+  |   111:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   112:         } else if (iMatch == 3) {
+  |>   113:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uri, true);
+  |   114:         } else if (iMatch != 5) {
+  |   115:             inputStreamOpenContactPhotoInputStream = contentResolver.openInputStream(uri);
+  |   116:         } else {
+  |   117:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   118:             if (uriLookupContact != null) {
+  |   119:                 throw new FileNotFoundException("Contact cannot be found");
+  |   120:             }
+  |   121:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   122:         }
+
+  sources/j16/c.java:117
+  |   105:         int iMatch = r.C1.match(uri);
+  |   106:         if (iMatch == 1) {
+  |   107:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   108:             if (uriLookupContact != null) {
+  |   109:                 throw new FileNotFoundException("Contact cannot be found");
+  |   110:             }
+  |   111:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   112:         } else if (iMatch == 3) {
+  |   113:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uri, true);
+  |   114:         } else if (iMatch != 5) {
+  |   115:             inputStreamOpenContactPhotoInputStream = contentResolver.openInputStream(uri);
+  |   116:         } else {
+  |>   117:             uriLookupContact = ContactsContract.Contacts.lookupContact(contentResolver, uri);
+  |   118:             if (uriLookupContact != null) {
+  |   119:                 throw new FileNotFoundException("Contact cannot be found");
+  |   120:             }
+  |   121:             inputStreamOpenContactPhotoInputStream = ContactsContract.Contacts.openContactPhotoInputStream(contentResolver, uriLookupContact, true);
+  |   122:         }
+
+[SMS Reading] not detected
+[Call Log Access] not detected
+[Device ID Collection] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/k50/c.java:77
+  |    64:         int i26 = Build.VERSION.SDK_INT;
+  |    65:         HashMap map2 = (HashMap) cVarD.C3;
+  |    66:         if (map2 == null) {
+  |    67:             n00.c.B2("Property \"autoMetadata\" has not been set");
+  |    68:             return null;
+  |    69:         }
+
+  sources/i31/dq.java:227
+  |   226:     public static final boolean B6(KeyEvent keyEvent) {
+  |>   227:         return keyEvent.getDeviceId() == -1;
+  |   228:     }
+
+  sources/androidx/core/widget/NestedScrollView.java:617
+  |   610:         int scrollY2 = getScrollY() - scrollY;
+  |   611:         if (motionEvent != null && scrollY2 != 0) {
+  |   612:             b bVar = this.C3;
+  |   613:             if (bVar == null) {
+  |   614:                 bVar = new b((View) this);
+  |   615:                 this.C3 = bVar;
+  |   616:             }
+  |>   617:             ((p) bVar.BX).onScrollProgress(motionEvent.getDeviceId(), motionEvent.getSource(), i26, scrollY2);
+  |   618:         }
+
+  sources/androidx/core/widget/NestedScrollView.java:635
+  |   623:         int i103 = scrollY + i102;
+  |   624:         EdgeEffect edgeEffect = this.C2;
+  |   625:         EdgeEffect edgeEffect2 = this.C1;
+  |   626:         if (i103 < 0) {
+  |   627:             if (z11) {
+  |   628:                 r2.b.D(edgeEffect2, (-i102) / getHeight(), i30 / getWidth());
+  |   629:                 if (motionEvent != null) {
+  |   630:                     b bVar2 = this.C3;
+  |   631:                     if (bVar2 == null) {
+  |   632:                         bVar2 = new b((View) this);
+  |   633:                         this.C3 = bVar2;
+  |   634:                     }
+  |>   635:                     ((p) bVar2.BX).onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i26, true);
+  |   636:                 }
+  |   637:                 if (!edgeEffect.isFinished()) {
+  |   638:                     edgeEffect.onRelease();
+  |   639:                 }
+  |   640:             }
+  |   641:         } else if (i103 > iN && z11) {
+  |   642:             r2.b.D(edgeEffect, i102 / getHeight(), 1.0f - (i30 / getWidth()));
+  |   643:             if (motionEvent != null) {
+  |   644:                 b bVar3 = this.C3;
+  |   645:                 if (bVar3 == null) {
+  |   646:                     bVar3 = new b((View) this);
+  |   647:                     this.C3 = bVar3;
+  |   648:                 }
+  |   649:                 ((p) bVar3.BX).onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i26, false);
+  |   650:             }
+  |   651:             if (!edgeEffect2.isFinished()) {
+  |   652:                 edgeEffect2.onRelease();
+  |   653:             }
+  |   654:         }
+
+  sources/androidx/core/widget/NestedScrollView.java:649
+  |   623:         int i103 = scrollY + i102;
+  |   624:         EdgeEffect edgeEffect = this.C2;
+  |   625:         EdgeEffect edgeEffect2 = this.C1;
+  |   626:         if (i103 < 0) {
+  |   627:             if (z11) {
+  |   628:                 r2.b.D(edgeEffect2, (-i102) / getHeight(), i30 / getWidth());
+  |   629:                 if (motionEvent != null) {
+  |   630:                     b bVar2 = this.C3;
+  |   631:                     if (bVar2 == null) {
+  |   632:                         bVar2 = new b((View) this);
+  |   633:                         this.C3 = bVar2;
+  |   634:                     }
+  |   635:                     ((p) bVar2.BX).onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i26, true);
+  |   636:                 }
+  |   637:                 if (!edgeEffect.isFinished()) {
+  |   638:                     edgeEffect.onRelease();
+  |   639:                 }
+  |   640:             }
+  |   641:         } else if (i103 > iN && z11) {
+  |   642:             r2.b.D(edgeEffect, i102 / getHeight(), 1.0f - (i30 / getWidth()));
+  |   643:             if (motionEvent != null) {
+  |   644:                 b bVar3 = this.C3;
+  |   645:                 if (bVar3 == null) {
+  |   646:                     bVar3 = new b((View) this);
+  |   647:                     this.C3 = bVar3;
+  |   648:                 }
+  |>   649:                 ((p) bVar3.BX).onScrollLimit(motionEvent.getDeviceId(), motionEvent.getSource(), i26, false);
+  |   650:             }
+  |   651:             if (!edgeEffect2.isFinished()) {
+  |   652:                 edgeEffect2.onRelease();
+  |   653:             }
+  |   654:         }
+
+[Location Tracking] ACTIVE — permission declared + code confirmed (app can access this)
+  sources/h74/b.java:4
+  |     1: package h74;
+  |     2: 
+  |     3: import android.location.Address;
+  |>     4: import android.location.Geocoder;
+  |     5: import java.io.IOException;
+  |     6: import java.util.List;
+  |     7: 
+
+  sources/h74/b.java:11
+  |     9: public final class b implements Runnable {
+  |    10:     public final /* synthetic */ m91.q BW;
+  |>    11:     public final /* synthetic */ Geocoder BX;
+  |    12:     public final /* synthetic */ double BZ;
+  |    13:     public final /* synthetic */ double C0;
+  |    14: 
+  |    15:     public b(m91.q qVar, Geocoder geocoder, double d, double d11) {
+  |    16:         this.BW = qVar;
+  |    17:         this.BX = geocoder;
+  |    18:         this.BZ = d;
+  |    19:         this.C0 = d11;
+  |    20:     }
+  |    21: 
+  |    22:     @Override // java.lang.Runnable
+  |    23:     public final void run() {
+  |    24:         Object mVar;
+  |    25:         Address address;
+  |    26:         try {
+  |    27:             try {
+  |    28:                 List<Address> fromLocation = this.BX.getFromLocation(this.BZ, this.C0, 1);
+  |    29:                 fx fxVarB = null;
+  |    30:                 if (fromLocation != null && (address = (Address) m54.b1.C0(fromLocation)) != null) {
+  |    31:                     fxVarB = j.B(address);
+  |    32:                 }
+  |    33:                 mVar = new b9(fxVarB);
+  |    34:             } catch (IOException unused) {
+  |    35:                 mVar = b7.BZ;
+  |    36:             }
+  |    37:         } catch (Throwable th) {
+  |    38:             mVar = new m53.m(th);
+  |    39:         }
+  |    40:         this.BW.F(mVar);
+  |    41:     }
+  |    42: }
+
+  sources/h74/b.java:15
+  |>    15:     public b(m91.q qVar, Geocoder geocoder, double d, double d11) {
+  |    16:         this.BW = qVar;
+  |    17:         this.BX = geocoder;
+  |    18:         this.BZ = d;
+  |    19:         this.C0 = d11;
+  |    20:     }
+
+  sources/h74/b.java:17
+  |    15:     public b(m91.q qVar, Geocoder geocoder, double d, double d11) {
+  |    16:         this.BW = qVar;
+  |>    17:         this.BX = geocoder;
+  |    18:         this.BZ = d;
+  |    19:         this.C0 = d11;
+  |    20:     }
+
+  sources/h74/b.java:28
+  |    24:         Object mVar;
+  |    25:         Address address;
+  |    26:         try {
+  |    27:             try {
+  |>    28:                 List<Address> fromLocation = this.BX.getFromLocation(this.BZ, this.C0, 1);
+  |    29:                 fx fxVarB = null;
+  |    30:                 if (fromLocation != null && (address = (Address) m54.b1.C0(fromLocation)) != null) {
+  |    31:                     fxVarB = j.B(address);
+  |    32:                 }
+  |    33:                 mVar = new b9(fxVarB);
+  |    34:             } catch (IOException unused) {
+  |    35:                 mVar = b7.BZ;
+  |    36:             }
+  |    37:         } catch (Throwable th) {
+  |    38:             mVar = new m53.m(th);
+  |    39:         }
+
+[Bluetooth Scanning] not detected
+[Calendar Access] ACTIVE — permission declared + code confirmed (app can access this)
+  sources/h60/cg.java:4
+  |     1: package h60;
+  |     2: 
+  |     3: import android.database.Cursor;
+  |>     4: import android.provider.CalendarContract;
+  |     5: import c18.qs;
+  |     6: import d07.c00;
+  |     7: import org.chromium.net.UrlRequest;
+
+  sources/h60/cg.java:144
+  |   141:                 b2Var.getClass();
+  |   142:                 m54.bb bbVar = m54.bb.BW;
+  |   143:                 try {
+  |>   144:                     Cursor cursorQuery = b2Var.B.getContentResolver().query(CalendarContract.Calendars.CONTENT_URI, new String[]{"_id"}, "isPrimary = 1", null, null);
+  |   145:                     m55.l lVarH = null;
+  |   146:                     if (cursorQuery != null) {
+  |   147:                         try {
+
+  sources/h68/b7.java:7
+  |     4: import android.content.ContentResolver;
+  |     5: import android.content.Context;
+  |     6: import android.os.Bundle;
+  |>     7: import android.provider.CalendarContract;
+  |     8: import c18.qs;
+  |     9: import java.util.ArrayList;
+  |    10: 
+
+  sources/h68/b7.java:23
+  |    21:     public final void B() {
+  |    22:         try {
+  |>    23:             this.B.getContentResolver().notifyChange(CalendarContract.Events.CONTENT_URI, null);
+  |    24:             this.B.getContentResolver().notifyChange(CalendarContract.Calendars.CONTENT_URI, null);
+  |    25:             this.B.getContentResolver().notifyChange(CalendarContract.Instances.CONTENT_URI, null);
+  |    26:             this.B.getContentResolver().notifyChange(CalendarContract.Reminders.CONTENT_URI, null);
+  |    27:         } catch (Exception e) {
+  |    28:             f15.d dVar = f15.d.BX;
+  |    29:             qs qsVar = f15.k.B;
+  |    30:             if (qsVar == null || !qsVar.B(dVar)) {
+  |    31:                 return;
+  |    32:             }
+  |    33:             d7.c9.B9(e, "Failed to notify calendar changes: ", qsVar, dVar, "Claude");
+  |    34:         }
+  |    35:     }
+
+  sources/h68/b7.java:24
+  |    21:     public final void B() {
+  |    22:         try {
+  |    23:             this.B.getContentResolver().notifyChange(CalendarContract.Events.CONTENT_URI, null);
+  |>    24:             this.B.getContentResolver().notifyChange(CalendarContract.Calendars.CONTENT_URI, null);
+  |    25:             this.B.getContentResolver().notifyChange(CalendarContract.Instances.CONTENT_URI, null);
+  |    26:             this.B.getContentResolver().notifyChange(CalendarContract.Reminders.CONTENT_URI, null);
+  |    27:         } catch (Exception e) {
+  |    28:             f15.d dVar = f15.d.BX;
+  |    29:             qs qsVar = f15.k.B;
+  |    30:             if (qsVar == null || !qsVar.B(dVar)) {
+  |    31:                 return;
+  |    32:             }
+  |    33:             d7.c9.B9(e, "Failed to notify calendar changes: ", qsVar, dVar, "Claude");
+  |    34:         }
+  |    35:     }
+
+[Clipboard Access] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/h17/gq.java:6
+  |     3: import android.app.Activity;
+  |     4: import android.content.ClipData;
+  |     5: import android.content.ClipDescription;
+  |>     6: import android.content.ClipboardManager;
+  |     7: import android.content.ComponentName;
+  |     8: import android.content.Context;
+  |     9: import android.content.Intent;
+
+  sources/h17/gq.java:667
+  |   658:     public static final boolean S(Context context, Uri uri, String str, boolean z) {
+  |   659:         try {
+  |   660:             ClipData clipDataNewUri = ClipData.newUri(context.getContentResolver(), str, uri);
+  |   661:             if (z) {
+  |   662:                 ClipDescription description = clipDataNewUri.getDescription();
+  |   663:                 PersistableBundle persistableBundle = new PersistableBundle();
+  |   664:                 persistableBundle.putBoolean("android.content.extra.IS_SENSITIVE", true);
+  |   665:                 description.setExtras(persistableBundle);
+  |   666:             }
+  |>   667:             ((ClipboardManager) context.getSystemService(ClipboardManager.class)).setPrimaryClip(clipDataNewUri);
+  |   668:             return true;
+  |   669:         } catch (Exception e) {
+  |   670:             f43.b0 b0Var = f43.b0.B;
+  |   671:             f43.b0.K(e, "Could not copy a file to the clipboard", f43.z.BX, 8);
+  |   672:             return false;
+  |   673:         }
+  |   674:     }
+
+  sources/f74/b9.java:4
+  |     1: package f74;
+  |     2: 
+  |     3: import android.content.ClipData;
+  |>     4: import android.content.ClipboardManager;
+  |     5: import c05.f30;
+  |     6: import c18.qs;
+  |     7: import com.anthropic.claude.firebase.fcm.AnthropicFirebaseMessagingService;
+
+  sources/f74/b9.java:362
+  |   245:                 String str3 = (String) gVar4.C0(hjVar);
+  |   246:                 if (str3 != null) {
+  |   247:                     jVar3.SZ(hjVar2, str3);
+  |   248:                 }
+
+  sources/f74/b9.java:367
+  |   245:                 String str3 = (String) gVar4.C0(hjVar);
+  |   246:                 if (str3 != null) {
+  |   247:                     jVar3.SZ(hjVar2, str3);
+  |   248:                 }
+
+[Accessibility Abuse] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/n7/m.java:7
+  |     4: import android.content.pm.PackageManager;
+  |     5: import android.graphics.Bitmap;
+  |     6: import android.os.Build;
+  |>     7: import android.view.accessibility.AccessibilityEvent;
+  |     8: import f34.r;
+  |     9: import h25.h3;
+  |    10: import h60.dk;
+
+  sources/n7/m.java:122
+  |>   122:     public static void H(AccessibilityEvent accessibilityEvent) {
+  |   123:         if (Build.VERSION.SDK_INT >= 34) {
+  |   124:             d1.c.L(accessibilityEvent);
+  |   125:         }
+  |   126:     }
+
+  sources/n7/m.java:124
+  |   122:     public static void H(AccessibilityEvent accessibilityEvent) {
+  |   123:         if (Build.VERSION.SDK_INT >= 34) {
+  |>   124:             d1.c.L(accessibilityEvent);
+  |   125:         }
+  |   126:     }
+
+  sources/i31/dd.java:3
+  |     1: package i31;
+  |     2: 
+  |>     3: import android.accessibilityservice.AccessibilityServiceInfo;
+  |     4: import android.app.Activity;
+  |     5: import android.content.Context;
+  |     6: import android.content.res.Configuration;
+
+  sources/i31/dd.java:538
+  |   532:     public static final List BH(AccessibilityManager accessibilityManager) {
+  |   533:         if (Build.VERSION.SDK_INT >= 33) {
+  |   534:             cz czVarB = cz.G.B(accessibilityManager);
+  |   535:             List list = czVarB.D;
+  |   536:             return list == null ? (List) czVarB.C.getValue() : list;
+  |   537:         }
+  |>   538:         List<AccessibilityServiceInfo> enabledAccessibilityServiceList = accessibilityManager.getEnabledAccessibilityServiceList(-1);
+  |   539:         enabledAccessibilityServiceList.getClass();
+  |   540:         return enabledAccessibilityServiceList;
+  |   541:     }
+
+[Screen Capture] not detected
+
+QUERIES WORK APPS: com.Slack; com.slack
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5: BUSINESS LOGIC & DARK PATTERNS (Layer 5)
+────────────────────────────────────────────────────────────────────────────────
+
+A/B TESTING:
+  Custom feature flag code: YES
+  sources/f89/bz.java:33
+  |    16:     public bz(Object obj, byte b) {
+  |    17:         super(obj, f43.bd.class, "isOpenOrClosing", "isOpenOrClosing()Z", 0);
+  |    18:         this.C5 = b;
+  |    19:         switch (b) {
+  |    20:             case 3:
+  |    21:                 super(obj, g86.b7.class, "isStarted", "isStarted()Z", 0);
+  |    22:                 break;
+  |    23:             case 16:
+  |    24:                 super(obj, h55.cv.class, "isRouteStarted", "isRouteStarted()Z", 0);
+  |    25:                 break;
+  |    26:             case 19:
+  |    27:                 super(obj, g7.class, "peekOnHoldPageWithheldOnTlsExposed", "getPeekOnHoldPageWithheldOnTlsExposed()Z", 0);
+  |    28:                 break;
+  |    29:             case 20:
+  |    30:                 super(obj, g7.class, "peekOnHoldPageTakesTokens", "getPeekOnHoldPageTakesTokens()Z", 0);
+  |    31:                 break;
+  |    32:             case 21:
+  |>    33:                 super(obj, g6.class, "codeArtifactViewerAwaitsStart", "getCodeArtifactViewerAwaitsStart()Lcom/anthropic/claude/core/featureflags/FeatureResult;", 0);
+  |    34:                 break;
+  |    35:             case 22:
+  |    36:                 super(obj, g6.class, "peekCodeArtifactViewerAwaitsStart", "getPeekCodeArtifactViewerAwaitsStart()Lcom/anthropic/claude/core/featureflags/FeatureResult;", 0);
+  |    37:                 break;
+  |    38:             case 25:
+  |    39:                 super(obj, PreviousProcessMarker.class, "tookMarkerAtFirstTry", "getTookMarkerAtFirstTry$Claude_webview()Z", 0);
+  |    40:                 break;
+  |    41:             default:
+  |    42:                 break;
+  |    43:         }
+  |    44:     }
+
+  sources/f89/bz.java:36
+  |    16:     public bz(Object obj, byte b) {
+  |    17:         super(obj, f43.bd.class, "isOpenOrClosing", "isOpenOrClosing()Z", 0);
+  |    18:         this.C5 = b;
+  |    19:         switch (b) {
+  |    20:             case 3:
+  |    21:                 super(obj, g86.b7.class, "isStarted", "isStarted()Z", 0);
+  |    22:                 break;
+  |    23:             case 16:
+  |    24:                 super(obj, h55.cv.class, "isRouteStarted", "isRouteStarted()Z", 0);
+  |    25:                 break;
+  |    26:             case 19:
+  |    27:                 super(obj, g7.class, "peekOnHoldPageWithheldOnTlsExposed", "getPeekOnHoldPageWithheldOnTlsExposed()Z", 0);
+  |    28:                 break;
+  |    29:             case 20:
+  |    30:                 super(obj, g7.class, "peekOnHoldPageTakesTokens", "getPeekOnHoldPageTakesTokens()Z", 0);
+  |    31:                 break;
+  |    32:             case 21:
+  |    33:                 super(obj, g6.class, "codeArtifactViewerAwaitsStart", "getCodeArtifactViewerAwaitsStart()Lcom/anthropic/claude/core/featureflags/FeatureResult;", 0);
+  |    34:                 break;
+  |    35:             case 22:
+  |>    36:                 super(obj, g6.class, "peekCodeArtifactViewerAwaitsStart", "getPeekCodeArtifactViewerAwaitsStart()Lcom/anthropic/claude/core/featureflags/FeatureResult;", 0);
+  |    37:                 break;
+  |    38:             case 25:
+  |    39:                 super(obj, PreviousProcessMarker.class, "tookMarkerAtFirstTry", "getTookMarkerAtFirstTry$Claude_webview()Z", 0);
+  |    40:                 break;
+  |    41:             default:
+  |    42:                 break;
+  |    43:         }
+  |    44:     }
+
+  sources/n22/g.java:30
+  |    29:     public g(View view) {
+  |>    30:         this.B = new io.sentry.featureflags.g(view);
+  |    31:     }
+
+  sources/n22/g.java:70
+  |    69:     public void H() {
+  |>    70:         io.sentry.featureflags.g gVar = (io.sentry.featureflags.g) this.B;
+  |    71:         View view = (View) gVar.D;
+  |    72:         WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+  |    73:         if (windowInsetsController == null) {
+  |    74:             View view2 = (View) gVar.C;
+  |    75:             if (view2 != null) {
+  |    76:                 ((InputMethodManager) view2.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view2.getWindowToken(), 0);
+  |    77:                 return;
+  |    78:             }
+  |    79:             return;
+  |    80:         }
+  |    81:         final AtomicBoolean atomicBoolean = new AtomicBoolean(false);
+  |    82:         WindowInsetsController.OnControllableInsetsChangedListener onControllableInsetsChangedListener = new WindowInsetsController.OnControllableInsetsChangedListener() { // from class: q7.q
+  |    83:             @Override // android.view.WindowInsetsController.OnControllableInsetsChangedListener
+  |    84:             public final void onControllableInsetsChanged(WindowInsetsController windowInsetsController2, int i) {
+  |    85:                 atomicBoolean.set((i & 8) != 0);
+  |    86:             }
+  |    87:         };
+  |    88:         windowInsetsController.addOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+  |    89:         if (!atomicBoolean.get() && view != null) {
+  |    90:             ((InputMethodManager) view.getContext().getSystemService("input_method")).hideSoftInputFromWindow(view.getWindowToken(), 0);
+  |    91:         }
+  |    92:         windowInsetsController.removeOnControllableInsetsChangedListener(onControllableInsetsChangedListener);
+  |    93:         windowInsetsController.hide(WindowInsets.Type.ime());
+  |    94:     }
+
+  sources/n22/g.java:118
+  |   116:     public void P() {
+  |   117:         View viewFindViewById;
+  |>   118:         io.sentry.featureflags.g gVar = (io.sentry.featureflags.g) this.B;
+  |   119:         View view = (View) gVar.D;
+  |   120:         if (view != null && Build.VERSION.SDK_INT < 33) {
+  |   121:             ((InputMethodManager) view.getContext().getSystemService("input_method")).isActive();
+  |   122:         }
+  |   123:         WindowInsetsController windowInsetsController = view != null ? view.getWindowInsetsController() : null;
+  |   124:         if (windowInsetsController != null) {
+  |   125:             windowInsetsController.show(WindowInsets.Type.ime());
+  |   126:         }
+  |   127:         View view2 = (View) gVar.C;
+  |   128:         if (view2 != null) {
+  |   129:             if (view2.isInEditMode() || view2.onCheckIsTextEditor()) {
+  |   130:                 view2.requestFocus();
+  |   131:                 viewFindViewById = view2;
+  |   132:             } else {
+  |   133:                 viewFindViewById = view2.getRootView().findFocus();
+  |   134:             }
+  |   135:             if (viewFindViewById == null) {
+  |   136:                 viewFindViewById = view2.getRootView().findViewById(R.id.content);
+  |   137:             }
+  |   138:             if (viewFindViewById == null || !viewFindViewById.hasWindowFocus()) {
+  |   139:                 return;
+  |   140:             }
+  |   141:             viewFindViewById.post(new i45.bc_(viewFindViewById, (byte) 29));
+  |   142:         }
+  |   143:     }
+
+
+CONTEXT SIGNALS IN APIs:
+  [Network state near pricing/API] DETECTED
+    sources/h74/g7.java:28
+  |    24:                     public final void M(v6.b3 b3Var, v6.t tVar) {
+  |    25:                         try {
+  |    26:                             ((v6.b1) b2Var).M(this, tVar);
+  |    27:                         } catch (RuntimeException e) {
+  |>    28:                             if (tVar == v6.t.ON_CREATE || !e.getClass().getName().equals("android.net.ConnectivityManager$TooManyRequestsException")) {
+  |    29:                                 throw e;
+  |    30:                             }
+  |    31:                             c94.dw.BG(m54.t.S("map_network_callback_refused"), f43.z.BZ, "Android refused the map's network callback: the app's uid is at its network-request limit. The map may stay blank.", null, false, null, e, 120);
+  |    32:                         }
+  |    33:                     }
+
+    sources/b48/g.java:297
+  |   296:                     public final void uncaughtException(Thread thread, Throwable th4) {
+  |>   297:                         if (!th4.getClass().getName().equals("android.net.ConnectivityManager$TooManyRequestsException")) {
+  |   298:                             uncaughtExceptionHandler.uncaughtException(threadCurrentThread, th4);
+  |   299:                             return;
+  |   300:                         }
+  |   301:                         bb.L("workmanager_network_callback_refused", d7.c9.R("Android refused WorkManager's network callback: the app's uid is at its network-request limit (", d9.S(th4), "). The app keeps running; jobs with a network constraint wait for JobScheduler."), f43.z.BZ, th4, bz.B.D(context2));
+  |   302:                     }
+
+  [Time-of-day near pricing] DETECTED
+    sources/c59/dj.java:9
+  |     8:     public final String toString() {
+  |>     9:         return "LateNight";
+  |    10:     }
+
+
+DARK PATTERNS (1 types detected):
+  [Forced Continuity] DETECTED
+    sources/g00/cz.java:87
+    matched: subscription_level");
+                }
+                return m53.b4.B;
+            case 26:
+                return m53.b4.B;
+            case 27:
+  
+  |    84:                 synchronized (h22.c0.D) {
+  |    85:                     g86.r rVar = g86.r.B;
+  |    86:                     rVar.N(true);
+  |>    87:                     rVar.F("subscription_level");
+  |    88:                 }
+
+    sources/l04/ff.java:455
+    matched: SUBSCRIPTION_MANAGEMENT_ACTION_FLOW_EXCEPTION;
+                    case 156:
+                        return LAUNCH_SUBSCRIPTION_MANAGEMENT_ACTION_FLOW
+  |   452:                     case 154:
+  |   453:                         return GIFT_CODE_PURCHASE_NOT_SUPPORTED;
+  |   454:                     case 155:
+  |>   455:                         return LAUNCH_SUBSCRIPTION_MANAGEMENT_ACTION_FLOW_EXCEPTION;
+  |   456:                     case 156:
+  |   457:                         return LAUNCH_SUBSCRIPTION_MANAGEMENT_ACTION_FLOW_NOT_SUPPORTED;
+  |   458:                     case 157:
+
+    sources/l04/bq.java:105
+    matched: Subscriptions", true);
+        }
+        if (z13) {
+            bundle.putBoolean("enableAlternativeBilling", true
+  |    68:     public static Bundle H(com.android.billingclient.api.d dVar, boolean z, boolean z10, boolean z11, boolean z12, boolean z13, String str, String str2, long j, String str3, long j26) {
+  |    69:         Bundle bundle = new Bundle();
+  |    70:         D(bundle, "9.1.0", str2, j);
+  |    71:         bundle.putLong("billingClientTransactionId", j26);
+  |    72:         if (dVar.F() != 0) {
+  |    73:             bundle.putInt("prorationMode", dVar.F());
+  |    74:         }
+  |    75:         if (!TextUtils.isEmpty(dVar.J())) {
+  |    76:             bundle.putString("accountId", dVar.J());
+  |    77:         }
+  |    78:         if (!TextUtils.isEmpty(dVar.K())) {
+  |    79:             bundle.putString("obfuscatedProfileId", dVar.K());
+  |    80:         }
+  |    81:         if (dVar.B1()) {
+  |    82:             bundle.putBoolean("isOfferPersonalizedByDeveloper", true);
+  |    83:         }
+  |    84:         if (!TextUtils.isEmpty(null)) {
+  |    85:             bundle.putStringArrayList("skusToReplace", new ArrayList<>(Arrays.asList(null)));
+  |    86:         }
+  |    87:         if (!TextUtils.isEmpty(dVar.M())) {
+  |    88:             bundle.putString("oldSkuPurchaseToken", dVar.M());
+  |    89:         }
+  |    90:         dVar.L();
+  |    91:         if (!TextUtils.isEmpty(null)) {
+  |    92:             dVar.L();
+  |    93:             bundle.putString("oldSkuPurchaseId", null);
+  |    94:         }
+  |    95:         if (!TextUtils.isEmpty(dVar.N())) {
+  |    96:             bundle.putString("originalExternalTransactionId", dVar.N());
+  |    97:         }
+  |    98:         if (!TextUtils.isEmpty(null)) {
+  |    99:             bundle.putString("paymentsPurchaseParams", null);
+  |   100:         }
+  |   101:         if (z && z11) {
+  |   102:             bundle.putBoolean("enablePendingPurchases", true);
+  |   103:         }
+  |   104:         if (z10 && z12) {
+  |>   105:             bundle.putBoolean("enablePendingPurchaseForSubscriptions", true);
+  |   106:         }
+  |   107:         if (z13) {
+  |   108:             bundle.putBoolean("enableAlternativeBilling", true);
+  |   109:         } else {
+  |   110:             dVar.B();
+  |   111:         }
+  |   112:         dVar.G();
+  |   113:         dVar.D();
+  |   114:         dVar.B();
+  |   115:         ArrayList arrayList = new ArrayList();
+  |   116:         Iterator it = dVar.Q().iterator();
+  |   117:         while (it.hasNext()) {
+  |   118:             ((com.android.billingclient.api.d.c) it.next()).B();
+  |   119:         }
+  |   120:         if (!arrayList.isEmpty()) {
+  |   121:             cv cvVarB8 = com.google.android.gms.internal.play_billing.b6.B8();
+  |   122:             cvVarB8.Q(arrayList);
+  |   123:             bundle.putByteArray("subscriptionProductReplacementParamsList", ((com.google.android.gms.internal.play_billing.b6) cvVarB8.L()).H());
+  |   124:         }
+  |   125:         return bundle;
+  |   126:     }
+
+    sources/d29/fm.java:5
+    matched: SubscriptionManagement\nsource\nmessage\naction\ncn?T:Tn?M";
+    public final String B;
+    public final String C;
+    public final fn D;
+
+    public 
+  |     4: public final class fm {
+  |>     5:     public static final String a = "com.anthropic.claude.api.account.SubscriptionManagement\nsource\nmessage\naction\ncn?T:Tn?M";
+  |     6:     public final String B;
+  |     7:     public final String C;
+  |     8:     public final fn D;
+  |     9: 
+  |    10:     public final boolean equals(Object obj) {
+  |    11:         if (this == obj) {
+  |    12:             return true;
+  |    13:         }
+  |    14:         if (!(obj instanceof fm)) {
+  |    15:             return false;
+  |    16:         }
+  |    17:         fm fmVar = (fm) obj;
+  |    18:         return m71.q.H(this.B, fmVar.B) && m71.q.H(this.C, fmVar.C) && m71.q.H(this.D, fmVar.D);
+  |    19:     }
+  |    20: 
+  |    21:     public final int hashCode() {
+  |    22:         String str = this.B;
+  |    23:         int iB = f9.f.B((str != null ? str.hashCode() : 0) * 31, 31, this.C);
+  |    24:         fn fnVar = this.D;
+  |    25:         return iB + (fnVar != null ? fnVar.hashCode() : 0);
+  |    26:     }
+  |    27: }
+
+    sources/d29/fn.java:5
+    matched: SubscriptionManagementAction\nlabel\nurl\nc:T:T";
+    public final String B;
+    public final String C;
+
+    public final boolean equals(Object obj) {
+  |     4: public final class fn {
+  |>     5:     public static final String a = "com.anthropic.claude.api.account.SubscriptionManagementAction\nlabel\nurl\nc:T:T";
+  |     6:     public final String B;
+  |     7:     public final String C;
+  |     8: 
+  |     9:     public final boolean equals(Object obj) {
+  |    10:         if (this == obj) {
+  |    11:             return true;
+  |    12:         }
+  |    13:         if (!(obj instanceof fn)) {
+  |    14:             return false;
+  |    15:         }
+  |    16:         fn fnVar = (fn) obj;
+  |    17:         return m71.q.H(this.B, fnVar.B) && m71.q.H(this.C, fnVar.C);
+  |    18:     }
+  |    19: 
+  |    20:     public final int hashCode() {
+  |    21:         return (this.B.hashCode() * 31) + this.C.hashCode();
+  |    22:     }
+  |    23: }
+
+
+RETARGETING PATTERNS:
+  [Uninstall Tracking] DETECTED
+    sources/u4/r.java:17
+    matched: MY_PACKAGE_REPLACED
+  |    14:     private static final r DEFAULT_INSTANCE;
+  |    15:     public static final int DELETE_FIELD_NUMBER = 3;
+  |    16:     public static final int LAMBDA_FIELD_NUMBER = 4;
+  |>    17:     public static final int MY_PACKAGE_REPLACED_FIELD_NUMBER = 6;
+  |    18:     public static final int OPTIONS_CHANGED_FIELD_NUMBER = 2;
+  |    19:     private static volatile bh PARSER = null;
+  |    20:     public static final int RUN_CALLBACK_FIELD_NUMBER = 5;
+
+
+PRICING PATTERNS:
+  [Price Anchoring] DETECTED
+    sources/e61/b7.java:27
+    matched: SavingSlow("saving_slow"),
+    /* JADX INFO: Fake field, exist only in value
+  |    24:     /* JADX INFO: Fake field, exist only in values array */
+  |    25:     WaitLinking("wait_linking"),
+  |    26:     /* JADX INFO: Fake field, exist only in values array */
+  |>    27:     SavingSlow("saving_slow"),
+  |    28:     /* JADX INFO: Fake field, exist only in values array */
+  |    29:     LinkingTitle("linking_title"),
+  |    30:     /* JADX INFO: Fake field, exist only in values array */
+
+    sources/com/android/billingclient/api/g.java:65
+    matched: DiscountAmount");
+                    this.C = jSONObject.optLong("discountAmount
+  |    64:                 public C0007b(JSONObject jSONObject) {
+  |>    65:                     this.B = jSONObject.optString("formattedDiscountAmount");
+  |    66:                     this.C = jSONObject.optLong("discountAmountMicros");
+  |    67:                     this.D = jSONObject.optString("discountAmountCurrencyCode");
+  |    68:                 }
+
+
+================================================================================
+END OF FINDINGS: com.anthropic.aibo
+================================================================================
