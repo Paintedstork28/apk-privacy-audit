@@ -1,0 +1,1541 @@
+================================================================================
+FINDINGS: ai.x.grok.bot (Grok)
+================================================================================
+Generated: 2026-12-15 16:26
+Privacy Risk Score: 37/100
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 1: MANIFEST (Layer 1)
+────────────────────────────────────────────────────────────────────────────────
+
+Target SDK: 
+Query Method: Method 2+3 — 5 packages + broad intents: android.intent.action.VIEW, org.chromium.intent.action.PAY, org.chromium.intent.action.IS_READY_TO_PAY
+Accessibility Service: No
+
+PERMISSIONS (51 total — 10 require user approval, 41 granted automatically):
+
+  RUNTIME PERMISSIONS (require popup — user must tap Allow):
+    [location_tracking] android.permission.ACCESS_COARSE_LOCATION
+    [location_tracking] android.permission.ACCESS_FINE_LOCATION
+    [contact_harvesting] android.permission.READ_CONTACTS
+    [contact_harvesting] android.permission.WRITE_CONTACTS
+    [calendar_access] android.permission.READ_CALENDAR
+    [calendar_access] android.permission.WRITE_CALENDAR
+    [camera_mic] android.permission.CAMERA
+    [camera_mic] android.permission.RECORD_AUDIO
+    [storage_access] android.permission.WRITE_EXTERNAL_STORAGE
+    [other] android.permission.POST_NOTIFICATIONS
+
+  INSTALL-TIME PERMISSIONS (granted automatically — no user prompt):
+    [network_profiling] android.permission.ACCESS_NETWORK_STATE
+    [ui_manipulation] android.permission.SYSTEM_ALERT_WINDOW
+    [other] android.permission.INTERNET
+    [other] android.permission.MODIFY_AUDIO_SETTINGS
+    [other] android.permission.VIBRATE
+    [other] android.permission.health.READ_HEART_RATE
+    [other] android.permission.health.READ_RESTING_HEART_RATE
+    [other] android.permission.health.READ_SLEEP
+    [other] android.permission.health.READ_STEPS
+    [other] com.android.vending.BILLING
+    [other] com.google.android.gms.permission.AD_ID
+    [other] com.android.alarm.permission.SET_ALARM
+    [other] android.permission.REQUEST_PASSWORD_COMPLEXITY
+    [other] android.permission.USE_BIOMETRIC
+    [other] android.permission.HIDE_OVERLAY_WINDOWS
+    [other] android.permission.FOREGROUND_SERVICE
+    [other] android.permission.FOREGROUND_SERVICE_MICROPHONE
+    [other] android.permission.RECEIVE_BOOT_COMPLETED
+    [other] android.permission.WAKE_LOCK
+    [other] android.permission.USE_FINGERPRINT
+    [other] com.google.android.c2dm.permission.RECEIVE
+    [other] com.samsung.android.mapsagent.permission.READ_APP_INFO
+    [other] ai.x.grok.bot.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    [other] com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE
+    [other] com.sec.android.provider.badge.permission.READ
+    [other] com.sec.android.provider.badge.permission.WRITE
+    [other] com.htc.launcher.permission.READ_SETTINGS
+    [other] com.htc.launcher.permission.UPDATE_SHORTCUT
+    [other] com.sonyericsson.home.permission.BROADCAST_BADGE
+    [other] com.sonymobile.home.permission.PROVIDER_INSERT_BADGE
+    [other] com.anddoes.launcher.permission.UPDATE_COUNT
+    [other] com.majeur.launcher.permission.UPDATE_BADGE
+    [other] com.huawei.android.launcher.permission.CHANGE_BADGE
+    [other] com.huawei.android.launcher.permission.READ_SETTINGS
+    [other] com.huawei.android.launcher.permission.WRITE_SETTINGS
+    [other] android.permission.READ_APP_BADGE
+    [other] com.oppo.launcher.permission.READ_SETTINGS
+    [other] com.oppo.launcher.permission.WRITE_SETTINGS
+    [other] me.everything.badger.permission.BADGE_COUNT_READ
+    [other] me.everything.badger.permission.BADGE_COUNT_WRITE
+    [other] com.android.vending.CHECK_LICENSE
+
+QUERIED PACKAGES (6) — no permission required, extracted from <queries> XML block below:
+  com.google.android.apps.maps
+  com.facebook.katana
+  com.instagram.android
+  com.facebook.lite
+  com.samsung.android.mapsagent
+  com.onepassword.android
+
+DECLARED INTENTS (21) — no permission required, app can silently discover installed apps:
+  android.intent.action.VIEW | category=android.intent.category.BROWSABLE | data(scheme=https)
+  org.chromium.intent.action.PAY
+  org.chromium.intent.action.IS_READY_TO_PAY
+  org.chromium.intent.action.UPDATE_PAYMENT_DETAILS
+  android.intent.action.OPEN_DOCUMENT_TREE
+  android.intent.action.SEND | data(mimeType=*/*)
+  android.intent.action.VIEW | data(scheme=content)
+  android.intent.action.SEND | category=android.intent.category.DEFAULT | data(mimeType=application/octet-stream)
+  android.intent.action.SEND | category=android.intent.category.DEFAULT | data(mimeType=text/x-vcard)
+  android.intent.action.SEND | category=android.intent.category.DEFAULT | data(mimeType=text/vcard)
+  android.intent.action.EDIT
+  android.intent.action.INSERT
+  android.intent.action.OPEN_DOCUMENT | category=android.intent.category.DEFAULT | category=android.intent.category.OPENABLE | data(mimeType=*/*)
+  android.media.action.IMAGE_CAPTURE
+  android.media.action.ACTION_VIDEO_CAPTURE
+  android.support.customtabs.action.CustomTabsService
+  com.android.vending.billing.InAppBillingService.BIND
+  com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND
+  androidx.camera.extensions.action.VENDOR_ACTION
+  android.intent.action.GET_CONTENT | category=android.intent.category.OPENABLE | data(mimeType=*/*)
+  com.appsflyer.referrer.INSTALL_PROVIDER
+
+RAW <queries> XML:
+<queries>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <category android:name="android.intent.category.BROWSABLE"/>
+            <data android:scheme="https"/>
+        </intent>
+        <intent>
+            <action android:name="org.chromium.intent.action.PAY"/>
+        </intent>
+        <intent>
+            <action android:name="org.chromium.intent.action.IS_READY_TO_PAY"/>
+        </intent>
+        <intent>
+            <action android:name="org.chromium.intent.action.UPDATE_PAYMENT_DETAILS"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT_TREE"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <data android:mimeType="*/*"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.VIEW"/>
+            <data android:scheme="content"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <category android:name="android.intent.category.DEFAULT"/>
+            <data android:mimeType="application/octet-stream"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <category android:name="android.intent.category.DEFAULT"/>
+            <data android:mimeType="text/x-vcard"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.SEND"/>
+            <category android:name="android.intent.category.DEFAULT"/>
+            <data android:mimeType="text/vcard"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.EDIT"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.INSERT"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.OPEN_DOCUMENT"/>
+            <category android:name="android.intent.category.DEFAULT"/>
+            <category android:name="android.intent.category.OPENABLE"/>
+            <data android:mimeType="*/*"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.IMAGE_CAPTURE"/>
+        </intent>
+        <intent>
+            <action android:name="android.media.action.ACTION_VIDEO_CAPTURE"/>
+        </intent>
+        <intent>
+            <action android:name="android.support.customtabs.action.CustomTabsService"/>
+        </intent>
+        <intent>
+            <action android:name="com.android.vending.billing.InAppBillingService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="com.google.android.apps.play.billingtestcompanion.BillingOverrideService.BIND"/>
+        </intent>
+        <intent>
+            <action android:name="androidx.camera.extensions.action.VENDOR_ACTION"/>
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.GET_CONTENT"/>
+            <category android:name="android.intent.category.OPENABLE"/>
+            <data android:mimeType="*/*"/>
+        </intent>
+        <package android:name="com.google.android.apps.maps"/>
+        <intent>
+            <action android:name="com.appsflyer.referrer.INSTALL_PROVIDER"/>
+        </intent>
+        <package android:name="com.facebook.katana"/>
+        <package android:name="com.instagram.android"/>
+        <package android:name="com.facebook.lite"/>
+        <package android:name="com.samsung.android.mapsagent"/>
+    </queries>
+<queries>
+        <package android:name="com.onepassword.android"/>
+    </queries>
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 2: ENUMERATION APIs (Layer 2)
+────────────────────────────────────────────────────────────────────────────────
+
+[getInstalledPackages] — not found
+
+[getInstalledApplications] — not found
+
+[queryIntentActivities] — FOUND
+  sources/p045bk/a.java:44
+  |    43:     private final List h(androidx.browser.customtabs.d dVar) {
+  |>    44:         List<ResolveInfo> listQueryIntentActivities = f().queryIntentActivities(dVar.f39404a, 0);
+  |    45:         Intrinsics.checkNotNullExpressionValue(listQueryIntentActivities, "queryIntentActivities(...)");
+  |    46:         return listQueryIntentActivities;
+  |    47:     }
+
+  sources/p045bk/a.java:45
+  |    43:     private final List h(androidx.browser.customtabs.d dVar) {
+  |    44:         List<ResolveInfo> listQueryIntentActivities = f().queryIntentActivities(dVar.f39404a, 0);
+  |>    45:         Intrinsics.checkNotNullExpressionValue(listQueryIntentActivities, "queryIntentActivities(...)");
+  |    46:         return listQueryIntentActivities;
+  |    47:     }
+
+  sources/p045bk/a.java:46
+  |    43:     private final List h(androidx.browser.customtabs.d dVar) {
+  |    44:         List<ResolveInfo> listQueryIntentActivities = f().queryIntentActivities(dVar.f39404a, 0);
+  |    45:         Intrinsics.checkNotNullExpressionValue(listQueryIntentActivities, "queryIntentActivities(...)");
+  |>    46:         return listQueryIntentActivities;
+  |    47:     }
+
+  sources/expo/modules/sharing/b.java:96
+  |    89:                 String mimeType = sharingOptions.getMimeType();
+  |    90:                 if (mimeType == null && (mimeType = URLConnection.guessContentTypeFromName(fileK.getName())) == null) {
+  |    91:                     mimeType = "*/*";
+  |    92:                 }
+
+  sources/expo/modules/sharing/b.java:97
+  |    89:                 String mimeType = sharingOptions.getMimeType();
+  |    90:                 if (mimeType == null && (mimeType = URLConnection.guessContentTypeFromName(fileK.getName())) == null) {
+  |    91:                     mimeType = "*/*";
+  |    92:                 }
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 3: SDKs (Layer 3)
+────────────────────────────────────────────────────────────────────────────────
+
+DETECTED SDKs:
+  AppsFlyer
+  Braze
+  Sentry
+
+SDKs WITH PACKAGE ENUMERATION:
+  Braze
+    sources/com/braze/ui/actions/UriAction.java:165
+  |   157:     protected final Intent getActionViewIntent(Context context, Uri uri, Bundle extras) {
+  |   158:         Intrinsics.checkNotNullParameter(context, "context");
+  |   159:         Intrinsics.checkNotNullParameter(uri, "uri");
+  |   160:         Intent intent = new Intent("android.intent.action.VIEW");
+  |   161:         intent.setData(uri);
+  |   162:         if (extras != null) {
+  |   163:             intent.putExtras(extras);
+  |   164:         }
+  |>   165:         List<ResolveInfo> listQueryIntentActivities = Build.VERSION.SDK_INT >= 33 ? context.getPackageManager().queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0L)) : context.getPackageManager().queryIntentActivities(intent, 0);
+  |   166:         Intrinsics.checkNotNull(listQueryIntentActivities);
+  |   167:         if (listQueryIntentActivities.size() > 1) {
+  |   168:             for (final ResolveInfo resolveInfo : listQueryIntentActivities) {
+  |   169:                 if (Intrinsics.areEqual(resolveInfo.activityInfo.packageName, context.getPackageName())) {
+  |   170:                     P.j(P.f25438a, this, null, null, false, new Function0() { // from class: R6.k
+  |   171:                         @Override // kotlin.jvm.functions.Function0
+  |   172:                         public final Object invoke() {
+  |   173:                             return UriAction.getActionViewIntent$lambda$0(resolveInfo);
+  |   174:                         }
+  |   175:                     }, 7, null);
+  |   176:                     intent.setPackage(resolveInfo.activityInfo.packageName);
+  |   177:                     break;
+  |   178:                 }
+  |   179:             }
+  |   180:         }
+  |   181:         return intent;
+  |   182:     }
+
+    sources/com/braze/ui/actions/UriAction.java:166
+  |   157:     protected final Intent getActionViewIntent(Context context, Uri uri, Bundle extras) {
+  |   158:         Intrinsics.checkNotNullParameter(context, "context");
+  |   159:         Intrinsics.checkNotNullParameter(uri, "uri");
+  |   160:         Intent intent = new Intent("android.intent.action.VIEW");
+  |   161:         intent.setData(uri);
+  |   162:         if (extras != null) {
+  |   163:             intent.putExtras(extras);
+  |   164:         }
+  |   165:         List<ResolveInfo> listQueryIntentActivities = Build.VERSION.SDK_INT >= 33 ? context.getPackageManager().queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0L)) : context.getPackageManager().queryIntentActivities(intent, 0);
+  |>   166:         Intrinsics.checkNotNull(listQueryIntentActivities);
+  |   167:         if (listQueryIntentActivities.size() > 1) {
+  |   168:             for (final ResolveInfo resolveInfo : listQueryIntentActivities) {
+  |   169:                 if (Intrinsics.areEqual(resolveInfo.activityInfo.packageName, context.getPackageName())) {
+  |   170:                     P.j(P.f25438a, this, null, null, false, new Function0() { // from class: R6.k
+  |   171:                         @Override // kotlin.jvm.functions.Function0
+  |   172:                         public final Object invoke() {
+  |   173:                             return UriAction.getActionViewIntent$lambda$0(resolveInfo);
+  |   174:                         }
+  |   175:                     }, 7, null);
+  |   176:                     intent.setPackage(resolveInfo.activityInfo.packageName);
+  |   177:                     break;
+  |   178:                 }
+  |   179:             }
+  |   180:         }
+  |   181:         return intent;
+  |   182:     }
+
+    sources/com/braze/ui/actions/UriAction.java:167
+  |   157:     protected final Intent getActionViewIntent(Context context, Uri uri, Bundle extras) {
+  |   158:         Intrinsics.checkNotNullParameter(context, "context");
+  |   159:         Intrinsics.checkNotNullParameter(uri, "uri");
+  |   160:         Intent intent = new Intent("android.intent.action.VIEW");
+  |   161:         intent.setData(uri);
+  |   162:         if (extras != null) {
+  |   163:             intent.putExtras(extras);
+  |   164:         }
+  |   165:         List<ResolveInfo> listQueryIntentActivities = Build.VERSION.SDK_INT >= 33 ? context.getPackageManager().queryIntentActivities(intent, PackageManager.ResolveInfoFlags.of(0L)) : context.getPackageManager().queryIntentActivities(intent, 0);
+  |   166:         Intrinsics.checkNotNull(listQueryIntentActivities);
+  |>   167:         if (listQueryIntentActivities.size() > 1) {
+  |   168:             for (final ResolveInfo resolveInfo : listQueryIntentActivities) {
+  |   169:                 if (Intrinsics.areEqual(resolveInfo.activityInfo.packageName, context.getPackageName())) {
+  |   170:                     P.j(P.f25438a, this, null, null, false, new Function0() { // from class: R6.k
+  |   171:                         @Override // kotlin.jvm.functions.Function0
+  |   172:                         public final Object invoke() {
+  |   173:                             return UriAction.getActionViewIntent$lambda$0(resolveInfo);
+  |   174:                         }
+  |   175:                     }, 7, null);
+  |   176:                     intent.setPackage(resolveInfo.activityInfo.packageName);
+  |   177:                     break;
+  |   178:                 }
+  |   179:             }
+  |   180:         }
+  |   181:         return intent;
+  |   182:     }
+
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 4: PRIVACY SIGNALS (Layer 4)
+────────────────────────────────────────────────────────────────────────────────
+
+[WiFi SSID Collection] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/p316n4/g0.java:4
+  |     1: package p316n4;
+  |     2: 
+  |     3: import android.content.Context;
+  |>     4: import android.net.wifi.WifiManager;
+  |     5: import android.os.Looper;
+  |     6: import java.util.Objects;
+  |     7: 
+
+  sources/p316n4/g0.java:35
+  |>    35:         private WifiManager.WifiLock f79016b;
+  |    36: 
+  |    37:         public a(Context context) {
+  |    38:             this.f79015a = context;
+  |    39:         }
+
+  sources/p316n4/g0.java:43
+  |    42:         public synchronized void b() {
+  |>    43:             WifiManager.WifiLock wifiLock = this.f79016b;
+  |    44:             if (wifiLock != null) {
+  |    45:                 wifiLock.release();
+  |    46:             }
+  |    47:         }
+
+  sources/p316n4/g0.java:55
+  |    49:         public void c(boolean z10, boolean z11) {
+  |    50:             if (z10 && this.f79016b == null) {
+  |    51:                 if (this.f79015a.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |    52:                     AbstractC8525w.i("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |    53:                     return;
+  |    54:                 }
+  |>    55:                 WifiManager wifiManager = (WifiManager) this.f79015a.getApplicationContext().getSystemService("wifi");
+  |    56:                 if (wifiManager == null) {
+  |    57:                     AbstractC8525w.i("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |    58:                     return;
+  |    59:                 } else {
+  |    60:                     WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |    61:                     this.f79016b = wifiLockCreateWifiLock;
+  |    62:                     wifiLockCreateWifiLock.setReferenceCounted(false);
+  |    63:                 }
+  |    64:             }
+  |    65:             if (this.f79016b == null) {
+  |    66:                 return;
+  |    67:             }
+  |    68:             if (g0.h(z10, z11)) {
+  |    69:                 this.f79016b.acquire();
+  |    70:             } else {
+  |    71:                 this.f79016b.release();
+  |    72:             }
+  |    73:         }
+
+  sources/p316n4/g0.java:56
+  |    49:         public void c(boolean z10, boolean z11) {
+  |    50:             if (z10 && this.f79016b == null) {
+  |    51:                 if (this.f79015a.checkSelfPermission("android.permission.WAKE_LOCK") != 0) {
+  |    52:                     AbstractC8525w.i("WifiLockManager", "WAKE_LOCK permission not granted, can't acquire wake lock for playback");
+  |    53:                     return;
+  |    54:                 }
+  |    55:                 WifiManager wifiManager = (WifiManager) this.f79015a.getApplicationContext().getSystemService("wifi");
+  |>    56:                 if (wifiManager == null) {
+  |    57:                     AbstractC8525w.i("WifiLockManager", "WifiManager is null, therefore not creating the WifiLock.");
+  |    58:                     return;
+  |    59:                 } else {
+  |    60:                     WifiManager.WifiLock wifiLockCreateWifiLock = wifiManager.createWifiLock(3, "ExoPlayer:WifiLockManager");
+  |    61:                     this.f79016b = wifiLockCreateWifiLock;
+  |    62:                     wifiLockCreateWifiLock.setReferenceCounted(false);
+  |    63:                 }
+  |    64:             }
+  |    65:             if (this.f79016b == null) {
+  |    66:                 return;
+  |    67:             }
+  |    68:             if (g0.h(z10, z11)) {
+  |    69:                 this.f79016b.acquire();
+  |    70:             } else {
+  |    71:                 this.f79016b.release();
+  |    72:             }
+  |    73:         }
+
+[Contact Harvesting] ACTIVE — permission declared + code confirmed (app can access this)
+  sources/Vg/b.java:6
+  |     3: import Rl.P;
+  |     4: import android.content.ContentResolver;
+  |     5: import android.net.Uri;
+  |>     6: import android.provider.ContactsContract;
+  |     7: import java.util.Iterator;
+  |     8: import kotlin.collections.CollectionsKt;
+  |     9: import kotlin.jvm.internal.Intrinsics;
+
+  sources/Vg/b.java:30
+  |    29:     public final void a() {
+  |>    30:         Iterator it = CollectionsKt.listOf((Object[]) new Uri[]{ContactsContract.Contacts.CONTENT_URI, ContactsContract.RawContacts.CONTENT_URI}).iterator();
+  |    31:         while (it.hasNext()) {
+  |    32:             this.f32815a.registerContentObserver((Uri) it.next(), true, this.f32816b);
+  |    33:         }
+  |    34:     }
+
+  sources/p208ig/n.java:20
+  |    17: import android.os.Handler;
+  |    18: import android.os.HandlerThread;
+  |    19: import android.os.RemoteException;
+  |>    20: import android.provider.ContactsContract;
+  |    21: import com.facebook.react.bridge.BaseJavaModule;
+  |    22: import com.google.android.material.timepicker.Des.gpcBhIqyrBsJ;
+  |    23: import expo.modules.contacts.ContactQuery;
+
+  sources/p208ig/n.java:494
+  |   488:         public final Object invokeSuspend(Object obj) throws i {
+  |   489:             p428rk.b.e();
+  |   490:             if (this.f70821k != 0) {
+  |   491:                 throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+  |   492:             }
+  |   493:             p284lk.s.b(obj);
+  |>   494:             Cursor cursorQuery = n.this.M().query(ContactsContract.Contacts.CONTENT_URI, new String[]{"_id"}, null, null, null);
+  |   495:             if (cursorQuery == null) {
+  |   496:                 throw new i();
+  |   497:             }
+  |   498:             try {
+  |   499:                 this.f70823m.d(cursorQuery.moveToFirst());
+  |   500:                 Unit unit = Unit.f75860a;
+  |   501:                 p547wk.c.a(cursorQuery, null);
+  |   502:                 return Unit.f75860a;
+  |   503:             } catch (Throwable th2) {
+  |   504:                 try {
+  |   505:                     throw th2;
+  |   506:                 } catch (Throwable th3) {
+  |   507:                     p547wk.c.a(cursorQuery, th2);
+  |   508:                     throw th3;
+  |   509:                 }
+  |   510:             }
+  |   511:         }
+
+  sources/p208ig/n.java:671
+  |   667:         public final void a(Object[] objArr, Uh.u promise) throws p208ig.q {
+  |   668:             Intrinsics.checkNotNullParameter(objArr, "<unused var>");
+  |   669:             Intrinsics.checkNotNullParameter(promise, "promise");
+  |   670:             n.this.C();
+  |>   671:             n.this.M().delete(Uri.withAppendedPath(ContactsContract.Contacts.CONTENT_URI, (String) promise), null, null);
+  |   672:         }
+
+[SMS Reading] not detected
+[Call Log Access] not detected
+[Device ID Collection] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/Y2/a.java:55
+  |    52:     public final h a(c ki2) {
+  |    53:         Intrinsics.checkNotNullParameter(ki2, "ki");
+  |    54:         if (((Boolean) ki2.e().invoke()).booleanValue()) {
+  |>    55:             return ki2.d().contains(Build.FINGERPRINT) ? h.Fixed : this.f35991a.a(ki2);
+  |    56:         }
+  |    57:         return h.NotApplicable;
+  |    58:     }
+
+  sources/cas/b0.java:110
+  |>   110:         String str = Build.FINGERPRINT;
+  |   111:         str.getClass();
+  |   112:         t0 t0Var9 = new t0(7, str, s0Var6);
+  |   113:         if (t0Var9.f49526c != s0Var5) {
+  |   114:             arrayList.add(t0Var9.a(jArr));
+  |   115:         }
+
+  sources/cas/u.java:138
+  |>   138:         String str10 = Build.FINGERPRINT;
+  |   139:         str10.getClass();
+  |   140:         if (StringsKt.R(str10, p212ik.a.a(JfifUtil.MARKER_SOS), false, 2, null)) {
+  |   141:             i10 |= 64;
+  |   142:         } else {
+  |   143:             String str11 = Build.MODEL;
+  |   144:             str11.getClass();
+  |   145:             if (StringsKt.X(str11, p212ik.a.a(219), false, 2, null)) {
+  |   146:                 i10 |= 64;
+  |   147:             } else {
+  |   148:                 String str12 = Build.BRAND;
+  |   149:                 str12.getClass();
+  |   150:                 if (StringsKt.R(str12, p212ik.a.a(220), false, 2, null)) {
+  |   151:                     String str13 = Build.DEVICE;
+  |   152:                     str13.getClass();
+  |   153:                     if (StringsKt.R(str13, p212ik.a.a(221), false, 2, null)) {
+  |   154:                         i10 |= 64;
+  |   155:                     }
+  |   156:                 }
+  |   157:             }
+  |   158:         }
+
+  sources/p233jh/a.java:336
+  |   335:         public final Object invoke() {
+  |>   336:             return Build.FINGERPRINT;
+  |   337:         }
+
+  sources/V0/W0.java:30
+  |>    30:         String str = Build.FINGERPRINT;
+  |    31:         if (str != null) {
+  |    32:             String lowerCase = str.toLowerCase(Locale.ROOT);
+  |    33:             Intrinsics.checkNotNullExpressionValue(lowerCase, "toLowerCase(...)");
+  |    34:             if (Intrinsics.areEqual(lowerCase, "robolectric")) {
+  |    35:                 aVar = new a();
+  |    36:             } else {
+  |    37:                 aVar = null;
+  |    38:             }
+  |    39:         } else {
+  |    40:             aVar = null;
+  |    41:         }
+
+[Location Tracking] ACTIVE — permission declared + code confirmed (app can access this)
+  sources/cas/s1.java:7
+  |     4: import android.hardware.Sensor;
+  |     5: import android.hardware.SensorManager;
+  |     6: import android.location.Location;
+  |>     7: import android.location.LocationManager;
+  |     8: import android.os.Build;
+  |     9: import android.os.Handler;
+  |    10: import android.os.HandlerThread;
+
+  sources/cas/s1.java:184
+  |   182:             Object systemService = s1Var.f49501a.getSystemService(p212ik.a.a(183));
+  |   183:             systemService.getClass();
+  |>   184:             LocationManager locationManager = (LocationManager) systemService;
+  |   185:             Iterator it2 = (Build.VERSION.SDK_INT >= 31 ? CollectionsKt.listOf((Object[]) new String[]{p212ik.a.a(184), p212ik.a.a(185), p212ik.a.a(186), p212ik.a.a(187)}) : CollectionsKt.listOf((Object[]) new String[]{p212ik.a.a(188), p212ik.a.a(189), p212ik.a.a(190)})).iterator();
+
+  sources/cas/s1.java:192
+  |   182:             Object systemService = s1Var.f49501a.getSystemService(p212ik.a.a(183));
+  |   183:             systemService.getClass();
+  |   184:             LocationManager locationManager = (LocationManager) systemService;
+  |   185:             Iterator it2 = (Build.VERSION.SDK_INT >= 31 ? CollectionsKt.listOf((Object[]) new String[]{p212ik.a.a(184), p212ik.a.a(185), p212ik.a.a(186), p212ik.a.a(187)}) : CollectionsKt.listOf((Object[]) new String[]{p212ik.a.a(188), p212ik.a.a(189), p212ik.a.a(190)})).iterator();
+
+  sources/androidx/appcompat/app/t.java:5
+  |     2: 
+  |     3: import android.content.Context;
+  |     4: import android.location.Location;
+  |>     5: import android.location.LocationManager;
+  |     6: import android.util.Log;
+  |     7: import java.util.Calendar;
+  |     8: 
+
+  sources/androidx/appcompat/app/t.java:20
+  |    17:     private final Context f38400a;
+  |    18: 
+  |    19:     /* JADX INFO: renamed from: b, reason: collision with root package name */
+  |>    20:     private final LocationManager f38401b;
+  |    21: 
+  |    22:     /* JADX INFO: renamed from: c, reason: collision with root package name */
+  |    23:     private final a f38402c = new a();
+
+[Bluetooth Scanning] not detected
+[Calendar Access] ACTIVE — permission declared + code confirmed (app can access this)
+  sources/Vf/c.java:10
+  |     7: import android.content.ContentUris;
+  |     8: import android.database.Cursor;
+  |     9: import android.net.Uri;
+  |>    10: import android.provider.CalendarContract;
+  |    11: import java.io.Closeable;
+  |    12: import java.util.ArrayList;
+  |    13: import java.util.Iterator;
+
+  sources/Vf/c.java:123
+  |   118:             int i10 = this.f32806k;
+  |   119:             if (i10 == 0) {
+  |   120:                 s.b(obj);
+  |   121:                 b bVarE = c.this.e(this.f32808m);
+  |   122:                 ContentResolver contentResolver = c.this.f32803a;
+  |>   123:                 Uri.Builder builderBuildUpon = CalendarContract.Instances.CONTENT_URI.buildUpon();
+  |   124:                 long j10 = this.f32809n;
+  |   125:                 long j11 = this.f32810o;
+  |   126:                 ContentUris.appendId(builderBuildUpon, j10);
+  |   127:                 ContentUris.appendId(builderBuildUpon, j11);
+  |   128:                 Uri uriBuild = builderBuildUpon.build();
+  |   129:                 Intrinsics.checkNotNullExpressionValue(uriBuild, "let(...)");
+  |   130:                 String[] strArrA = c.f32801b.a();
+  |   131:                 String strA = bVarE.a();
+  |   132:                 String[] strArrB = bVarE.b();
+  |   133:                 this.f32806k = 1;
+  |   134:                 obj = Rf.a.d(contentResolver, uriBuild, strArrA, strA, strArrB, "begin ASC", this);
+  |   135:                 if (obj == objE) {
+  |   136:                     return objE;
+  |   137:                 }
+  |   138:             } else {
+  |   139:                 if (i10 != 1) {
+  |   140:                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+  |   141:                 }
+  |   142:                 s.b(obj);
+  |   143:             }
+
+  sources/Uf/b.java:12
+  |     9: import android.content.ContentValues;
+  |    10: import android.database.Cursor;
+  |    11: import android.net.Uri;
+  |>    12: import android.provider.CalendarContract;
+  |    13: import java.io.Closeable;
+  |    14: import java.util.TimeZone;
+  |    15: import kotlin.Unit;
+
+  sources/Uf/b.java:83
+  |    79:             int i10 = this.f31217k;
+  |    80:             if (i10 == 0) {
+  |    81:                 s.b(obj);
+  |    82:                 ContentResolver contentResolver = b.this.f31216a;
+  |>    83:                 Uri uriWithAppendedId = ContentUris.withAppendedId(CalendarContract.Events.CONTENT_URI, this.f31219m);
+  |    84:                 Intrinsics.checkNotNullExpressionValue(uriWithAppendedId, "withAppendedId(...)");
+  |    85:                 String[] strArrA = b.f31214b.a();
+  |    86:                 this.f31217k = 1;
+  |    87:                 obj = Rf.a.e(contentResolver, uriWithAppendedId, strArrA, "deleted != 1", null, null, this, 24, null);
+  |    88:                 if (obj == objE) {
+  |    89:                     return objE;
+  |    90:                 }
+  |    91:             } else {
+  |    92:                 if (i10 != 1) {
+  |    93:                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+  |    94:                 }
+  |    95:                 s.b(obj);
+  |    96:             }
+
+  sources/Uf/b.java:156
+  |   151:             int i10 = this.f31220k;
+  |   152:             if (i10 == 0) {
+  |   153:                 s.b(obj);
+  |   154:                 P p10 = (P) this.f31221l;
+  |   155:                 ContentResolver contentResolver = b.this.f31216a;
+  |>   156:                 Uri CONTENT_URI = CalendarContract.Events.CONTENT_URI;
+  |   157:                 Intrinsics.checkNotNullExpressionValue(CONTENT_URI, "CONTENT_URI");
+  |   158:                 ContentValues contentValuesI = b.this.i(this.f31223n);
+  |   159:                 this.f31221l = p10;
+  |   160:                 this.f31220k = 1;
+  |   161:                 obj = Rf.a.c(contentResolver, CONTENT_URI, contentValuesI, this);
+  |   162:                 if (obj == objE) {
+  |   163:                     return objE;
+  |   164:                 }
+  |   165:             } else {
+  |   166:                 if (i10 != 1) {
+  |   167:                     throw new IllegalStateException("call to 'resume' before 'invoke' with coroutine");
+  |   168:                 }
+  |   169:                 s.b(obj);
+  |   170:             }
+
+[Clipboard Access] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/p289m1/C8487b.java:36
+  |    34:         boolean zHasPrimaryClip = this.f77728a.c().hasPrimaryClip();
+  |    35:         this.f77729b = zHasPrimaryClip;
+  |>    36:         if (zHasPrimaryClip && (primaryClipDescription = this.f77728a.c().getPrimaryClipDescription()) != null) {
+  |    37:             z10 = primaryClipDescription.hasMimeType("text/*");
+  |    38:         }
+
+  sources/androidx/compose/ui/platform/ViewOnAttachStateChangeListenerC5330x.java:2861
+  |  2814:             boolean zAreEqual2 = Intrinsics.areEqual(p552x2.q.a(wVar.z(), c12.H()), bool2);
+  |  2815:             C11169l.a aVar4 = C11169l.f105125b;
+  |  2816:             if (c11169l == null ? false : C11169l.m(c11169l.p(), aVar4.h())) {
+  |  2817:                 z10 = true;
+  |  2818:             } else if (c11169l == null ? false : C11169l.m(c11169l.p(), aVar4.f())) {
+  |  2819:                 z10 = true;
+  |  2820:             } else {
+  |  2821:                 z10 = false;
+  |  2822:             }
+
+  sources/androidx/compose/ui/platform/C5309m.java:5
+  |     2: 
+  |     3: import android.content.ClipData;
+  |     4: import android.content.ClipDescription;
+  |>     5: import android.content.ClipboardManager;
+  |     6: import android.content.Context;
+  |     7: import kotlin.jvm.internal.Intrinsics;
+  |     8: 
+
+  sources/androidx/compose/ui/platform/C5309m.java:18
+  |>    18:     private ClipboardManager f40857b;
+  |    19: 
+  |    20:     public C5309m(Context context) {
+  |    21:         this.f40856a = context;
+  |    22:     }
+
+  sources/androidx/compose/ui/platform/C5309m.java:24
+  |>    24:     private final ClipboardManager b() {
+  |    25:         ClipboardManager clipboardManager = this.f40857b;
+  |    26:         if (clipboardManager != null) {
+  |    27:             return clipboardManager;
+  |    28:         }
+  |    29:         Object systemService = this.f40856a.getSystemService("clipboard");
+  |    30:         Intrinsics.checkNotNull(systemService, "null cannot be cast to non-null type android.content.ClipboardManager");
+  |    31:         ClipboardManager clipboardManager2 = (ClipboardManager) systemService;
+  |    32:         this.f40857b = clipboardManager2;
+  |    33:         return clipboardManager2;
+  |    34:     }
+
+[Accessibility Abuse] CODE ONLY — code exists but permission not declared (blocked by Android, likely from bundled SDK)
+  sources/cas/p1.java:3
+  |     1: package cas;
+  |     2: 
+  |>     3: import android.accessibilityservice.AccessibilityServiceInfo;
+  |     4: import android.app.Application;
+  |     5: import android.app.KeyguardManager;
+  |     6: import android.app.UiModeManager;
+
+  sources/cas/p1.java:220
+  |   216:     public final String e() {
+  |   217:         try {
+  |   218:             Object systemService = this.f49471a.getSystemService(p212ik.a.a(165));
+  |   219:             systemService.getClass();
+  |>   220:             List<AccessibilityServiceInfo> enabledAccessibilityServiceList = ((AccessibilityManager) systemService).getEnabledAccessibilityServiceList(-1);
+  |   221:             enabledAccessibilityServiceList.getClass();
+  |   222:             ArrayList arrayList = new ArrayList();
+  |   223:             Iterator<T> it = enabledAccessibilityServiceList.iterator();
+  |   224:             while (it.hasNext()) {
+  |   225:                 String id2 = ((AccessibilityServiceInfo) it.next()).getId();
+  |   226:                 if (id2 == null || id2.length() <= 0) {
+  |   227:                     id2 = null;
+  |   228:                 }
+  |   229:                 if (id2 != null) {
+  |   230:                     arrayList.add(id2);
+  |   231:                 }
+  |   232:             }
+  |   233:             List listSorted = CollectionsKt.sorted(arrayList);
+  |   234:             if (listSorted.isEmpty()) {
+  |   235:                 return null;
+  |   236:             }
+  |   237:             return CollectionsKt.joinToString$default(listSorted, ";", null, null, 0, null, null, 62, null);
+  |   238:         } catch (Exception unused) {
+  |   239:             return null;
+  |   240:         }
+  |   241:     }
+
+  sources/cas/p1.java:221
+  |   216:     public final String e() {
+  |   217:         try {
+  |   218:             Object systemService = this.f49471a.getSystemService(p212ik.a.a(165));
+  |   219:             systemService.getClass();
+  |   220:             List<AccessibilityServiceInfo> enabledAccessibilityServiceList = ((AccessibilityManager) systemService).getEnabledAccessibilityServiceList(-1);
+  |>   221:             enabledAccessibilityServiceList.getClass();
+  |   222:             ArrayList arrayList = new ArrayList();
+  |   223:             Iterator<T> it = enabledAccessibilityServiceList.iterator();
+  |   224:             while (it.hasNext()) {
+  |   225:                 String id2 = ((AccessibilityServiceInfo) it.next()).getId();
+  |   226:                 if (id2 == null || id2.length() <= 0) {
+  |   227:                     id2 = null;
+  |   228:                 }
+  |   229:                 if (id2 != null) {
+  |   230:                     arrayList.add(id2);
+  |   231:                 }
+  |   232:             }
+  |   233:             List listSorted = CollectionsKt.sorted(arrayList);
+  |   234:             if (listSorted.isEmpty()) {
+  |   235:                 return null;
+  |   236:             }
+  |   237:             return CollectionsKt.joinToString$default(listSorted, ";", null, null, 0, null, null, 62, null);
+  |   238:         } catch (Exception unused) {
+  |   239:             return null;
+  |   240:         }
+  |   241:     }
+
+  sources/cas/p1.java:223
+  |   216:     public final String e() {
+  |   217:         try {
+  |   218:             Object systemService = this.f49471a.getSystemService(p212ik.a.a(165));
+  |   219:             systemService.getClass();
+  |   220:             List<AccessibilityServiceInfo> enabledAccessibilityServiceList = ((AccessibilityManager) systemService).getEnabledAccessibilityServiceList(-1);
+  |   221:             enabledAccessibilityServiceList.getClass();
+  |   222:             ArrayList arrayList = new ArrayList();
+  |>   223:             Iterator<T> it = enabledAccessibilityServiceList.iterator();
+  |   224:             while (it.hasNext()) {
+  |   225:                 String id2 = ((AccessibilityServiceInfo) it.next()).getId();
+  |   226:                 if (id2 == null || id2.length() <= 0) {
+  |   227:                     id2 = null;
+  |   228:                 }
+  |   229:                 if (id2 != null) {
+  |   230:                     arrayList.add(id2);
+  |   231:                 }
+  |   232:             }
+  |   233:             List listSorted = CollectionsKt.sorted(arrayList);
+  |   234:             if (listSorted.isEmpty()) {
+  |   235:                 return null;
+  |   236:             }
+  |   237:             return CollectionsKt.joinToString$default(listSorted, ";", null, null, 0, null, null, 62, null);
+  |   238:         } catch (Exception unused) {
+  |   239:             return null;
+  |   240:         }
+  |   241:     }
+
+  sources/cas/p1.java:225
+  |>   225:                 String id2 = ((AccessibilityServiceInfo) it.next()).getId();
+  |   226:                 if (id2 == null || id2.length() <= 0) {
+  |   227:                     id2 = null;
+  |   228:                 }
+
+[Screen Capture] not detected
+
+────────────────────────────────────────────────────────────────────────────────
+SECTION 5: BUSINESS LOGIC & DARK PATTERNS (Layer 5)
+────────────────────────────────────────────────────────────────────────────────
+
+A/B TESTING:
+  Custom feature flag code: YES
+  sources/p451sj/n.java:169
+  |>   169:             int i13 = c.f93443a[props.getVariant().ordinal()];
+  |   170:             if (i13 == 1) {
+  |   171:                 rVarI.V(-1917654183);
+  |   172:                 onClick = function0;
+  |   173:                 AbstractC9316e5.z(onClick, mVarB, null, jB, 0L, null, null, function2D, rVarI, (i12 >> 6) & 14, 116);
+  |   174:                 rVarI.Q();
+  |   175:             } else if (i13 != 2) {
+  |   176:                 if (i13 == 3) {
+  |   177:                     Function2 function2 = function2D;
+  |   178:                     rVarI.V(682659490);
+  |   179:                     SlotView slotViewB2 = M2.b(o10.m(), "text");
+  |   180:                     rVarI.V(-1917637806);
+  |   181:                     Function2 function2D2 = slotViewB2 != null ? J1.m.d(-880721783, true, new b(slotViewB2), rVarI, 54) : null;
+  |   182:                     rVarI.Q();
+  |   183:                     if (function2D2 == null) {
+  |   184:                         function2D2 = l.f93432a.b();
+  |   185:                     }
+  |   186:                     AbstractC9316e5.l(function2D2, function2, function0, mVarB, props.getExpanded(), null, jB, 0L, null, null, rVarI, i12 & 896, 928);
+  |   187:                     rVarI = rVarI;
+  |   188:                     rVarI.Q();
+  |   189:                 } else {
+  |   190:                     if (i13 != 4) {
+  |   191:                         rVarI.V(-1917655226);
+  |   192:                         rVarI.Q();
+  |   193:                         throw new o();
+  |   194:                     }
+  |   195:                     rVarI.V(-1917624044);
+  |   196:                     AbstractC9316e5.q(onClick, mVarB, null, jB, 0L, null, null, function2D, rVarI, (i12 >> 6) & 14, 116);
+  |   197:                     rVarI.Q();
+  |   198:                 }
+  |   199:                 onClick = function0;
+  |   200:             } else {
+  |   201:                 rVarI.V(-1917648007);
+  |   202:                 onClick = function0;
+  |   203:                 AbstractC9316e5.x(onClick, mVarB, null, jB, 0L, null, null, function2D, rVarI, (i12 >> 6) & 14, 116);
+  |   204:                 rVarI.Q();
+  |   205:             }
+
+  sources/p615zj/i.java:482
+  |>   482:             boolean z10 = props.getVariant() == TextFieldVariant.OUTLINED;
+  |   483:             l1 l1VarR = F2.r(props.getShape());
+  |   484:             rVarI.V(1753119365);
+  |   485:             if (l1VarR == null) {
+  |   486:                 if (z10) {
+  |   487:                     rVarI.V(1753121909);
+  |   488:                     l1VarR = R8.f85882a.w(rVarI, 6);
+  |   489:                 } else {
+  |   490:                     rVarI.V(1753122837);
+  |   491:                     l1VarR = Zd.f86730a.C(rVarI, 6);
+  |   492:                 }
+  |   493:                 rVarI.Q();
+  |   494:             }
+
+  sources/p019ai/a.java:19
+  |    15:         Object objB;
+  |    16:         try {
+  |    17:             r.a aVar = r.f77376b;
+  |    18:             int i10 = WindowUtilKt.f53586a;
+  |>    19:             Method declaredMethod = WindowUtilKt.class.getDeclaredMethod("updateEdgeToEdgeFeatureFlag", Activity.class);
+  |    20:             declaredMethod.setAccessible(true);
+  |    21:             objB = r.b(declaredMethod.invoke(null, activity));
+  |    22:         } catch (Throwable th2) {
+  |    23:             r.a aVar2 = r.f77376b;
+  |    24:             objB = r.b(s.a(th2));
+  |    25:         }
+
+  sources/p019ai/a.java:28
+  |    15:         Object objB;
+  |    16:         try {
+  |    17:             r.a aVar = r.f77376b;
+  |    18:             int i10 = WindowUtilKt.f53586a;
+  |    19:             Method declaredMethod = WindowUtilKt.class.getDeclaredMethod("updateEdgeToEdgeFeatureFlag", Activity.class);
+  |    20:             declaredMethod.setAccessible(true);
+  |    21:             objB = r.b(declaredMethod.invoke(null, activity));
+  |    22:         } catch (Throwable th2) {
+  |    23:             r.a aVar2 = r.f77376b;
+  |    24:             objB = r.b(s.a(th2));
+  |    25:         }
+
+  sources/org/chromium/support_lib_boundary/WebMessageBoundaryInterface.java:7
+  |>     7: public interface WebMessageBoundaryInterface extends FeatureFlagHolderBoundaryInterface {
+  |     8:     @Deprecated
+  |     9:     String getData();
+  |    10: 
+  |    11:     InvocationHandler getMessagePayload();
+  |    12: 
+  |    13:     InvocationHandler[] getPorts();
+  |    14: }
+
+
+CONTEXT SIGNALS IN APIs:
+  [Device info in HTTP headers] DETECTED
+    sources/com/appsflyer/internal/AFe1fSDK.java:181
+  |   168:     protected final AFd1pSDK<DdlResponse> AFLogger(String str) {
+  |   169:         Map mapP;
+  |   170:         String[] strArr;
+  |   171:         Intrinsics.checkNotNullParameter(str, "");
+  |   172:         int i10 = this.afWarnLog + 1;
+  |   173:         this.afWarnLog = i10;
+  |   174:         AFLoggerBase.d$default(AFLogger.INSTANCE, LogTag.DDL, "Preparing request " + i10, false, 4, null);
+  |   175:         Map<String, Object> map = this.f50063v.f50153d;
+  |   176:         if (this.afWarnLog == 1) {
+  |   177:             map.put("is_first", Boolean.valueOf(this.force.AFKeystoreWrapper.AFLogger("appsFlyerCount", 0) == 0));
+  |   178:             Locale locale = Locale.getDefault();
+  |   179:             map.put("lang", locale.getLanguage() + "-" + locale.getCountry());
+  |   180:             map.put("os", Build.VERSION.RELEASE);
+  |>   181:             map.put("type", Build.MODEL);
+  |   182:             map.put("request_id", AFb1jSDK.AFLogger(this.force.AFKeystoreWrapper));
+  |   183:             AFb1rSDK aFb1rSDK = this.afInfoLog.f50005w;
+  |   184:             if (aFb1rSDK != null && (strArr = aFb1rSDK.AFKeystoreWrapper) != null) {
+  |   185:                 map.put("sharing_filter", strArr);
+  |   186:             }
+  |   187:             AdvertisingIdData advertisingIdData = this.force.registerClient.updateServerUninstallToken;
+  |   188:             Map<String, String> mapUnregisterClient = unregisterClient(advertisingIdData != null ? new AFb1lSDK(advertisingIdData.advertisingId, advertisingIdData.isLimited) : null);
+  |   189:             if (mapUnregisterClient != null) {
+  |   190:                 map.put("gaid", mapUnregisterClient);
+  |   191:             }
+  |   192:             Map<String, String> mapUnregisterClient2 = unregisterClient(AFb1iSDK.unregisterClient(this.force.f50012d.f50059d));
+  |   193:             if (mapUnregisterClient2 != null) {
+  |   194:                 map.put("oaid", mapUnregisterClient2);
+  |   195:             }
+  |   196:         }
+  |   197:         long jCurrentTimeMillis = System.currentTimeMillis();
+  |   198:         SimpleDateFormat simpleDateFormat = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS", Locale.US);
+  |   199:         simpleDateFormat.setTimeZone(TimeZone.getTimeZone("UTC"));
+  |   200:         map.put("timestamp", simpleDateFormat.format(new Date(jCurrentTimeMillis)));
+  |   201:         map.put("request_count", Integer.valueOf(this.afWarnLog));
+  |   202:         List<Referrer> list = this.valueOf;
+  |   203:         ArrayList arrayList = new ArrayList();
+  |   204:         for (Referrer referrer : list) {
+  |   205:             if (referrer.getState() == Referrer.State.FINISHED) {
+  |   206:                 Object obj = referrer.map.get(Payload.RFR);
+  |   207:                 String str2 = obj instanceof String ? (String) obj : null;
+  |   208:                 if (str2 != null) {
+  |   209:                     Object obj2 = referrer.map.get(Payload.SOURCE);
+  |   210:                     Intrinsics.checkNotNull(obj2, "");
+  |   211:                     mapP = kotlin.collections.P.p(p284lk.w.a(Payload.SOURCE, (String) obj2), p284lk.w.a("value", str2));
+  |   212:                 } else {
+  |   213:                     mapP = null;
+  |   214:                 }
+  |   215:             } else {
+  |   216:                 mapP = null;
+  |   217:             }
+  |   218:             if (mapP != null) {
+  |   219:                 arrayList.add(mapP);
+  |   220:             }
+  |   221:         }
+  |   222:         if (!arrayList.isEmpty()) {
+  |   223:             map.put(Payload.RFRS, arrayList);
+  |   224:         }
+  |   225:         AFa1oSDK aFa1oSDK = this.f50063v;
+  |   226:         AFj1mSDK aFj1mSDK = new AFj1mSDK(this.force);
+  |   227:         AFf1fSDK aFf1fSDKAfInfoLog = getUnregisterClient();
+  |   228:         String str3 = (String) AFf1fSDK.unregisterClient(new Object[]{aFf1fSDKAfInfoLog}, -1660886869, 1660886871, System.identityHashCode(aFf1fSDKAfInfoLog));
+  |   229:         Object obj3 = this.f50063v.f50153d.get("timestamp");
+  |   230:         Intrinsics.checkNotNull(obj3, "");
+  |   231:         aFa1oSDK.f50155i = aFj1mSDK.AFLogger(str3, (String) obj3);
+  |   232:         AFh1xSDK aFh1xSDK = this.afDebugLog;
+  |   233:         int i11 = this.afWarnLog;
+  |   234:         if (i11 <= 0 || i11 > 2) {
+  |   235:             AFLogger.INSTANCE.e(LogTag.DDL, "Unexpected ddl requestCount - start", new IllegalStateException("Metrics: Unexpected ddl requestCount = ".concat(String.valueOf(i11))), false, false);
+  |   236:         } else {
+  |   237:             int i12 = i11 - 1;
+  |   238:             aFh1xSDK.force[i12] = System.currentTimeMillis();
+  |   239:             if (i12 == 0) {
+  |   240:                 long j10 = aFh1xSDK.f50164e;
+  |   241:                 if (j10 != 0) {
+  |   242:                     aFh1xSDK.registerClient.put("from_fg", Long.valueOf(aFh1xSDK.force[i12] - j10));
+  |   243:                 } else {
+  |   244:                     AFLogger.INSTANCE.i(LogTag.GENERAL, "Metrics: fg ts is missing");
+  |   245:                 }
+  |   246:             }
+  |   247:         }
+  |   248:         AFd1sSDK aFd1sSDKAfDebugLog = getD();
+  |   249:         AFd1pSDK<DdlResponse> aFd1pSDK = (AFd1pSDK) AFd1sSDK.d(new Object[]{aFd1sSDKAfDebugLog, this.f50063v}, 232910799, -232910798, System.identityHashCode(aFd1sSDKAfDebugLog));
+  |   250:         Intrinsics.checkNotNullExpressionValue(aFd1pSDK, "");
+  |   251:         return aFd1pSDK;
+  |   252:     }
+
+  [Time-of-day near pricing] DETECTED
+    sources/p469td/K0.java:2142
+  |  2113:         static {
+  |  2114:             String str = null;
+  |  2115:             F f10 = new F("HvacActorMethodUnspecified", 0, 0L, null, str, 6, null);
+  |  2116:             f95955e = f10;
+  |  2117:             String str2 = null;
+  |  2118:             F f11 = new F("HvacActorMethodNobody", 1, 1L, str, str2, 6, null);
+  |  2119:             f95956f = f11;
+  |  2120:             String str3 = null;
+  |  2121:             F f12 = new F("HvacActorMethodScheduleLearning", 2, 2L, str2, str3, 6, null);
+  |  2122:             f95957g = f12;
+  |  2123:             String str4 = null;
+  |  2124:             F f13 = new F("HvacActorMethodLocal", 3, 3L, str3, str4, 6, null);
+  |  2125:             f95958h = f13;
+  |  2126:             String str5 = null;
+  |  2127:             F f14 = new F("HvacActorMethodRemote", 4, 4L, str4, str5, 6, null);
+  |  2128:             f95959i = f14;
+  |  2129:             String str6 = null;
+  |  2130:             F f15 = new F("HvacActorMethodWeb", 5, 5L, str5, str6, 6, null);
+  |  2131:             f95960j = f15;
+  |  2132:             String str7 = null;
+  |  2133:             F f16 = new F("HvacActorMethodAndroid", 6, 6L, str6, str7, 6, null);
+  |  2134:             f95961k = f16;
+  |  2135:             String str8 = null;
+  |  2136:             F f17 = new F(NrHhNI.vWCvtKbm, 7, 7L, str7, str8, 6, null);
+  |  2137:             f95962l = f17;
+  |  2138:             String str9 = null;
+  |  2139:             F f18 = new F("HvacActorMethodSeasonalSavings", 8, 8L, str8, str9, 6, null);
+  |  2140:             f95963m = f18;
+  |  2141:             String str10 = null;
+  |>  2142:             F f19 = new F("HvacActorMethodRushHourRewards", 9, 9L, str9, str10, 6, null);
+  |  2143:             f95964n = f19;
+  |  2144:             String str11 = null;
+  |  2145:             F f20 = new F("HvacActorMethodTimeOfUse", 10, 10L, str10, str11, 6, null);
+  |  2146:             f95965o = f20;
+  |  2147:             String str12 = null;
+  |  2148:             F f21 = new F("HvacActorMethodDemandCharge", 11, 11L, str11, str12, 6, null);
+  |  2149:             f95966p = f21;
+  |  2150:             String str13 = null;
+  |  2151:             F f22 = new F("HvacActorMethodCoAlarm", 12, 12L, str12, str13, 6, null);
+  |  2152:             f95967q = f22;
+  |  2153:             String str14 = null;
+  |  2154:             F f23 = new F("HvacActorMethodSmokeAlarm", 13, 13L, str13, str14, 6, null);
+  |  2155:             f95968r = f23;
+  |  2156:             String str15 = null;
+  |  2157:             F f24 = new F("HvacActorMethodQuickSchedule", 14, 14L, str14, str15, 6, null);
+  |  2158:             f95969s = f24;
+  |  2159:             String str16 = null;
+  |  2160:             F f25 = new F("HvacActorMethodWorksWithNest", 15, 15L, str15, str16, 6, null);
+  |  2161:             f95970t = f25;
+  |  2162:             String str17 = null;
+  |  2163:             F f26 = new F("HvacActorMethodProgrammer", 16, 16L, str16, str17, 6, null);
+  |  2164:             f95971u = f26;
+  |  2165:             String str18 = null;
+  |  2166:             F f27 = new F("HvacActorMethodGoogleAssistant", 17, 17L, str17, str18, 6, null);
+  |  2167:             f95972v = f27;
+  |  2168:             String str19 = null;
+  |  2169:             F f28 = new F("HvacActorMethodSmartDeviceManagement", 18, 18L, str18, str19, 6, null);
+  |  2170:             f95973w = f28;
+  |  2171:             String str20 = null;
+  |  2172:             F f29 = new F("HvacActorMethodGoogleEnergy", 19, 19L, str19, str20, 6, null);
+  |  2173:             f95974x = f29;
+  |  2174:             String str21 = null;
+  |  2175:             F f30 = new F("HvacActorMethodMatter", 20, 20L, str20, str21, 6, null);
+  |  2176:             f95975y = f30;
+  |  2177:             String str22 = null;
+  |  2178:             F f31 = new F("HvacActorMethodEnergyCaption", 21, 21L, str21, str22, 6, null);
+  |  2179:             f95976z = f31;
+  |  2180:             String str23 = null;
+  |  2181:             F f32 = new F("HvacActorMethodGoogleAssistantScheduledRoutine", 22, 22L, str22, str23, 6, null);
+  |  2182:             f95948A = f32;
+  |  2183:             F f33 = new F("UnknownValue", 23, -1L, str23, null, 6, null);
+  |  2184:             f95949B = f33;
+  |  2185:             F[] fArr = {f10, f11, f12, f13, f14, f15, f16, f17, f18, f19, f20, f21, f22, f23, f24, f25, f26, f27, f28, f29, f30, f31, f32, f33};
+  |  2186:             f95952E = fArr;
+  |  2187:             f95953F = p452sk.a.a(fArr);
+  |  2188:             f95954d = new b(null);
+  |  2189:             f95950C = new C10950q(values());
+  |  2190:             f95951D = new a();
+  |  2191:         }
+
+
+DARK PATTERNS (2 types detected):
+  [Exit Interception] DETECTED
+    sources/p168h/v.java:64
+    matched: onBackPressed();
+    }
+
+    @Override // android.app.Dialog
+  |    63:     public static final void d(v vVar) {
+  |>    64:         super.onBackPressed();
+  |    65:     }
+
+    sources/Sh/a.java:62
+    matched: Are you sure
+  |    60:     static void k(a aVar, Zg.d dVar, String... strArr) {
+  |    61:         if (aVar == null) {
+  |>    62:             dVar.reject("E_NO_PERMISSIONS", "Permissions module is null. Are you sure all the installed Expo modules are properly linked?");
+  |    63:         } else {
+  |    64:             aVar.d(dVar, strArr);
+  |    65:         }
+  |    66:     }
+
+    sources/Ai/K.java:9
+    matched: Are you sure
+  |     8:     public K() {
+  |>     9:         super("Permissions module is null. Are you sure all the installed Expo modules are properly linked?", null, 2, null);
+  |    10:     }
+
+    sources/Oh/t.java:11
+    matched: Are you sure
+  |    10:     public t(String moduleName) {
+  |>    11:         super("Module '" + moduleName + "' not found. Are you sure all modules are linked correctly?", null, 2, null);
+  |    12:         Intrinsics.checkNotNullParameter(moduleName, "moduleName");
+  |    13:     }
+
+    sources/com/facebook/react/views/modal/d.java:564
+    matched: OnBackPressedDispatcher().o(vVar, new e(function0));
+        vVar.setOnKeyListener(new Dialog
+  |   560:             public final Object invoke() {
+  |   561:                 return d.f(this.f53086a, vVar);
+  |   562:             }
+
+  [Forced Continuity] DETECTED
+    sources/p438s6/C10022a1.java:13
+    matched: subscriptionProductReplacementParams_ = C10028b2.f92290e;
+
+    static {
+        C10022a1 c10022a1 = new C10022a1();
+        DEFAULT
+  |>    13:     private H2 subscriptionProductReplacementParams_ = C10028b2.f92290e;
+  |    14: 
+  |    15:     static {
+  |    16:         C10022a1 c10022a1 = new C10022a1();
+  |    17:         DEFAULT_INSTANCE = c10022a1;
+  |    18:         q4.h(C10022a1.class, c10022a1);
+  |    19:     }
+
+    sources/p438s6/AbstractC10042e1.java:61
+    matched: Subscriptions", true
+  |    48:     public static Bundle d(String str, String str2, ArrayList arrayList, String str3, C10105r0 c10105r0, long j10) {
+  |    49:         Bundle bundleA = a(new Bundle(), str, str2, j10);
+  |    50:         bundleA.putBoolean("enablePendingPurchases", true);
+  |    51:         bundleA.putString("SKU_DETAILS_RESPONSE_FORMAT", "PRODUCT_DETAILS");
+  |    52:         bundleA.putStringArrayList("PRODUCT_TYPES_TO_RETURN_MULTIPLE_OFFERS", new ArrayList<>(K.q("subs", "inapp")));
+  |    53:         bundleA.putStringArrayList("PRODUCT_TYPES_TO_RETURN_PREORDER_OFFERS", new ArrayList<>(K.q("inapp")));
+  |    54:         bundleA.putStringArrayList("PRODUCT_TYPES_TO_RETURN_RENT_OFFERS", new ArrayList<>(K.q("inapp")));
+  |    55:         bundleA.putStringArrayList("PRODUCT_TYPES_TO_RETURN_AUTOPAY_OFFERS", new ArrayList<>(K.q("inapp")));
+  |    56:         bundleA.putBoolean("SHOULD_RETURN_UNFETCHED_PRODUCTS", true);
+  |    57:         if (str3 != null) {
+  |    58:             bundleA.putString("SKU_PACKAGE_NAME", str3);
+  |    59:         }
+  |    60:         if (c10105r0.f92606a) {
+  |>    61:             bundleA.putBoolean("enablePendingPurchaseForSubscriptions", true);
+  |    62:         }
+  |    63:         ArrayList<String> arrayList2 = new ArrayList<>();
+  |    64:         ArrayList<String> arrayList3 = new ArrayList<>();
+  |    65:         ArrayList<String> arrayList4 = new ArrayList<>();
+  |    66:         Iterator it = arrayList.iterator();
+  |    67:         boolean z10 = false;
+  |    68:         boolean z11 = false;
+  |    69:         while (it.hasNext()) {
+  |    70:             C.b bVar = (C.b) it.next();
+  |    71:             bVar.getClass();
+  |    72:             arrayList2.add(null);
+  |    73:             z10 |= !TextUtils.isEmpty(null);
+  |    74:             arrayList4.add(bVar.c());
+  |    75:             z11 |= !TextUtils.isEmpty(bVar.c());
+  |    76:             if (bVar.b().equals("first_party")) {
+  |    77:                 AbstractC10116t1.a(null, "Serialized DocId is required for constructing ExtraParams to query ProductDetails for all first party products.");
+  |    78:                 throw null;
+  |    79:             }
+  |    80:         }
+  |    81:         if (z10) {
+  |    82:             bundleA.putStringArrayList("SKU_OFFER_ID_TOKEN_LIST", arrayList2);
+  |    83:         }
+  |    84:         if (!arrayList3.isEmpty()) {
+  |    85:             bundleA.putStringArrayList("SKU_SERIALIZED_DOCID_LIST", arrayList3);
+  |    86:         }
+  |    87:         if (!TextUtils.isEmpty(null)) {
+  |    88:             bundleA.putString("accountName", null);
+  |    89:         }
+  |    90:         if (z11) {
+  |    91:             bundleA.putStringArrayList("SKU_DYNAMIC_PRODUCT_TOKEN_LIST", arrayList4);
+  |    92:         }
+  |    93:         return bundleA;
+  |    94:     }
+
+    sources/p039be/C5660x.java:16
+    matched: subscriptionChangeType, "subscriptionChangeType");
+        this.f47647a = subscriptionChangeType;
+    }
+
+    public final EnumC5657u a() {
+        ret
+  |    14:     public C5660x(EnumC5657u subscriptionChangeType) {
+  |    15:         super(null);
+  |>    16:         Intrinsics.checkNotNullParameter(subscriptionChangeType, "subscriptionChangeType");
+  |    17:         this.f47647a = subscriptionChangeType;
+  |    18:     }
+
+    sources/p039be/C5656t.java:60
+    matched: SubscriptionParams(");
+                sb2.append(strJoinToString$default
+  |    54:         List list = this.f47638b;
+  |    55:         if (list.isEmpty()) {
+  |    56:             O o10 = this.f47637a;
+  |    57:             if (o10.a().isEmpty()) {
+  |    58:                 String strJoinToString$default = CollectionsKt.joinToString$default(o10.b(), ",", null, null, 0, null, null, 62, null);
+  |    59:                 StringBuilder sb2 = new StringBuilder(String.valueOf(strJoinToString$default).length() + 20);
+  |>    60:                 sb2.append("SubscriptionParams(");
+  |    61:                 sb2.append(strJoinToString$default);
+  |    62:                 sb2.append(')');
+  |    63:                 return sb2.toString();
+  |    64:             }
+  |    65:         }
+
+    sources/p039be/AbstractC5655s.java:257
+    matched: subscriptionParamList) {
+        Intrinsics.checkNotNullParameter(s10, "<this>");
+        Intrinsics.checkNotNullParameter(subscriptionParamList, "sub
+  |>   257:     public static final InterfaceC4737g j(S s10, List subscriptionParamList) {
+  |   258:         Intrinsics.checkNotNullParameter(s10, "<this>");
+  |   259:         Intrinsics.checkNotNullParameter(subscriptionParamList, "subscriptionParamList");
+  |   260:         List list = subscriptionParamList;
+  |   261:         ArrayList arrayList = new ArrayList(CollectionsKt.collectionSizeOrDefault(list, 10));
+  |   262:         Iterator it = list.iterator();
+  |   263:         while (it.hasNext()) {
+  |   264:             arrayList.add(o(s10, (C5656t) it.next()));
+  |   265:         }
+  |   266:         return AbstractC4739i.m(new C5648k(new C5646i(r.f(AbstractC4739i.r(AbstractC4739i.O(AbstractC4739i.H(arrayList), new X(subscriptionParamList.size(), P.l()), new C5649l(null)), 1), 0L, new C5650m(null), 1, null))));
+  |   267:     }
+
+
+RETARGETING PATTERNS:
+  [Uninstall Tracking] DETECTED
+    sources/expo/modules/notifications/service/NotificationsService.java:93
+    matched: MY_PACKAGE_REPLACED
+  |>    93:     private static final List<String> SETUP_ACTIONS = CollectionsKt.listOf((Object[]) new String[]{"android.intent.action.BOOT_COMPLETED", "android.intent.action.REBOOT", "android.intent.action.MY_PACKAGE_REPLACED", "android.intent.action.QUICKBOOT_POWERON", "com.htc.intent.action.QUICKBOOT_POWERON"});
+
+  [Re-engagement / Dormant User] DETECTED
+    sources/com/swmansion/rnscreens/ScreenStackFragment.java:34
+    matched: lastActive
+  |    31: 
+  |    32: /* JADX INFO: compiled from: r8-map-id-074d6011995d4570dfcd63ebde7bfe24dbe3aa7236ed12385bd6626b5fff54b3 */
+  |    33: /* JADX INFO: loaded from: classes5.dex */
+  |>    34: @Metadata(d1 = {"\u0000ð\u0001\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0010\b\n\u0002\b\u0003\n\u0002\u0010\u000b\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u000b\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\n\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0006\n\u0002\u0018\u0002\n\u0002\b\b\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0015\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0003\n\u0002\u0018\u0002\n\u0002\b\u0006\u0018\u0000 ¨\u00012\u00020\u00012\u00020\u0002:\u0002©\u0001B\u0011\b\u0017\u0012\u0006\u0010\u0004\u001a\u00020\u0003¢\u0006\u0004\b\u0005\u0010\u0006B\t\b\u0016¢\u0006\u0004\b\u0005\u0010\u0007J\u000f\u0010\t\u001a\u00020\bH\u0002¢\u0006\u0004\b\t\u0010\u0007J\u000f\u0010\u000b\u001a\u00020\nH\u0002¢\u0006\u0004\b\u000b\u0010\fJ\u000f\u0010\r\u001a\u00020\nH\u0002¢\u0006\u0004\b\r\u0010\fJ\u0015\u0010\u000f\u001a\b\u0012\u0004\u0012\u00020\u00030\u000eH\u0002¢\u0006\u0004\b\u000f\u0010\u0010J\u0019\u0010\u0013\u001a\u0004\u0018\u00010\u00122\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0004\b\u0013\u0010\u0014J\u0017\u0010\u0015\u001a\u00020\b2\u0006\u0010\u0011\u001a\u00020\u0003H\u0002¢\u0006\u0004\b\u0015\u0010\u0006J\u000f\u0010\u0017\u001a\u00020\u0016H\u0002¢\u0006\u0004\b\u0017\u0010\u0018J\u0017\u0010\u001b\u001a\u00020\b2\u0006\u0010\u001a\u001a\u00020\u0019H\u0002¢\u0006\u0004\b\u001b\u0010\u001cJ\u0011\u0010\u001e\u001a\u0004\u0018\u00010\u001dH\u0002¢\u0006\u0004\b\u001e\u0010\u001fJ\u0017\u0010\"\u001a\u00020\b2\u0006\u0010!\u001a\u00020 H\u0002¢\u0006\u0004\b\"\u0010#J\u000f\u0010$\u001a\u00020\bH\u0002¢\u0006\u0004\b$\u0010\u0007J\u0017\u0010'\u001a\u00020\b2\u0006\u0010&\u001a\u00020%H\u0002¢\u0006\u0004\b'\u0010(J\u0019\u0010+\u001a\u00020*2\b\b\u0002\u0010)\u001a\u00020\u0016H\u0002¢\u0006\u0004\b+\u0010,J\u000f\u0010.\u001a\u00020-H\u0002¢\u0006\u0004\b.\u0010/J\u000f\u00100\u001a\u00020\u0016H\u0016¢\u0006\u0004\b0\u0010\u0018J\u000f\u00101\u001a\u00020\bH\u0016¢\u0006\u0004\b1\u0010\u0007J\u0017\u00104\u001a\u00020\b2\u0006\u00103\u001a\u000202H\u0016¢\u0006\u0004\b4\u00105J\u0017\u00107\u001a\u00020\b2\u0006\u00106\u001a\u00020\u0016H\u0016¢\u0006\u0004\b7\u00108J\u0017\u0010:\u001a\u00020\b2\u0006\u00109\u001a\u00020\u0016H\u0016¢\u0006\u0004\b:\u00108J\u000f\u0010;\u001a\u00020\bH\u0016¢\u0006\u0004\b;\u0010\u0007J\u000f\u0010<\u001a\u00020\bH\u0016¢\u0006\u0004\b<\u0010\u0007J\u000f\u0010=\u001a\u00020\bH\u0000¢\u0006\u0004\b=\u0010\u0007J\u0019\u0010@\u001a\u00020\b2\b\u0010?\u001a\u0004\u0018\u00010>H\u0016¢\u0006\u0004\b@\u0010AJ+\u0010F\u001a\u00020\u001d2\u0006\u0010C\u001a\u00020B2\b\u0010E\u001a\u0004\u0018\u00010D2\b\u0010?\u001a\u0004\u0018\u00010>H\u0016¢\u0006\u0004\bF\u0010GJ!\u0010I\u001a\u00020\b2\u0006\u0010H\u001a\u00020\u001d2\b\u0010?\u001a\u0004\u0018\u00010>H\u0016¢\u0006\u0004\bI\u0010JJ\u000f\u0010K\u001a\u00020\bH\u0016¢\u0006\u0004\bK\u0010\u0007J)\u0010P\u001a\u0004\u0018\u00010O2\u0006\u0010L\u001a\u00020\u00122\u0006\u0010M\u001a\u00020\u00162\u0006\u0010N\u001a\u00020\u0012H\u0016¢\u0006\u0004\bP\u0010QJ)\u0010R\u001a\u0004\u0018\u00010\n2\u0006\u0010L\u001a\u00020\u00122\u0006\u0010M\u001a\u00020\u00162\u0006\u0010N\u001a\u00020\u0012H\u0016¢\u0006\u0004\bR\u0010SJ\u000f\u0010T\u001a\u00020\bH\u0016¢\u0006\u0004\bT\u0010\u0007J\u000f\u0010U\u001a\u00020\bH\u0016¢\u0006\u0004\bU\u0010\u0007J\u0017\u0010V\u001a\u00020\b2\u0006\u0010\u001a\u001a\u00020\u0019H\u0016¢\u0006\u0004\bV\u0010\u001cJ\u001f\u0010X\u001a\u00020\b2\u0006\u0010\u001a\u001a\u00020\u00192\u0006\u0010C\u001a\u00020WH\u0016¢\u0006\u0004\bX\u0010YJ\u000f\u0010Z\u001a\u00020\u0016H\u0016¢\u0006\u0004\bZ\u0010\u0018J\u000f\u0010[\u001a\u00020\bH\u0016¢\u0006\u0004\b[\u0010\u0007J\u000f\u0010]\u001a\u00020\\H\u0000¢\u0006\u0004\b]\u0010^R\u0018\u0010a\u001a\u0004\u0018\u00010_8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\b;\u0010`R\u0018\u00103\u001a\u0004\u0018\u00010b8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\bc\u0010dR\u0016\u0010f\u001a\u00020\u00168\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\be\u0010[R\u0016\u0010h\u001a\u00020\u00168\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\bg\u0010[R\u0018\u0010l\u001a\u0004\u0018\u00010i8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\bj\u0010kR\u0016\u0010!\u001a\u00020 8\u0002@\u0002X\u0082.¢\u0006\u0006\n\u0004\bm\u0010nR\u0018\u0010q\u001a\u0004\u0018\u00010\u001d8\u0002@\u0002X\u0082\u000e¢\u0006\u0006\n\u0004\bo\u0010pR$\u0010y\u001a\u0004\u0018\u00010r8\u0006@\u0006X\u0086\u000e¢\u0006\u0012\n\u0004\bs\u0010t\u001a\u0004\bu\u0010v\"\u0004\bw\u0010xR2\u0010\u0081\u0001\u001a\u0010\u0012\u0004\u0012\u00020r\u0012\u0004\u0012\u00020\b\u0018\u00010z8\u0006@\u0006X\u0086\u000e¢\u0006\u0013\n\u0004\b{\u0010|\u001a\u0004\b}\u0010~\"\u0005\b\u007f\u0010\u0080\u0001R\u001a\u0010\u0085\u0001\u001a\u00030\u0082\u00018\u0002@\u0002X\u0082.¢\u0006\b\n\u0006\b\u0083\u0001\u0010\u0084\u0001R\u001b\u0010\u0088\u0001\u001a\u0004\u0018\u00010*8\u0002@\u0002X\u0082\u000e¢\u0006\b\n\u0006\b\u0086\u0001\u0010\u0087\u0001R*\u0010\u008e\u0001\u001a\u0004\u0018\u00010-8\u0000@\u0000X\u0080\u000e¢\u0006\u0017\n\u0006\b\u0089\u0001\u0010\u008a\u0001\u001a\u0005\b\u008b\u0001\u0010/\"\u0006\b\u008c\u0001\u0010\u008d\u0001R*\u0010\u0094\u0001\u001a\u0004\u0018\u00010\\8\u0000@\u0000X\u0080\u000e¢\u0006\u0017\n\u0006\b\u008f\u0001\u0010\u0090\u0001\u001a\u0005\b\u0091\u0001\u0010^\"\u0006\b\u0092\u0001\u0010\u0093\u0001R\u001b\u0010\u0097\u0001\u001a\u0004\u0018\u00010%8\u0002@\u0002X\u0082\u000e¢\u0006\b\n\u0006\b\u0095\u0001\u0010\u0096\u0001R\u001c\u0010\u009b\u0001\u001a\u0005\u0018\u00010\u0098\u00018\u0002@\u0002X\u0082\u000e¢\u0006\b\n\u0006\b\u0099\u0001\u0010\u009a\u0001R\u001c\u0010\u009f\u0001\u001a\u0005\u0018\u00010\u009c\u00018\u0002@\u0002X\u0082\u000e¢\u0006\b\n\u0006\b\u009d\u0001\u0010\u009e\u0001R\u001c\u0010£\u0001\u001a\u0005\u0018\u00010 \u00018\u0002@\u0002X\u0082\u000e¢\u0006\b\n\u0006\b¡\u0001\u0010¢\u0001R\u0018\u0010§\u0001\u001a\u00030¤\u00018BX\u0082\u0004¢\u0006\b\u001a\u0006\b¥\u0001\u0010¦\u0001¨\u0006ª\u0001"}, d2 = {"Lcom/swmansion/rnscreens/ScreenStackFragment;", "Lcom/swmansion/rnscreens/ScreenFragment;", "Lcom/swmansion/rnscreens/T;", "Lcom/swmansion/rnscreens/u;", "screenView", "<init>", "(Lcom/swmansion/rnscreens/u;)V", "()V", "", "g0", "Landroid/animation/Animator;", "W", "()Landroid/animation/Animator;", "X", "Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", "V", "()Lcom/google/android/material/bottomsheet/BottomSheetBehavior;", Event.EVENT_TYPE_SCREEN, "", "n0", "(Lcom/swmansion/rnscreens/u;)Ljava/lang/Integer;", "T", "", "s0", "()Z", "Landroid/view/Menu;", "menu", "t0", "(Landroid/view/Menu;)V", "Landroid/view/View;", "b0", "()Landroid/view/View;", "LGe/b;", "sheetTransitionCoordinator", "P", "(LGe/b;)V", "Y", "Landroidx/core/view/k0;", "insetsCompat", "f0", "(Landroidx/core/view/k0;)V", "forceCreation", "LGe/g;", "k0", "(Z)LGe/g;", "LGe/r;", "m0", "()LGe/r;", "b", "i0", "Lcom/swmansion/rnscreens/d;", "toolbar", "p0", "(Lcom/swmansion/rnscreens/d;)V", "hidden", "q0", "(Z)V", "translucent", "r0", "i", "H", "a0", "Landroid/os/Bundle;", "savedInstanceState", "onCreate", "(Landroid/os/Bundle;)V", "Landroid/view/LayoutInflater;", "inflater", "Landroid/view/ViewGroup;", "container", "onCreateView", "(Landroid/view/LayoutInflater;Landroid/view/ViewGroup;Landroid/os/Bundle;)Landroid/view/View;", "view", "onViewCreated", "(Landroid/view/View;Landroid/os/Bundle;)V", "onDestroyView", "transit", "enter", "nextAnim", "Landroid/view/animation/Animation;", "onCreateAnimation", "(IZI)Landroid/view/animation/Animation;", "onCreateAnimator", "(IZI)Landroid/animation/Animator;", "onStart", "onStop", "onPrepareOptionsMenu", "Landroid/view/MenuInflater;", "onCreateOptionsMenu", "(Landroid/view/Menu;Landroid/view/MenuInflater;)V", "U", "Z", "LGe/c;", "j0", "()LGe/c;", "Lcom/google/android/material/appbar/AppBarLayout;", "Lcom/google/android/material/appbar/AppBarLayout;", "appBarLayout", "Landroidx/appcompat/widget/Toolbar;", "j", "Landroidx/appcompat/widget/Toolbar;", "k", "isToolbarShadowHidden", "l", "isToolbarTranslucent", "Lcom/swmansion/rnscreens/V;", "m", "Lcom/swmansion/rnscreens/V;", "lastActiveHeaderConfig", "n", "LGe/b;", "o", "Landroid/view/View;", "lastFocusedChild", "Lcom/swmansion/rnscreens/c;", "p", "Lcom/swmansion/rnscreens/c;", "d0", "()Lcom/swmansion/rnscreens/c;", "setSearchView", "(Lcom/swmansion/rnscreens/c;)V", "searchView", "Lkotlin/Function1;", "q", "Lkotlin/jvm/functions/Function1;", "getOnSearchViewCreate", "()Lkotlin/jvm/functions/Function1;", "o0", "(Lkotlin/jvm/functions/Function1;)V", "onSearchViewCreate", "LYe/e;", "r", "LYe/e;", "coordinatorLayout", "s", "LGe/g;", "dimmingDelegate", "t", "LGe/r;", "e0", "setSheetDelegate$react_native_screens_release", "(LGe/r;)V", "sheetDelegate", "u", "LGe/c;", "getBottomSheetWindowInsetListenerChain$react_native_screens_release", "setBottomSheetWindowInsetListenerChain$react_native_screens_release", "(LGe/c;)V", "bottomSheetWindowInsetListenerChain", "v", "Landroidx/core/view/k0;", "lastInsetsCompat", "Lcom/swmansion/rnscreens/w;", "w", "Lcom/swmansion/rnscreens/w;", "containerWithSheetListeners", "Landroid/view/View$OnLayoutChangeListener;", "x", "Landroid/view/View$OnLayoutChangeListener;", "containerOnLayoutChangeListener", "Landroid/view/View$OnApplyWindowInsetsListener;", "y", "Landroid/view/View$OnApplyWindowInsetsListener;", "containerOnApplyWindowInsetsListener", "Lcom/swmansion/rnscreens/N;", "c0", "()Lcom/swmansion/rnscreens/N;", "screenStack", "z", "a", "react-native-screens_release"}, k = 1, mv = {2, 1, 0}, xi = 48)
+  |    35: public final class ScreenStackFragment extends ScreenFragment implements T {
+  |    36: 
+  |    37:     /* JADX INFO: renamed from: i, reason: collision with root package name and from kotlin metadata */
+
+    sources/com/appsflyer/share/AFInAppEventType.java:26
+    matched: RE_ENGAGE
+  |     5: public interface AFInAppEventType {
+  |     6:     public static final String ACHIEVEMENT_UNLOCKED = "af_achievement_unlocked";
+  |     7:     public static final String ADD_PAYMENT_INFO = "af_add_payment_info";
+  |     8:     public static final String ADD_TO_CART = "af_add_to_cart";
+  |     9:     public static final String ADD_TO_WISH_LIST = "af_add_to_wishlist";
+  |    10:     public static final String AD_CLICK = "af_ad_click";
+  |    11:     public static final String AD_VIEW = "af_ad_view";
+  |    12:     public static final String COMPLETE_REGISTRATION = "af_complete_registration";
+  |    13:     public static final String CONTENT_VIEW = "af_content_view";
+  |    14:     public static final String CUSTOMER_SEGMENT = "af_customer_segment";
+  |    15:     public static final String INITIATED_CHECKOUT = "af_initiated_checkout";
+  |    16:     public static final String INVITE = "af_invite";
+  |    17:     public static final String LEVEL_ACHIEVED = "af_level_achieved";
+  |    18:     public static final String LIST_VIEW = "af_list_view";
+  |    19:     public static final String LOCATION_CHANGED = "af_location_changed";
+  |    20:     public static final String LOCATION_COORDINATES = "af_location_coordinates";
+  |    21:     public static final String LOGIN = "af_login";
+  |    22:     public static final String OPENED_FROM_PUSH_NOTIFICATION = "af_opened_from_push_notification";
+  |    23:     public static final String ORDER_ID = "af_order_id";
+  |    24:     public static final String PURCHASE = "af_purchase";
+  |    25:     public static final String RATE = "af_rate";
+  |>    26:     public static final String RE_ENGAGE = "af_re_engage";
+  |    27:     public static final String SEARCH = "af_search";
+  |    28:     public static final String SHARE = "af_share";
+  |    29:     public static final String SPENT_CREDIT = "af_spent_credits";
+  |    30:     public static final String START_TRIAL = "af_start_trial";
+  |    31:     public static final String SUBSCRIBE = "af_subscribe";
+  |    32:     public static final String TRAVEL_BOOKING = "af_travel_booking";
+  |    33:     public static final String TUTORIAL_COMPLETION = "af_tutorial_completion";
+  |    34:     public static final String UPDATE = "af_update";
+  |    35: }
+
+  [Location-triggered Notifications] DETECTED
+    sources/expo/modules/location/records/Region.java:236
+    matched: GeofencingRegionState geofencingRegionState) {
+        Intrinsics.checkNotNullParameter(geofencingRegionState, "<set-?>");
+        this.state = geofen
+  |>   236:     public final void setState(GeofencingRegionState geofencingRegionState) {
+  |   237:         Intrinsics.checkNotNullParameter(geofencingRegionState, "<set-?>");
+  |   238:         this.state = geofencingRegionState;
+  |   239:     }
+
+    sources/expo/modules/location/taskConsumers/GeofencingTaskConsumer.java:18
+    matched: GeofencingRegionState;
+import expo.modules.notifications.service.Notification
+  |    15: import android.util.Log;
+  |    16: import expo.modules.interfaces.taskManager.c;
+  |    17: import expo.modules.interfaces.taskManager.e;
+  |>    18: import expo.modules.location.records.GeofencingRegionState;
+  |    19: import expo.modules.notifications.service.NotificationsService;
+  |    20: import java.util.ArrayList;
+  |    21: import java.util.HashMap;
+
+    sources/bo/app/j8.java:941
+    matched: Geofence refresh on session created event due to configuration.";
+    }
+
+    public static final String g() {
+        return "Session start event for 
+  |   940:     public static final String f() {
+  |>   941:         return "Not automatically requesting Braze Geofence refresh on session created event due to configuration.";
+  |   942:     }
+
+    sources/bo/app/r1.java:67
+    matched: GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_device_in_app_message_accessibility_exclusive_mode_enabled"),
+    /* JADX INFO: Fake field, exist 
+  |    18: public final class r1 {
+  |    19:     /* JADX INFO: Fake field, exist only in values array */
+  |    20:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_ephemeral_events_enabled"),
+  |    21:     /* JADX INFO: Fake field, exist only in values array */
+  |    22:     EPHEMERAL_EVENTS_KEYS("com_braze_ephemeral_events_keys"),
+  |    23:     /* JADX INFO: Fake field, exist only in values array */
+  |    24:     EF3("com_braze_api_key"),
+  |    25:     /* JADX INFO: Fake field, exist only in values array */
+  |    26:     SERVER_TARGET_KEY("com_braze_server_target"),
+  |    27:     /* JADX INFO: Fake field, exist only in values array */
+  |    28:     ADM_MESSAGING_REGISTRATION_ENABLED_KEY("com_braze_push_adm_messaging_registration_enabled"),
+  |    29:     /* JADX INFO: Fake field, exist only in values array */
+  |    30:     SMALL_NOTIFICATION_ICON_KEY("com_braze_push_small_notification_icon"),
+  |    31:     /* JADX INFO: Fake field, exist only in values array */
+  |    32:     LARGE_NOTIFICATION_ICON_KEY("com_braze_push_large_notification_icon"),
+  |    33:     /* JADX INFO: Fake field, exist only in values array */
+  |    34:     SESSION_TIMEOUT_KEY("com_braze_session_timeout"),
+  |    35:     /* JADX INFO: Fake field, exist only in values array */
+  |    36:     AUTOMATIC_LOCATION_COLLECTION_KEY("com_braze_enable_location_collection"),
+  |    37:     /* JADX INFO: Fake field, exist only in values array */
+  |    38:     DEFAULT_NOTIFICATION_ACCENT_COLOR_KEY("com_braze_default_notification_accent_color"),
+  |    39:     /* JADX INFO: Fake field, exist only in values array */
+  |    40:     TRIGGER_ACTION_MINIMUM_TIME_INTERVAL_KEY_SECONDS("com_braze_trigger_action_minimum_time_interval_seconds"),
+  |    41:     /* JADX INFO: Fake field, exist only in values array */
+  |    42:     HANDLE_PUSH_DEEP_LINKS_AUTOMATICALLY("com_braze_handle_push_deep_links_automatically"),
+  |    43:     /* JADX INFO: Fake field, exist only in values array */
+  |    44:     SDK_FLAVOR("com_braze_sdk_flavor"),
+  |    45:     /* JADX INFO: Fake field, exist only in values array */
+  |    46:     CUSTOM_ENDPOINT("com_braze_custom_endpoint"),
+  |    47:     /* JADX INFO: Fake field, exist only in values array */
+  |    48:     DEFAULT_NOTIFICATION_CHANNEL_NAME("com_braze_default_notification_channel_name"),
+  |    49:     /* JADX INFO: Fake field, exist only in values array */
+  |    50:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_default_notification_channel_description"),
+  |    51:     /* JADX INFO: Fake field, exist only in values array */
+  |    52:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_push_deep_link_back_stack_activity_enabled"),
+  |    53:     /* JADX INFO: Fake field, exist only in values array */
+  |    54:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_push_deep_link_back_stack_activity_class_name"),
+  |    55:     /* JADX INFO: Fake field, exist only in values array */
+  |    56:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_session_start_based_timeout_enabled"),
+  |    57:     /* JADX INFO: Fake field, exist only in values array */
+  |    58:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_firebase_cloud_messaging_registration_enabled"),
+  |    59:     /* JADX INFO: Fake field, exist only in values array */
+  |    60:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_firebase_cloud_messaging_sender_id"),
+  |    61:     /* JADX INFO: Fake field, exist only in values array */
+  |    62:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_content_cards_unread_visual_indicator_enabled"),
+  |    63:     /* JADX INFO: Fake field, exist only in values array */
+  |    64:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_device_object_whitelisting_enabled"),
+  |    65:     DEVICE_OBJECT_ALLOWLIST_VALUE("com_braze_device_object_whitelist"),
+  |    66:     /* JADX INFO: Fake field, exist only in values array */
+  |>    67:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_device_in_app_message_accessibility_exclusive_mode_enabled"),
+  |    68:     /* JADX INFO: Fake field, exist only in values array */
+  |    69:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_push_wake_screen_for_notification_enabled"),
+  |    70:     /* JADX INFO: Fake field, exist only in values array */
+  |    71:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_push_notification_html_rendering_enabled"),
+  |    72:     /* JADX INFO: Fake field, exist only in values array */
+  |    73:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_does_push_story_dismiss_on_click"),
+  |    74:     /* JADX INFO: Fake field, exist only in values array */
+  |    75:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_geofences_enabled"),
+  |    76:     /* JADX INFO: Fake field, exist only in values array */
+  |    77:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_in_app_message_push_test_eager_display_enabled"),
+  |    78:     /* JADX INFO: Fake field, exist only in values array */
+  |    79:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_logger_initial_log_level"),
+  |    80:     /* JADX INFO: Fake field, exist only in values array */
+  |    81:     CUSTOM_HTML_WEBVIEW_ACTIVITY_CLASS_NAME_KEY("com_braze_custom_html_webview_activity_class_name"),
+  |    82:     /* JADX INFO: Fake field, exist only in values array */
+  |    83:     GEOFENCES_AUTOMATIC_REQUESTS_ENABLED_KEY("com_braze_automatic_geofence_requests_enabled"),
+  |    84:     CUSTOM_LOCATION_PROVIDERS_LIST_KEY("com_braze_custom_location_providers_list"),
+  |    85:     /* JADX INFO: Fake field, exist only in values array */
+  |    86:     IN_APP_MESSAGE_WEBVIEW_CLIENT_MAX_ONPAGEFINISHED_WAIT_KEY("com_braze_in_app_message_webview_client_max_onpagefinished_wait_ms"),
+  |    87:     /* JADX INFO: Fake field, exist only in values array */
+  |    88:     FIREBASE_MESSAGING_SERVICE_AUTOMATICALLY_REGISTER_ON_NEW_TOKEN_KEY("com_braze_firebase_messaging_service_automatically_register_on_new_token"),
+  |    89:     /* JADX INFO: Fake field, exist only in values array */
+  |    90:     SDK_AUTH_ENABLED("com_braze_sdk_authentication_enabled"),
+  |    91:     /* JADX INFO: Fake field, exist only in values array */
+  |    92:     REQUIRE_TOUCH_MODE_FOR_HTML_IAMS_KEY("com_braze_require_touch_mode_for_html_in_app_messages"),
+  |    93:     /* JADX INFO: Fake field, exist only in values array */
+  |    94:     DATA_SYNC_BAD_NETWORK_INTERVAL_KEY("com_braze_data_flush_interval_bad_network"),
+  |    95:     /* JADX INFO: Fake field, exist only in values array */
+  |    96:     DATA_SYNC_GOOD_NETWORK_INTERVAL_KEY("com_braze_data_flush_interval_good_network"),
+  |    97:     /* JADX INFO: Fake field, exist only in values array */
+  |    98:     DATA_SYNC_GREAT_NETWORK_INTERVAL_KEY("com_braze_data_flush_interval_great_network"),
+  |    99:     /* JADX INFO: Fake field, exist only in values array */
+  |   100:     FALLBACK_FCM_SERVICE_ENABLED("com_braze_fallback_firebase_cloud_messaging_service_enabled"),
+  |   101:     /* JADX INFO: Fake field, exist only in values array */
+  |   102:     FALLBACK_FCM_SERVICE_CLASSPATH("com_braze_fallback_firebase_cloud_messaging_service_classpath"),
+  |   103:     /* JADX INFO: Fake field, exist only in values array */
+  |   104:     OPTIN_WHEN_PUSH_AUTHORIZED("com_braze_optin_when_push_authorized"),
+  |   105:     /* JADX INFO: Fake field, exist only in values array */
+  |   106:     PERSIST_IAM_WEBVIEW_WHEN_BACKGROUNDING_APP("com_braze_persist_webview_when_backgrounding_app"),
+  |   107:     /* JADX INFO: Fake field, exist only in values array */
+  |   108:     SDK_METADATA_INTERNAL_KEY("com_braze_internal_sdk_metadata"),
+  |   109:     /* JADX INFO: Fake field, exist only in values array */
+  |   110:     SDK_METADATA_PUBLIC_KEY("com_braze_sdk_metadata"),
+  |   111:     /* JADX INFO: Fake field, exist only in values array */
+  |   112:     HTML_IN_APP_MESSAGE_APPLY_WINDOW_INSETS("com_braze_html_in_app_message_apply_insets"),
+  |   113:     /* JADX INFO: Fake field, exist only in values array */
+  |   114:     HTML_IN_APP_MESSAGE_ENABLE_HTML_LINK_TARGET("com_braze_html_in_app_message_enable_html_link_target"),
+  |   115:     /* JADX INFO: Fake field, exist only in values array */
+  |   116:     USE_WINDOW_FLAG_SECURE_IN_ACTIVITIES("com_braze_use_activity_window_flag_secure"),
+  |   117:     /* JADX INFO: Fake field, exist only in values array */
+  |   118:     ENABLE_DELAYED_INITIALIZATION("com_braze_enable_delayed_initialization"),
+  |   119:     /* JADX INFO: Fake field, exist only in values array */
+  |   120:     DELAYED_INITIALIZATION_ANALYTICS_BEHAVIOR("com_braze_delayed_initialization_analytics_behavior"),
+  |   121:     /* JADX INFO: Fake field, exist only in values array */
+  |   122:     IN_APP_MESSAGE_ADD_STATUS_BAR_PADDING_KEY("com_braze_in_app_message_add_status_bar_padding");
+  |   123: 
+  |   124: 
+  |   125:     /* JADX INFO: renamed from: a, reason: collision with root package name */
+  |   126:     public final String f48651a;
+  |   127: 
+  |   128:     static {
+  |   129:         p452sk.a.a(r1VarArr);
+  |   130:     }
+  |   131: 
+  |   132:     public r1(String str) {
+  |   133:         super(str, i);
+  |   134:         this.f48651a = str;
+  |   135:     }
+  |   136: 
+  |   137:     public static r1 valueOf(String str) {
+  |   138:         return (r1) Enum.valueOf(r1.class, str);
+  |   139:     }
+  |   140: 
+  |   141:     public static r1[] values() {
+  |   142:         return (r1[]) f48650d.clone();
+  |   143:     }
+  |   144: }
+
+    sources/Nb/C4094l.java:76
+    matched: GeofencingRequest[geofences=");
+        sb2.append(strValueOf);
+        sb2.append(", initialTrigger
+  |    71:     public String toString() {
+  |    72:         String strValueOf = String.valueOf(this.f23333a);
+  |    73:         int length = strValueOf.length();
+  |    74:         int i10 = this.f23334b;
+  |    75:         StringBuilder sb2 = new StringBuilder(length + 45 + String.valueOf(i10).length() + 1);
+  |>    76:         sb2.append("GeofencingRequest[geofences=");
+  |    77:         sb2.append(strValueOf);
+  |    78:         sb2.append(", initialTrigger=");
+  |    79:         sb2.append(i10);
+  |    80:         sb2.append("]");
+  |    81:         return sb2.toString();
+  |    82:     }
+
+
+PRICING PATTERNS:
+  [Surge / Dynamic Pricing] DETECTED
+    sources/p461t5/d.java:192
+    matched: RateMultiplier
+  |>   192:         String attributeValue2 = xmlPullParser.getAttributeValue("http://www.w3.org/ns/ttml#parameter", "frameRateMultiplier");
+  |   193:         if (attributeValue2 != null) {
+  |   194:             String[] strArrB1 = Y.B1(attributeValue2, " ");
+  |   195:             o.e(strArrB1.length == 2, "frameRateMultiplier doesn't have 2 parts");
+  |   196:             f10 = Integer.parseInt(strArrB1[0]) / Integer.parseInt(strArrB1[1]);
+  |   197:         } else {
+  |   198:             f10 = 1.0f;
+  |   199:         }
+
+  [Price Anchoring] DETECTED
+    sources/p586yd/C11268k0.java:6520
+    matched: Savings.d(), value.j());
+                xVar.c(X2.PreCoolingOrPreHeating.d(), value
+  |  6512:             public C10934a b(h0 value) {
+  |  6513:                 Intrinsics.checkNotNullParameter(value, "value");
+  |  6514:                 x xVar = new x(0L, 1, null);
+  |  6515:                 xVar.c(X2.DemandResponseEvent.d(), value.e());
+  |  6516:                 xVar.c(X2.OngoingHold.d(), value.g());
+  |  6517:                 xVar.c(X2.Schedule.d(), value.i());
+  |  6518:                 xVar.c(X2.Occupancy.d(), value.f());
+  |  6519:                 xVar.c(X2.VacationMode.d(), value.k());
+  |>  6520:                 xVar.c(X2.TimeOfUseCostSavings.d(), value.j());
+  |  6521:                 xVar.c(X2.PreCoolingOrPreHeating.d(), value.h());
+  |  6522:                 xVar.c(X2.ConflictingSuggestions.d(), value.d());
+  |  6523:                 return xVar;
+  |  6524:             }
+
+    sources/p184hf/C8036s.java:104
+    matched: DiscountOffer");
+        Pair pairA2 = w.a("currency", this.f69710a);
+        Pair pairA3 = w.a("discountAmount
+  |   103:     public final Map a() {
+  |>   104:         Pair pairA = w.a("__typename", "DiscountOffer");
+  |   105:         Pair pairA2 = w.a("currency", this.f69710a);
+  |   106:         Pair pairA3 = w.a("discountAmountMicrosAndroid", this.f69711b);
+  |   107:         Pair pairA4 = w.a("displayPrice", this.f69712c);
+  |   108:         Pair pairA5 = w.a("formattedDiscountAmountAndroid", this.f69713d);
+  |   109:         Pair pairA6 = w.a("fullPriceMicrosAndroid", this.f69714e);
+  |   110:         Pair pairA7 = w.a("id", this.f69715f);
+  |   111:         O o10 = this.f69716g;
+  |   112:         Pair pairA8 = w.a("limitedQuantityInfoAndroid", o10 != null ? o10.a() : null);
+  |   113:         Pair pairA9 = w.a("offerTagsAndroid", this.f69717h);
+  |   114:         Pair pairA10 = w.a("offerTokenAndroid", this.f69718i);
+  |   115:         Pair pairA11 = w.a("percentageDiscountAndroid", this.f69719j);
+  |   116:         S0 s10 = this.f69720k;
+  |   117:         Pair pairA12 = w.a("preorderDetailsAndroid", s10 != null ? s10.a() : null);
+  |   118:         Pair pairA13 = w.a("price", Double.valueOf(this.f69721l));
+  |   119:         Pair pairA14 = w.a("purchaseOptionIdAndroid", this.f69722m);
+  |   120:         C8030p1 c8030p1 = this.f69723n;
+  |   121:         Pair pairA15 = w.a("rentalDetailsAndroid", c8030p1 != null ? c8030p1.a() : null);
+  |   122:         Pair pairA16 = w.a("type", this.f69724o.d());
+  |   123:         Q1 q10 = this.f69725p;
+  |   124:         return P.p(pairA, pairA2, pairA3, pairA4, pairA5, pairA6, pairA7, pairA8, pairA9, pairA10, pairA11, pairA12, pairA13, pairA14, pairA15, pairA16, w.a("validTimeWindowAndroid", q10 != null ? q10.a() : null));
+  |   125:     }
+
+    sources/com/android/billingclient/api/v.java:166
+    matched: DiscountAmount");
+                    this.f49906b = jSONObject.optLong("discountAmount
+  |   163:                 private final String f49907c;
+  |   164: 
+  |   165:                 a(JSONObject jSONObject) {
+  |>   166:                     this.f49905a = jSONObject.optString("formattedDiscountAmount");
+  |   167:                     this.f49906b = jSONObject.optLong("discountAmountMicros");
+  |   168:                     this.f49907c = jSONObject.optString("discountAmountCurrencyCode");
+  |   169:                 }
+
+
+================================================================================
+END OF FINDINGS: ai.x.grok.bot
+================================================================================
