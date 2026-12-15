@@ -28,4 +28,4 @@ Muse,com.facebook.aura,1,1,1,1,1,1,1,1,1,1,1,1,1,1,0,14,22,19,41,0,0,0,55
 @string/APKTOOL_DUMMYVAL_0x7f1400d2,com.anthropic.claude,0,0,0,0,1,0,0,0,1,0,0,1,1,1,0,5,17,17,34,0,0,0,39
 @string/app_name,co.hinge.app,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,12,105,7,112,0,0,0,124
 @string/bumble.app.name,com.bumble.app,1,0,1,1,1,1,1,1,1,1,1,1,0,1,0,12,17,26,43,0,1,1,56
-@string/APKTOOL_DUMMYVAL_0x7f14014c,com.anthropic.aibo,0,0,1,1,1,1,1,0,1,0,1,1,1,0,0,9,18,15,33,0,0,0,42
+Claude Duet,com.anthropic.aibo,0,0,1,1,1,1,1,0,1,0,1,1,1,0,0,9,18,15,33,0,0,0,42

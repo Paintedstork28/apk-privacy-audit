@@ -1,5 +1,5 @@
 ================================================================================
-FINDINGS: com.anthropic.aibo (@string/APKTOOL_DUMMYVAL_0x7f14014c)
+FINDINGS: com.anthropic.aibo (Claude Duet)
 ================================================================================
 Generated: 2026-12-15 16:02
 Privacy Risk Score: 42/100
